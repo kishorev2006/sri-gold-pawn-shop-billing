@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { paymentService } from '../services/paymentService';
 import { loanService } from '../services/loanService';
+import { useLanguage } from '../context/LanguageContext';
+import { InvoiceModal } from '../components/InvoiceModal';
 
 export function Payments() {
+  const { t, language } = useLanguage();
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -198,11 +201,11 @@ export function Payments() {
     <div className="page-container">
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h2 className="page-title">Repayments & Loan Settlement</h2>
-          <p className="page-subtitle">Record interest collections, principal repayments, and full loan closures</p>
+          <h2 className="page-title">{t('payments_title')}</h2>
+          <p className="page-subtitle">{t('payments_subtitle')}</p>
         </div>
         <button className="btn btn-primary" onClick={handleOpenModal}>
-          + Record Payment / Settlement
+          + {t('record_payment_submit')}
         </button>
       </div>
 
@@ -222,17 +225,17 @@ export function Payments() {
       <div className="card" style={{ padding: '1rem', marginBottom: '1.25rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr auto', gap: '1rem', alignItems: 'flex-end' }}>
           <div className="form-group">
-            <label className="form-label">Search Payments</label>
+            <label className="form-label">{t('search')}</label>
             <input
               type="text"
               className="form-control"
-              placeholder="Search receipt #, loan #, customer name, phone..."
+              placeholder={t('search_payment_placeholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           <div className="form-group">
-            <label className="form-label">From Date</label>
+            <label className="form-label">{t('from_date')}</label>
             <input
               type="date"
               className="form-control"
@@ -241,7 +244,7 @@ export function Payments() {
             />
           </div>
           <div className="form-group">
-            <label className="form-label">To Date</label>
+            <label className="form-label">{t('to_date')}</label>
             <input
               type="date"
               className="form-control"
@@ -254,85 +257,90 @@ export function Payments() {
               className="btn btn-secondary"
               onClick={() => { setSearchTerm(''); setStartDate(''); setEndDate(''); }}
             >
-              Clear
+              {t('reset')}
             </button>
           )}
         </div>
       </div>
 
       {/* Payments Table */}
-      <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+      <div className="table-card">
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-            Loading payments...
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+            Loading recorded payments...
           </div>
         ) : payments.length === 0 ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-            <h3>No Payments Found</h3>
-            <p style={{ marginTop: '0.5rem' }}>Click "+ Record Payment / Settlement" to collect interest or principal.</p>
+          <div style={{ padding: '3.5rem 2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+            <h3 style={{ fontSize: '1.2rem', color: 'var(--text-dark)' }}>No Payments Recorded</h3>
+            <p style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>Click "+ Record Payment / Settlement" to collect interest or principal.</p>
           </div>
         ) : (
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
-            <thead>
-              <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid var(--border-color)', color: 'var(--text-muted)' }}>
-                <th style={{ padding: '0.75rem 1rem' }}>Receipt #</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Date</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Type</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Loan #</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Customer</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Principal</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Interest</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Total Amount</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Mode</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {payments.map((p) => (
-                <tr key={p.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                  <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#15803d' }}>
-                    {p.receipt_number}
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem' }}>{p.payment_date}</td>
-                  <td style={{ padding: '0.75rem 1rem' }}>
-                    <span className="badge" style={{
-                      fontSize: '0.7rem',
-                      padding: '2px 6px',
-                      backgroundColor: p.payment_type === 'SETTLEMENT' ? '#dcfce7' : (p.payment_type === 'PRINCIPAL' ? '#fef3c7' : '#e0e7ff'),
-                      color: p.payment_type === 'SETTLEMENT' ? '#166534' : (p.payment_type === 'PRINCIPAL' ? '#92400e' : '#3730a3')
-                    }}>
-                      {p.payment_type || (p.is_settlement ? 'SETTLEMENT' : (p.principal_component_paise > 0 ? 'PRINCIPAL' : 'INTEREST'))}
-                    </span>
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem', fontWeight: 600 }}>{p.loan_number}</td>
-                  <td style={{ padding: '0.75rem 1rem' }}>
-                    <div style={{ fontWeight: 500 }}>{p.customer_name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{p.customer_phone}</div>
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
-                    {formatRupees(p.principal_component_paise)}
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
-                    {formatRupees(p.interest_component_paise)}
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: 'var(--text-dark)' }}>
-                    {formatRupees(p.total_amount_paise)}
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem' }}>
-                    <span className="badge badge-secondary">{p.payment_mode}</span>
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>
-                    <button
-                      className="btn btn-outline btn-sm"
-                      onClick={() => setReceiptData(p)}
-                    >
-                      Receipt
-                    </button>
-                  </td>
+          <div className="table-responsive">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>{t('receipt_number')}</th>
+                  <th>{t('date')}</th>
+                  <th>{t('payment_type')}</th>
+                  <th>{t('loan_number')}</th>
+                  <th>{t('customer')}</th>
+                  <th style={{ textAlign: 'right' }}>{t('principal_amount')}</th>
+                  <th style={{ textAlign: 'right' }}>{t('interest_rate')}</th>
+                  <th style={{ textAlign: 'right' }}>{t('total_received')}</th>
+                  <th>{t('payment_mode')}</th>
+                  <th style={{ textAlign: 'center', width: '150px' }}>{t('actions')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {payments.map((p) => (
+                  <tr key={p.id}>
+                    <td style={{ fontWeight: 800, color: '#059669', fontFamily: 'monospace', fontSize: '0.95rem' }}>
+                      {p.receipt_number}
+                    </td>
+                    <td>{p.payment_date}</td>
+                    <td>
+                      <span className="badge" style={{
+                        fontSize: '0.725rem',
+                        backgroundColor: p.payment_type === 'SETTLEMENT' ? '#ecfdf5' : (p.payment_type === 'PRINCIPAL' ? '#fef3c7' : '#eff6ff'),
+                        color: p.payment_type === 'SETTLEMENT' ? '#065f46' : (p.payment_type === 'PRINCIPAL' ? '#92400e' : '#1e40af'),
+                        border: `1px solid ${p.payment_type === 'SETTLEMENT' ? '#a7f3d0' : (p.payment_type === 'PRINCIPAL' ? '#fde68a' : '#bfdbfe')}`
+                      }}>
+                        {p.payment_type || (p.is_settlement ? 'SETTLEMENT' : (p.principal_component_paise > 0 ? 'PRINCIPAL' : 'INTEREST'))}
+                      </span>
+                    </td>
+                    <td style={{ fontWeight: 700, color: 'var(--primary-color)', fontFamily: 'monospace' }}>
+                      {p.loan_number}
+                    </td>
+                    <td>
+                      <div style={{ fontWeight: 700, color: 'var(--text-dark)' }}>{p.customer_name}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{p.customer_phone}</div>
+                    </td>
+                    <td className="num-col" style={{ textAlign: 'right' }}>
+                      {formatRupees(p.principal_component_paise)}
+                    </td>
+                    <td className="num-col" style={{ textAlign: 'right' }}>
+                      {formatRupees(p.interest_component_paise)}
+                    </td>
+                    <td className="num-col" style={{ textAlign: 'right', fontWeight: 800, color: '#059669', fontSize: '0.95rem' }}>
+                      {formatRupees(p.total_amount_paise)}
+                    </td>
+                    <td>
+                      <span className="badge badge-secondary">{p.payment_mode}</span>
+                    </td>
+                    <td style={{ textAlign: 'center' }}>
+                      <button
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => setReceiptData(p)}
+                        title="View & Print Payment Receipt"
+                      >
+                        🧾 {t('receipt_number')}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
@@ -584,77 +592,13 @@ export function Payments() {
         </div>
       )}
 
-      {/* View / Print Receipt Modal */}
-      {receiptData && (
-        <div className="modal-backdrop">
-          <div className="modal-content" style={{ maxWidth: '540px' }}>
-            <div className="modal-header">
-              <h3>Payment Receipt - {receiptData.receipt_number}</h3>
-              <button className="close-btn" onClick={() => setReceiptData(null)}>&times;</button>
-            </div>
-            <div className="modal-body" style={{ padding: '1.5rem', fontFamily: 'monospace' }}>
-              <div style={{ textAlign: 'center', marginBottom: '1rem', borderBottom: '1px dashed #cbd5e1', paddingBottom: '0.75rem' }}>
-                <h2 style={{ fontSize: '1.2rem', fontWeight: 700 }}>SRI GOLD PAWN SHOP</h2>
-                <div style={{ fontSize: '0.8rem', color: '#64748b' }}>Pawn Broker & Gold Loan Services</div>
-                <div style={{ fontSize: '0.8rem', color: '#64748b' }}>Tirunelveli, Tamil Nadu</div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', fontSize: '0.85rem', marginBottom: '1rem' }}>
-                <div><strong>Receipt No:</strong> {receiptData.receipt_number}</div>
-                <div><strong>Date:</strong> {receiptData.payment_date}</div>
-                <div><strong>Loan No:</strong> {receiptData.loan_number}</div>
-                <div><strong>Mode:</strong> {receiptData.payment_mode}</div>
-                <div style={{ gridColumn: 'span 2' }}><strong>Customer:</strong> {receiptData.customer_name} ({receiptData.customer_phone})</div>
-                {receiptData.reference_txn_id && (
-                  <div style={{ gridColumn: 'span 2' }}><strong>Txn Ref:</strong> {receiptData.reference_txn_id}</div>
-                )}
-              </div>
-
-              <div style={{ borderTop: '1px dashed #cbd5e1', borderBottom: '1px dashed #cbd5e1', padding: '0.75rem 0', marginBottom: '1rem', fontSize: '0.85rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-                  <span>Principal Component:</span>
-                  <span>{formatRupees(receiptData.principal_component_paise)}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-                  <span>Interest Component:</span>
-                  <span>{formatRupees(receiptData.interest_component_paise)}</span>
-                </div>
-                {receiptData.penalty_component_paise > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-                    <span>Penalty / Late Fee:</span>
-                    <span>{formatRupees(receiptData.penalty_component_paise)}</span>
-                  </div>
-                )}
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: '1rem', marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid #e2e8f0' }}>
-                  <span>Total Received:</span>
-                  <span>{formatRupees(receiptData.total_amount_paise)}</span>
-                </div>
-              </div>
-
-              {receiptData.is_closed && (
-                <div style={{ textAlign: 'center', backgroundColor: '#dcfce7', color: '#166534', padding: '0.5rem', borderRadius: '4px', fontWeight: 600, fontSize: '0.85rem', marginBottom: '1rem' }}>
-                  ✔ LOAN FULLY SETTLED & CLOSED
-                </div>
-              )}
-
-              <div style={{ fontSize: '0.75rem', textAlign: 'center', color: '#64748b' }}>
-                Thank you for your business. Computer generated receipt.
-              </div>
-            </div>
-            <div className="modal-footer">
-              <button
-                className="btn btn-secondary"
-                onClick={() => window.print()}
-              >
-                🖨 Print Receipt
-              </button>
-              <button className="btn btn-primary" onClick={() => setReceiptData(null)}>
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Integrated Bilingual Receipt / Invoice Modal with Print & PDF options */}
+      <InvoiceModal
+        isOpen={Boolean(receiptData)}
+        onClose={() => setReceiptData(null)}
+        type="PAYMENT"
+        data={receiptData}
+      />
     </div>
   );
 }

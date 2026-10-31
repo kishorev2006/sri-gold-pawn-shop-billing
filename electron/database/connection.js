@@ -15,7 +15,9 @@ let initStatus = {
 
 function initDatabase() {
   try {
-    const userDataPath = app.getPath('userData');
+    const userDataPath = (app && typeof app.getPath === 'function') 
+      ? app.getPath('userData') 
+      : path.join(__dirname, '../../data');
     
     // Create log directory if not exists
     const scratchDir = path.join(__dirname, '../../scratch');

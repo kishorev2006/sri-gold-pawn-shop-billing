@@ -2,20 +2,34 @@ import React from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from '../components/Sidebar';
 import { Header } from '../components/Header';
-
-const pageTitles = {
-  '/': 'Dashboard',
-  '/customers': 'Customer Management',
-  '/loans': 'Loan Management',
-  '/payments': 'Payment History',
-  '/tasks': 'Tasks & Reminders',
-  '/reports': 'Reports & Analytics',
-  '/settings': 'System Settings'
-};
+import { useLanguage } from '../context/LanguageContext';
 
 export function MainLayout() {
   const location = useLocation();
-  const currentTitle = pageTitles[location.pathname] || 'Sri Gold Pawn Shop';
+  const { t } = useLanguage();
+
+  const getPageTitle = (pathname) => {
+    switch (pathname) {
+      case '/':
+        return t('page_dashboard');
+      case '/customers':
+        return t('page_customers');
+      case '/loans':
+        return t('page_loans');
+      case '/payments':
+        return t('page_payments');
+      case '/tasks':
+        return t('page_tasks');
+      case '/reports':
+        return t('page_reports');
+      case '/settings':
+        return t('page_settings');
+      default:
+        return t('app_name');
+    }
+  };
+
+  const currentTitle = getPageTitle(location.pathname);
 
   return (
     <div className="app-container">

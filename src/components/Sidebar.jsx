@@ -1,22 +1,30 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-
-const navItems = [
-  { path: '/', label: 'Dashboard', icon: '📊' },
-  { path: '/customers', label: 'Customers', icon: '👥' },
-  { path: '/loans', label: 'Loans', icon: '📜' },
-  { path: '/payments', label: 'Payments', icon: '💳' },
-  { path: '/tasks', label: 'Tasks', icon: '✅' },
-  { path: '/reports', label: 'Reports', icon: '📈' },
-  { path: '/settings', label: 'Settings', icon: '⚙️' }
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export function Sidebar() {
+  const { t } = useLanguage();
+
+  const navItems = [
+    { path: '/', label: t('dashboard'), icon: '📊' },
+    { path: '/customers', label: t('customers'), icon: '👥' },
+    { path: '/loans', label: t('loans'), icon: '📜' },
+    { path: '/payments', label: t('payments'), icon: '💳' },
+    { path: '/tasks', label: t('tasks'), icon: '✅' },
+    { path: '/reports', label: t('reports'), icon: '📈' },
+    { path: '/settings', label: t('settings'), icon: '⚙️' }
+  ];
+
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
-        <span className="sidebar-brand-icon">🪙</span>
-        <span>Sri Gold Pawn Shop</span>
+        <div className="sidebar-brand-badge">🪙</div>
+        <div className="sidebar-brand-text">
+          <span className="sidebar-brand-title">{t('app_name')}</span>
+          <span className="sidebar-brand-sub">
+            {t('app_subtitle') || 'Pawn Brokers & Gold Loan'}
+          </span>
+        </div>
       </div>
       <nav className="sidebar-nav">
         {navItems.map((item) => (
@@ -32,8 +40,15 @@ export function Sidebar() {
         ))}
       </nav>
       <div className="sidebar-footer">
-        <div>Offline Desktop v1.0.0</div>
-        <div>Phase 1 Foundation</div>
+        <div className="sidebar-footer-card">
+          <div className="sidebar-status-beacon">
+            <span className="beacon-dot"></span>
+            <span>{t('offline_desktop')}</span>
+          </div>
+          <div style={{ color: '#94a3b8', fontSize: '0.7rem', marginTop: '4px' }}>
+            SQLite 3 Local • v1.0.0
+          </div>
+        </div>
       </div>
     </aside>
   );

@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { settingService } from '../services/settingService';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Settings() {
+  const { t, language, setLanguage } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [backingUp, setBackingUp] = useState(false);
@@ -134,29 +136,31 @@ export function Settings() {
   return (
     <div className="page-container">
       <div className="page-header">
-        <h2 className="page-title">Shop Settings & Database Maintenance</h2>
-        <p className="page-subtitle">Configure business profile, interest defaults, WAL database backups, and health verification</p>
+        <h2 className="page-title">{t('settings_title')}</h2>
+        <p className="page-subtitle">{t('settings_subtitle')}</p>
       </div>
 
       {msg && (
-        <div className="alert" style={{ backgroundColor: '#dcfce7', color: '#166534', border: '1px solid #bbf7d0', marginBottom: '1.25rem' }}>
+        <div className="alert" style={{ backgroundColor: '#dcfce7', color: '#166534', border: '1px solid #bbf7d0', marginBottom: '1.25rem', borderRadius: '10px' }}>
           {msg}
         </div>
       )}
 
       {error && (
-        <div className="alert alert-danger" style={{ marginBottom: '1.25rem' }}>
+        <div className="alert alert-danger" style={{ marginBottom: '1.25rem', borderRadius: '10px' }}>
           {error}
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
         {/* Settings Form */}
-        <div className="card">
-          <h3 className="card-title">Shop Profile & Business Defaults</h3>
+        <div className="card" style={{ padding: '1.75rem' }}>
+          <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem' }}>
+            <span>🏢</span> {t('shop_info_section')}
+          </h3>
           <form onSubmit={handleSaveSettings}>
             <div className="form-group" style={{ marginBottom: '1rem' }}>
-              <label className="form-label">Shop Name *</label>
+              <label className="form-label">{t('shop_name_label')}</label>
               <input
                 type="text"
                 className="form-control"
@@ -178,7 +182,7 @@ export function Settings() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
               <div className="form-group">
-                <label className="form-label">Contact Phone</label>
+                <label className="form-label">{t('shop_phone_label')}</label>
                 <input
                   type="text"
                   className="form-control"
@@ -187,7 +191,7 @@ export function Settings() {
                 />
               </div>
               <div className="form-group">
-                <label className="form-label">Default Monthly Interest %</label>
+                <label className="form-label">{t('default_monthly_rate')}</label>
                 <input
                   type="number"
                   step="0.01"
@@ -200,7 +204,7 @@ export function Settings() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
               <div className="form-group">
-                <label className="form-label">Default Weekly Interest %</label>
+                <label className="form-label">{t('default_weekly_rate')}</label>
                 <input
                   type="number"
                   step="0.01"
@@ -209,10 +213,24 @@ export function Settings() {
                   onChange={(e) => setDefaultWeeklyRate(e.target.value)}
                 />
               </div>
+
+              {/* Language Selection */}
+              <div className="form-group">
+                <label className="form-label">{t('language_choice_label')}</label>
+                <select
+                  className="form-control"
+                  value={language}
+                  onChange={(e) => setLanguage(e.target.value)}
+                  style={{ fontWeight: 600, color: 'var(--primary-color)' }}
+                >
+                  <option value="en">🇬🇧 English</option>
+                  <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+                </select>
+              </div>
             </div>
 
             <div className="form-group" style={{ marginBottom: '1rem' }}>
-              <label className="form-label">Shop Address</label>
+              <label className="form-label">{t('shop_address_label')}</label>
               <textarea
                 className="form-control"
                 rows="2"
@@ -221,8 +239,8 @@ export function Settings() {
               />
             </div>
 
-            <div className="form-group" style={{ marginBottom: '1.25rem' }}>
-              <label className="form-label">Receipt Header / Terms Footer Note</label>
+            <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+              <label className="form-label">{t('receipt_notes_label')}</label>
               <textarea
                 className="form-control"
                 rows="2"
@@ -232,7 +250,7 @@ export function Settings() {
             </div>
 
             <button type="submit" className="btn btn-primary" disabled={saving || loading}>
-              {saving ? 'Saving...' : '💾 Save Settings'}
+              {saving ? t('saving') : `💾 ${t('save_all_settings')}`}
             </button>
           </form>
         </div>
@@ -240,19 +258,21 @@ export function Settings() {
         {/* Database Backup & Health Maintenance */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           {/* Instant Backup Card */}
-          <div className="card">
-            <h3 className="card-title">Database Backup (WAL-Safe)</h3>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
+          <div className="card" style={{ padding: '1.75rem' }}>
+            <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+              <span>📦</span> {t('backup_section')}
+            </h3>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
               Captures a complete, consistent snapshot of the active SQLite database and all uncheckpointed WAL transactions.
             </p>
 
             <button
               className="btn btn-primary"
-              style={{ width: '100%', marginBottom: '1rem' }}
+              style={{ width: '100%', marginBottom: '1.25rem' }}
               onClick={handleCreateBackup}
               disabled={backingUp}
             >
-              {backingUp ? 'Creating Backup...' : '📦 Create Instant Database Backup'}
+              {backingUp ? 'Creating Backup...' : `📦 ${t('backup_now_btn')}`}
             </button>
 
             <div style={{ maxHeight: '180px', overflowY: 'auto' }}>
@@ -286,28 +306,30 @@ export function Settings() {
           </div>
 
           {/* Database Health & Integrity Verification */}
-          <div className="card">
-            <h3 className="card-title">Data Integrity Check</h3>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
+          <div className="card" style={{ padding: '1.75rem' }}>
+            <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+              <span>🛡️</span> Data Integrity Check
+            </h3>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
               Executes PRAGMA integrity_check and PRAGMA foreign_key_check to verify database b-trees and relational references.
             </p>
 
             <button
               className="btn btn-secondary"
-              style={{ width: '100%', marginBottom: '1rem' }}
+              style={{ width: '100%', marginBottom: '1.25rem' }}
               onClick={handleVerifyIntegrity}
               disabled={verifying}
             >
-              {verifying ? 'Checking...' : '🛡 Run SQLite Integrity Verification'}
+              {verifying ? 'Checking...' : `🛡️ ${t('verify_db_btn')}`}
             </button>
 
             {integrityStatus && (
-              <div style={{ backgroundColor: integrityStatus.healthy ? '#dcfce7' : '#fee2e2', padding: '0.75rem', borderRadius: '6px', fontSize: '0.85rem' }}>
-                <div style={{ fontWeight: 600, color: integrityStatus.healthy ? '#166534' : '#991b1b' }}>
-                  {integrityStatus.healthy ? '✔ Database is 100% Healthy' : '✖ Issues Detected'}
+              <div style={{ backgroundColor: integrityStatus.healthy ? '#dcfce7' : '#fee2e2', padding: '1rem', borderRadius: '10px', fontSize: '0.85rem', border: integrityStatus.healthy ? '1px solid #bbf7d0' : '1px solid #fecaca' }}>
+                <div style={{ fontWeight: 600, color: integrityStatus.healthy ? '#166534' : '#991b1b', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  {integrityStatus.healthy ? '✔ Database is 100% Healthy & Consistent' : '✖ Issues Detected'}
                 </div>
-                <div style={{ marginTop: '0.25rem', color: '#334155' }}>
-                  Integrity Check: {integrityStatus.integrity} | Foreign Keys: {integrityStatus.foreign_keys}
+                <div style={{ marginTop: '0.4rem', color: '#334155', fontFamily: 'monospace', fontSize: '0.78rem' }}>
+                  Integrity: {integrityStatus.integrity} • Foreign Keys: {integrityStatus.foreign_keys}
                 </div>
               </div>
             )}

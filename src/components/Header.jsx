@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { databaseService } from '../services/databaseService';
+import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 
 export function Header({ title }) {
+  const { language, setLanguage, t } = useLanguage();
+  const { theme, setTheme } = useTheme();
   const [dbStatus, setDbStatus] = useState({ connected: false, loading: true });
 
   useEffect(() => {
@@ -30,24 +34,66 @@ export function Header({ title }) {
 
   return (
     <header className="header">
-      <h1 className="header-title">{title}</h1>
+      <div className="header-title-wrap">
+        <h1 className="header-title">{title}</h1>
+      </div>
       <div className="header-actions">
+        {/* Theme Toggle (Light / Dark) */}
+        <div className="segmented-toggle-container" title="Switch Theme">
+          <button
+            type="button"
+            className={`segmented-btn ${theme === 'light' ? 'active' : ''}`}
+            onClick={() => setTheme('light')}
+            aria-label="Light Theme"
+          >
+            ☀️ Light
+          </button>
+          <button
+            type="button"
+            className={`segmented-btn ${theme === 'dark' ? 'active' : ''}`}
+            onClick={() => setTheme('dark')}
+            aria-label="Dark Theme"
+          >
+            🌙 Dark
+          </button>
+        </div>
+
+        {/* Language Toggle */}
+        <div className="segmented-toggle-container" title={language === 'en' ? 'Switch to Tamil / தமிழ்' : 'Switch to English'}>
+          <button
+            type="button"
+            className={`segmented-btn ${language === 'en' ? 'active' : ''}`}
+            onClick={() => setLanguage('en')}
+            aria-label="Switch to English"
+          >
+            🇬🇧 English
+          </button>
+          <button
+            type="button"
+            className={`segmented-btn ${language === 'ta' ? 'active' : ''}`}
+            onClick={() => setLanguage('ta')}
+            aria-label="Switch to Tamil"
+          >
+            🇮🇳 தமிழ்
+          </button>
+        </div>
+
+        {/* Database Status */}
         <div
-          className={`status-badge ${
-            dbStatus.loading
+          className={`status-badge ${dbStatus.loading
               ? ''
               : dbStatus.connected
-              ? 'connected'
-              : 'disconnected'
-          }`}
+                ? 'connected'
+                : 'disconnected'
+            }`}
         >
           <span className="status-dot"></span>
           <span>
             {dbStatus.loading
-              ? 'Connecting DB...'
+              ? t('connecting_db')
               : dbStatus.connected
-              ? 'SQLite Connected'
-              : 'DB Offline'}
+                ? t('sqlite_connected')
+                : t('db_offline')}
           </span>
         </div>
       </div>

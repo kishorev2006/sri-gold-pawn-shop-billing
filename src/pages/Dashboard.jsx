@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { reportService } from '../services/reportService';
 import { databaseService } from '../services/databaseService';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Dashboard() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(true);
 
   const [error, setError] = useState(null);
@@ -42,11 +44,11 @@ export function Dashboard() {
     <div className="page-container">
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h2 className="page-title">Shop Dashboard</h2>
-          <p className="page-subtitle">Real-time gold loan metrics, overdue tracking, and collections</p>
+          <h2 className="page-title">{t('dashboard_title')}</h2>
+          <p className="page-subtitle">{t('dashboard_subtitle')}</p>
         </div>
         <button className="btn btn-secondary" onClick={loadData} disabled={loading}>
-          {loading ? 'Refreshing...' : '🔄 Refresh Data'}
+          {loading ? t('refreshing') : t('refresh_data')}
         </button>
       </div>
 
@@ -57,99 +59,145 @@ export function Dashboard() {
       )}
 
       {/* Top Metric Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
-        <div className="card" style={{ padding: '1.25rem', borderLeft: '4px solid var(--primary-color)', margin: 0 }}>
-          <div className="info-label">Active Loans</div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-dark)', marginTop: '0.25rem' }}>
-            {loading ? '...' : metrics?.totalActiveLoans ?? 0}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.25rem', marginBottom: '1.75rem' }}>
+        {/* Active Loans */}
+        <div className="metric-card">
+          <div className="metric-header">
+            <span className="metric-label">{t('active_loans_count')}</span>
+            <div className="metric-icon-bubble">📜</div>
           </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            {metrics?.totalClosedLoans ?? 0} Settled / Closed
+          <div className="metric-value">
+            {loading ? '...' : (metrics?.totalActiveLoans ?? 0).toLocaleString()}
           </div>
-        </div>
-
-        <div className="card" style={{ padding: '1.25rem', borderLeft: '4px solid #ef4444', margin: 0 }}>
-          <div className="info-label" style={{ color: '#b91c1c' }}>Overdue Loans</div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.25rem' }}>
-            {loading ? '...' : metrics?.totalOverdueLoans ?? 0}
-          </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            Maturity date elapsed
+          <div className="metric-subtext">
+            {metrics?.totalClosedLoans ?? 0} {t('status_closed')}
           </div>
         </div>
 
-        <div className="card" style={{ padding: '1.25rem', borderLeft: '4px solid #10b981', margin: 0 }}>
-          <div className="info-label">Principal Outstanding</div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-dark)', marginTop: '0.25rem' }}>
+        {/* Overdue Loans */}
+        <div className="metric-card danger">
+          <div className="metric-header">
+            <span className="metric-label" style={{ color: '#dc2626' }}>{t('overdue_loans_count')}</span>
+            <div className="metric-icon-bubble">⚠️</div>
+          </div>
+          <div className="metric-value" style={{ color: '#dc2626' }}>
+            {loading ? '...' : (metrics?.totalOverdueLoans ?? 0).toLocaleString()}
+          </div>
+          <div className="metric-subtext" style={{ color: '#ef4444' }}>
+            {t('loans_overdue_alert')}
+          </div>
+        </div>
+
+        {/* Outstanding Principal */}
+        <div className="metric-card success">
+          <div className="metric-header">
+            <span className="metric-label">{t('outstanding_principal')}</span>
+            <div className="metric-icon-bubble">🪙</div>
+          </div>
+          <div className="metric-value" style={{ color: '#059669', fontSize: '1.75rem' }}>
             {loading ? '...' : formatRupees(metrics?.totalPrincipalOutstandingPaise ?? 0)}
           </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            Total active book
+          <div className="metric-subtext">
+            {t('total_items')}
           </div>
         </div>
 
-        <div className="card" style={{ padding: '1.25rem', borderLeft: '4px solid #3b82f6', margin: 0 }}>
-          <div className="info-label">Today's Collections</div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#1d4ed8', marginTop: '0.25rem' }}>
+        {/* Today's Collections */}
+        <div className="metric-card info">
+          <div className="metric-header">
+            <span className="metric-label">{t('today_collections')}</span>
+            <div className="metric-icon-bubble">💳</div>
+          </div>
+          <div className="metric-value" style={{ color: '#2563eb', fontSize: '1.75rem' }}>
             {loading ? '...' : formatRupees(metrics?.todayCollections?.totalPaise ?? 0)}
           </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            {metrics?.todayCollections?.count ?? 0} receipt(s) today
+          <div className="metric-subtext">
+            {metrics?.todayCollections?.count ?? 0} {t('today_payment_receipts')}
           </div>
         </div>
 
-        <div className="card" style={{ padding: '1.25rem', borderLeft: '4px solid #8b5cf6', margin: 0 }}>
-          <div className="info-label">Registered Customers</div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-dark)', marginTop: '0.25rem' }}>
-            {loading ? '...' : metrics?.totalCustomers ?? 0}
+        {/* Total Customers */}
+        <div className="metric-card purple">
+          <div className="metric-header">
+            <span className="metric-label">{t('customers')}</span>
+            <div className="metric-icon-bubble">👥</div>
           </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            Active customer base
+          <div className="metric-value" style={{ color: '#7c3aed' }}>
+            {loading ? '...' : (metrics?.totalCustomers ?? 0).toLocaleString()}
+          </div>
+          <div className="metric-subtext">
+            {t('customer_directory')}
           </div>
         </div>
       </div>
 
+      {/* Quick Action Navigation Bar */}
+      <div className="quick-action-card">
+        <div style={{ fontWeight: 800, fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.85rem', color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <span>⚡</span>
+          <span>{t('quick_actions')}</span>
+        </div>
+        <div className="quick-action-btn-row">
+          <button className="btn btn-primary" onClick={() => navigate('/loans')}>
+            <span>➕</span> {t('action_new_loan')}
+          </button>
+          <button className="btn btn-success" onClick={() => navigate('/payments')}>
+            <span>💳</span> {t('action_record_payment')}
+          </button>
+          <button className="btn btn-secondary" onClick={() => navigate('/customers')}>
+            <span>👤</span> {t('action_register_customer')}
+          </button>
+          <button className="btn btn-secondary" onClick={() => navigate('/reports')}>
+            <span>📈</span> {t('action_view_reports')}
+          </button>
+          <button className="btn btn-outline" onClick={() => navigate('/tasks')} style={{ borderColor: '#ef4444', color: '#dc2626' }}>
+            <span>⚠️</span> {t('tasks')}
+          </button>
+        </div>
+      </div>
+
       {/* Recent Loans & Recent Payments Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(480px, 1fr))', gap: '1.75rem', marginBottom: '1.75rem' }}>
         {/* Recent Loans */}
-        <div className="card" style={{ margin: 0 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <h3 className="card-title" style={{ margin: 0 }}>Recent Gold Loans</h3>
-            <button className="btn btn-outline btn-sm" onClick={() => navigate('/loans')}>
-              View All
+        <div className="table-card">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.15rem 1.35rem', borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+            <h3 className="card-title" style={{ margin: 0, fontSize: '1.05rem' }}>
+              <span>📜</span> {t('recent_gold_pledges')}
+            </h3>
+            <button className="btn btn-secondary btn-sm" onClick={() => navigate('/loans')}>
+              {t('view')} →
             </button>
           </div>
 
-
           {metrics?.recentLoans?.length === 0 ? (
-            <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-              No loans created yet.
+            <div style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+              {t('no_recent_loans')}
             </div>
           ) : (
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+            <div className="table-responsive">
+              <table className="table">
                 <thead>
-                  <tr style={{ borderBottom: '1px solid var(--border-color)', textAlign: 'left', color: 'var(--text-muted)' }}>
-                    <th style={{ padding: '0.5rem' }}>Loan No</th>
-                    <th style={{ padding: '0.5rem' }}>Customer</th>
-                    <th style={{ padding: '0.5rem' }}>Principal</th>
-                    <th style={{ padding: '0.5rem' }}>Status</th>
+                  <tr>
+                    <th>{t('loan_number')}</th>
+                    <th>{t('customer')}</th>
+                    <th style={{ textAlign: 'right' }}>{t('principal_amount')}</th>
+                    <th>{t('status')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {metrics?.recentLoans?.map((l) => (
-                    <tr key={l.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                      <td style={{ padding: '0.6rem 0.5rem', fontWeight: 600 }}>{l.loan_number}</td>
-                      <td style={{ padding: '0.6rem 0.5rem' }}>
-                        <div>{l.customer_name}</div>
+                    <tr key={l.id}>
+                      <td style={{ fontWeight: 800, color: 'var(--primary-color)' }}>{l.loan_number}</td>
+                      <td>
+                        <div style={{ fontWeight: 600 }}>{l.customer_name}</div>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{l.customer_phone}</div>
                       </td>
-                      <td style={{ padding: '0.6rem 0.5rem', fontWeight: 600 }}>
+                      <td className="num-col" style={{ fontWeight: 700 }}>
                         {formatRupees(l.principal_amount_paise)}
                       </td>
-                      <td style={{ padding: '0.6rem 0.5rem' }}>
+                      <td>
                         <span className={`badge ${l.status === 'ACTIVE' ? 'badge-primary' : 'badge-success'}`}>
-                          {l.status}
+                          {l.status === 'ACTIVE' ? t('status_active') : t('status_closed')}
                         </span>
                       </td>
                     </tr>
@@ -161,44 +209,45 @@ export function Dashboard() {
         </div>
 
         {/* Recent Collections */}
-        <div className="card" style={{ margin: 0 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <h3 className="card-title" style={{ margin: 0 }}>Recent Payments</h3>
-            <button className="btn btn-outline btn-sm" onClick={() => navigate('/payments')}>
-              View All
+        <div className="table-card">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.15rem 1.35rem', borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+            <h3 className="card-title" style={{ margin: 0, fontSize: '1.05rem' }}>
+              <span>🧾</span> {t('today_payment_receipts')}
+            </h3>
+            <button className="btn btn-secondary btn-sm" onClick={() => navigate('/payments')}>
+              {t('view')} →
             </button>
           </div>
 
-
           {metrics?.recentPayments?.length === 0 ? (
-            <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-              No payments recorded yet.
+            <div style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+              {t('no_collections_today')}
             </div>
           ) : (
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+            <div className="table-responsive">
+              <table className="table">
                 <thead>
-                  <tr style={{ borderBottom: '1px solid var(--border-color)', textAlign: 'left', color: 'var(--text-muted)' }}>
-                    <th style={{ padding: '0.5rem' }}>Receipt No</th>
-                    <th style={{ padding: '0.5rem' }}>Loan No</th>
-                    <th style={{ padding: '0.5rem' }}>Amount</th>
-                    <th style={{ padding: '0.5rem' }}>Mode</th>
+                  <tr>
+                    <th>{t('receipt_number')}</th>
+                    <th>{t('loan_number')}</th>
+                    <th style={{ textAlign: 'right' }}>{t('total_received')}</th>
+                    <th>{t('payment_mode')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {metrics?.recentPayments?.map((p) => (
-                    <tr key={p.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                      <td style={{ padding: '0.6rem 0.5rem', fontWeight: 600, color: '#15803d' }}>
+                    <tr key={p.id}>
+                      <td style={{ fontWeight: 800, color: '#059669' }}>
                         {p.receipt_number}
                       </td>
-                      <td style={{ padding: '0.6rem 0.5rem' }}>
-                        <div>{p.loan_number}</div>
+                      <td>
+                        <div style={{ fontWeight: 600 }}>{p.loan_number}</div>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{p.customer_name}</div>
                       </td>
-                      <td style={{ padding: '0.6rem 0.5rem', fontWeight: 600 }}>
+                      <td className="num-col" style={{ fontWeight: 700, color: '#059669' }}>
                         {formatRupees(p.total_amount_paise)}
                       </td>
-                      <td style={{ padding: '0.6rem 0.5rem' }}>
+                      <td>
                         <span className="badge badge-secondary">{p.payment_mode}</span>
                       </td>
                     </tr>
@@ -212,22 +261,24 @@ export function Dashboard() {
 
       {/* System Health Card */}
       <div className="card">
-        <h3 className="card-title">Database & System Health</h3>
+        <h3 className="card-title">{t('settings')} & {t('offline_desktop')}</h3>
         <div className="info-grid">
           <div className="info-box">
-            <div className="info-label">Database Connection</div>
+            <div className="info-label">{t('status')}</div>
             <div className="info-value" style={{ color: dbStatus?.connected ? 'var(--success)' : 'var(--danger)' }}>
-              {dbStatus?.connected ? '● ONLINE (WAL Mode)' : '○ DISCONNECTED'}
+              {dbStatus?.connected ? `● ${t('sqlite_connected')} (WAL Mode)` : `○ ${t('db_offline')}`}
             </div>
           </div>
           <div className="info-box">
-            <div className="info-label">Schema Version</div>
-            <div className="info-value">v{dbStatus?.schemaVersion || '4'}</div>
+            <div className="info-label">{t('language')}</div>
+            <div className="info-value" style={{ fontWeight: 700, color: 'var(--primary-color)' }}>
+              {t('toggle_language')}
+            </div>
           </div>
           <div className="info-box" style={{ gridColumn: 'span 2' }}>
-            <div className="info-label">Storage Location</div>
+            <div className="info-label">{t('shop_address_label')}</div>
             <div className="info-value" style={{ fontSize: '0.85rem' }}>
-              {dbStatus?.path || 'SQLite DB'}
+              {dbStatus?.path || 'sri_gold_pawn_shop.sqlite'}
             </div>
           </div>
         </div>

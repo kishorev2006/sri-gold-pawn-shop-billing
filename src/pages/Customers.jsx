@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { customerService } from '../services/customerService';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Customers() {
+  const { t } = useLanguage();
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
-  
+
   // Modal states
   const [showModal, setShowModal] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
@@ -81,10 +83,10 @@ export function Customers() {
   const viewCustomerProfile = async (id) => {
     try {
       setLoading(true);
-      const full = await customerService.getById(id);
-      setSelectedCustomer(full);
+      const c = await customerService.getById(id);
+      setSelectedCustomer(c);
     } catch (err) {
-      alert('Could not load profile: ' + err.message);
+      alert('Failed to load profile: ' + err.message);
     } finally {
       setLoading(false);
     }
@@ -95,7 +97,7 @@ export function Customers() {
     setFormError(null);
 
     if (!formData.name.trim()) {
-      setFormError('Customer name is required.');
+      setFormError('Customer full name is required.');
       return;
     }
     if (!/^\d{10}$/.test(formData.phone.trim())) {
@@ -123,11 +125,11 @@ export function Customers() {
     <div className="page-container">
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h2 className="page-title">Customer Directory</h2>
-          <p className="page-subtitle">Search, register, and manage pawn customer accounts</p>
+          <h2 className="page-title">{t('customer_directory')}</h2>
+          <p className="page-subtitle">{t('customer_subtitle')}</p>
         </div>
         <button className="btn btn-primary" onClick={openNewCustomerModal}>
-          + Register Customer
+          {t('register_customer')}
         </button>
       </div>
 
@@ -137,19 +139,19 @@ export function Customers() {
           <input
             type="text"
             className="form-control"
-            placeholder="Search by customer name, 10-digit phone, or code (e.g. CUST-0001)..."
+            placeholder={t('search_customer_placeholder')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{ flex: 1 }}
           />
-          <button type="submit" className="btn btn-primary">Search</button>
+          <button type="submit" className="btn btn-primary">{t('search')}</button>
           {searchQuery && (
             <button
               type="button"
               className="btn btn-secondary"
               onClick={() => { setSearchQuery(''); loadCustomers(''); }}
             >
-              Reset
+              {t('reset')}
             </button>
           )}
         </form>
@@ -162,68 +164,97 @@ export function Customers() {
       )}
 
       {/* Customers Table */}
-      <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
-        <div style={{ overflowX: 'auto' }}>
-          <table className="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+      <div className="table-card">
+        <div className="table-responsive">
+          <table className="table">
             <thead>
-              <tr style={{ background: '#f8fafc', borderBottom: '1px solid var(--border-color)', textAlign: 'left' }}>
-                <th style={{ padding: '0.75rem 1rem' }}>Code</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Name</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Phone</th>
-                <th style={{ padding: '0.75rem 1rem' }}>City / Address</th>
-                <th style={{ padding: '0.75rem 1rem' }}>ID Proof</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Actions</th>
+              <tr>
+                <th style={{ width: '120px' }}>{t('customer_code')}</th>
+                <th>{t('customer_name')}</th>
+                <th>{t('primary_mobile')}</th>
+                <th>{t('city_town')}</th>
+                <th>{t('id_proof_type')}</th>
+                <th style={{ textAlign: 'right', width: '160px' }}>{t('actions')}</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="6" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                  <td colSpan="6" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
                     Loading customers...
                   </td>
                 </tr>
               ) : customers.length === 0 ? (
                 <tr>
-                  <td colSpan="6" style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-                    No customer records found. Click <strong>+ Register Customer</strong> to create one.
+                  <td colSpan="6" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                    {t('no_customers_found')}
                   </td>
                 </tr>
               ) : (
                 customers.map((c) => (
-                  <tr key={c.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '0.75rem 1rem' }}>
-                      <span className="badge badge-primary" style={{ fontFamily: 'monospace' }}>
+                  <tr key={c.id}>
+                    <td>
+                      <span className="badge badge-primary" style={{ fontFamily: 'monospace', fontWeight: 800 }}>
                         {c.customer_code}
                       </span>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: '500' }}>{c.name}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{c.phone}</td>
-                    <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>
-                      {c.address ? `${c.address}, ${c.city}` : c.city}
+                    <td>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <div style={{
+                          width: '34px',
+                          height: '34px',
+                          borderRadius: '50%',
+                          background: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)',
+                          color: '#92400e',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontWeight: 800,
+                          fontSize: '0.8rem',
+                          boxShadow: '0 1px 3px rgba(217, 119, 6, 0.2)'
+                        }}>
+                          {(c.name || 'CU').slice(0, 2).toUpperCase()}
+                        </div>
+                        <div>
+                          <div style={{ fontWeight: 700, color: 'var(--text-dark)' }}>{c.name}</div>
+                          {c.alternate_phone && (
+                            <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>Alt: {c.alternate_phone}</div>
+                          )}
+                        </div>
+                      </div>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
+                    <td>
+                      <span style={{ fontWeight: 600, fontFamily: 'monospace' }}>📞 {c.phone}</span>
+                    </td>
+                    <td style={{ color: 'var(--text-muted)' }}>
+                      {c.address ? `${c.address}, ${c.city}` : (c.city || '—')}
+                    </td>
+                    <td>
                       {c.id_proof_type ? (
-                        <span style={{ fontSize: '0.85rem' }}>
-                          {c.id_proof_type}: {c.id_proof_number || 'N/A'}
+                        <span className="badge badge-secondary" style={{ fontSize: '0.75rem' }}>
+                          {c.id_proof_type}: {c.id_proof_number || 'Verified'}
                         </span>
                       ) : (
-                        <span style={{ color: '#94a3b8' }}>None</span>
+                        <span style={{ color: '#94a3b8' }}>—</span>
                       )}
                     </td>
-                    <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
-                      <button
-                        className="btn btn-sm btn-secondary"
-                        style={{ marginRight: '0.5rem' }}
-                        onClick={() => viewCustomerProfile(c.id)}
-                      >
-                        Profile
-                      </button>
-                      <button
-                        className="btn btn-sm btn-outline"
-                        onClick={() => openEditModal(c)}
-                      >
-                        Edit
-                      </button>
+                    <td style={{ textAlign: 'right' }}>
+                      <div style={{ display: 'inline-flex', gap: '0.4rem' }}>
+                        <button
+                          className="btn btn-sm btn-secondary"
+                          onClick={() => viewCustomerProfile(c.id)}
+                          title="View Profile"
+                        >
+                          👁️ {t('view')}
+                        </button>
+                        <button
+                          className="btn btn-sm btn-outline"
+                          onClick={() => openEditModal(c)}
+                          title="Edit Customer"
+                        >
+                          ✏️ {t('edit')}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))
@@ -233,32 +264,32 @@ export function Customers() {
         </div>
       </div>
 
-      {/* Customer Profile Drawer / Modal */}
+      {/* Customer Profile Modal */}
       {selectedCustomer && (
         <div className="modal-backdrop" onClick={() => setSelectedCustomer(null)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '640px' }}>
             <div className="modal-header">
-              <h3>Customer Profile: {selectedCustomer.name}</h3>
+              <h3>{t('customer_name')}: {selectedCustomer.name}</h3>
               <button className="close-btn" onClick={() => setSelectedCustomer(null)}>×</button>
             </div>
             <div className="modal-body">
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Customer Code</span>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('customer_code')}</span>
                   <div style={{ fontWeight: '600', fontSize: '1.1rem', color: 'var(--primary-color)' }}>
                     {selectedCustomer.customer_code}
                   </div>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Phone Number</span>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('primary_mobile')}</span>
                   <div style={{ fontWeight: '600' }}>{selectedCustomer.phone}</div>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Address</span>
-                  <div>{selectedCustomer.address || 'Not provided'}</div>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('street_address')}</span>
+                  <div>{selectedCustomer.address || '—'}, {selectedCustomer.city || '—'}</div>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>KYC Document</span>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('id_proof_type')}</span>
                   <div>
                     {selectedCustomer.id_proof_type} {selectedCustomer.id_proof_number ? `(${selectedCustomer.id_proof_number})` : ''}
                   </div>
@@ -266,7 +297,7 @@ export function Customers() {
               </div>
 
               <h4 style={{ marginBottom: '0.75rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.5rem' }}>
-                Loan History ({selectedCustomer.loans ? selectedCustomer.loans.length : 0})
+                {t('loans')} ({selectedCustomer.loans ? selectedCustomer.loans.length : 0})
               </h4>
               {(!selectedCustomer.loans || selectedCustomer.loans.length === 0) ? (
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>No loans associated with this customer yet.</p>
@@ -275,11 +306,11 @@ export function Customers() {
                   <table style={{ width: '100%', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ textAlign: 'left', borderBottom: '1px solid #e2e8f0' }}>
-                        <th>Loan #</th>
-                        <th>Date</th>
-                        <th>Principal</th>
-                        <th>Rate</th>
-                        <th>Status</th>
+                        <th>{t('loan_number')}</th>
+                        <th>{t('date')}</th>
+                        <th>{t('principal_amount')}</th>
+                        <th>{t('interest_rate')}</th>
+                        <th>{t('status')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -303,7 +334,7 @@ export function Customers() {
             </div>
             <div className="modal-footer">
               <button className="btn btn-secondary" onClick={() => setSelectedCustomer(null)}>
-                Close
+                {t('close')}
               </button>
             </div>
           </div>
@@ -315,7 +346,7 @@ export function Customers() {
         <div className="modal-backdrop" onClick={() => !saving && setShowModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '520px' }}>
             <div className="modal-header">
-              <h3>{isEditing ? 'Edit Customer' : 'Register New Customer'}</h3>
+              <h3>{isEditing ? t('edit_customer_title') : t('register_customer_title')}</h3>
               <button className="close-btn" onClick={() => !saving && setShowModal(false)}>×</button>
             </div>
             <form onSubmit={handleSubmit}>
@@ -326,12 +357,12 @@ export function Customers() {
                   </div>
                 )}
                 <div className="form-group" style={{ marginBottom: '1rem' }}>
-                  <label className="form-label">Full Name *</label>
+                  <label className="form-label">{t('full_name')}</label>
                   <input
                     type="text"
                     required
                     className="form-control"
-                    placeholder="Enter customer name"
+                    placeholder={t('full_name')}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   />
@@ -339,7 +370,7 @@ export function Customers() {
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
                   <div className="form-group">
-                    <label className="form-label">Primary Mobile *</label>
+                    <label className="form-label">{t('primary_mobile')}</label>
                     <input
                       type="tel"
                       required
@@ -351,7 +382,7 @@ export function Customers() {
                     />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Alternate Mobile</label>
+                    <label className="form-label">{t('alternate_mobile')}</label>
                     <input
                       type="tel"
                       maxLength="10"
@@ -364,11 +395,11 @@ export function Customers() {
                 </div>
 
                 <div className="form-group" style={{ marginBottom: '1rem' }}>
-                  <label className="form-label">Street Address</label>
+                  <label className="form-label">{t('street_address')}</label>
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="House no, Street name"
+                    placeholder="Door No, Street Name, Area"
                     value={formData.address}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                   />
@@ -376,44 +407,43 @@ export function Customers() {
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
                   <div className="form-group">
-                    <label className="form-label">City / Town</label>
+                    <label className="form-label">{t('city_town')}</label>
                     <input
                       type="text"
                       className="form-control"
-                      placeholder="e.g. Tirunelveli (optional)"
+                      placeholder="e.g. Tirunelveli, Chennai"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">ID Proof Type</label>
+                    <label className="form-label">{t('id_proof_type')}</label>
                     <select
                       className="form-control"
                       value={formData.id_proof_type}
                       onChange={(e) => setFormData({ ...formData, id_proof_type: e.target.value })}
                     >
-                      <option value="AADHAAR">Aadhaar Card</option>
-                      <option value="PAN">PAN Card</option>
-                      <option value="VOTER_ID">Voter ID</option>
-                      <option value="DRIVING_LICENSE">Driving License</option>
-                      <option value="RATION_CARD">Ration Card</option>
+                      <option value="AADHAAR">{t('aadhaar_card')}</option>
+                      <option value="PAN">{t('pan_card')}</option>
+                      <option value="VOTER_ID">{t('voter_id')}</option>
+                      <option value="DRIVING_LICENSE">{t('driving_license')}</option>
+                      <option value="RATION_CARD">{t('ration_card')}</option>
                       <option value="OTHER">Other</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="form-group">
-                  <label className="form-label">ID Proof Number / Ref</label>
+                  <label className="form-label">{t('id_proof_number')}</label>
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="e.g. 12-digit Aadhaar or PAN"
+                    placeholder="Document identification number"
                     value={formData.id_proof_number}
                     onChange={(e) => setFormData({ ...formData, id_proof_number: e.target.value })}
                   />
                 </div>
               </div>
-
               <div className="modal-footer">
                 <button
                   type="button"
@@ -421,10 +451,10 @@ export function Customers() {
                   disabled={saving}
                   onClick={() => setShowModal(false)}
                 >
-                  Cancel
+                  {t('cancel')}
                 </button>
                 <button type="submit" className="btn btn-primary" disabled={saving}>
-                  {saving ? 'Saving...' : isEditing ? 'Update Customer' : 'Save Customer'}
+                  {saving ? t('saving') : t('save_customer_btn')}
                 </button>
               </div>
             </form>

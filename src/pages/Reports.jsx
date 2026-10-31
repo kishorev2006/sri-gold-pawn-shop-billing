@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { reportService } from '../services/reportService';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Reports() {
+  const { t } = useLanguage();
   const [reportType, setReportType] = useState('LOANS'); // 'LOANS', 'OVERDUE', 'COLLECTIONS'
   const [statusFilter, setStatusFilter] = useState('ALL'); // 'ALL', 'ACTIVE', 'CLOSED'
   const [startDate, setStartDate] = useState('');
@@ -126,38 +128,41 @@ export function Reports() {
     <div className="page-container">
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h2 className="page-title">Business Reports & Ledger</h2>
-          <p className="page-subtitle">Loan registers, overdue portfolios, repayment collections, and exports</p>
+          <h2 className="page-title">{t('reports_title')}</h2>
+          <p className="page-subtitle">{t('reports_subtitle')}</p>
         </div>
         <button
           className="btn btn-secondary"
           onClick={handleExportCSV}
           disabled={!reportData || !reportData.items || reportData.items.length === 0}
         >
-          📥 Export CSV
+          {t('export_csv_btn')}
         </button>
       </div>
 
       {/* Report Type Navigation Tabs */}
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.5rem' }}>
+      <div className="filter-tab-bar" style={{ marginBottom: '1.5rem' }}>
         <button
-          className={`btn ${reportType === 'LOANS' ? 'btn-primary' : 'btn-secondary'}`}
+          type="button"
+          className={`filter-tab-btn ${reportType === 'LOANS' ? 'active' : ''}`}
           onClick={() => { setReportType('LOANS'); setStatusFilter('ALL'); }}
         >
-          📄 Loan Register
+          📄 {t('report_loan_register')}
         </button>
         <button
-          className={`btn ${reportType === 'OVERDUE' ? 'btn-primary' : 'btn-secondary'}`}
+          type="button"
+          className={`filter-tab-btn ${reportType === 'OVERDUE' ? 'active' : ''}`}
           onClick={() => { setReportType('OVERDUE'); }}
-          style={reportType === 'OVERDUE' ? { backgroundColor: '#dc2626' } : {}}
+          style={reportType === 'OVERDUE' ? { color: '#dc2626' } : {}}
         >
-          ⚠️ Overdue Loans Report
+          ⚠️ {t('overdue_loans_count')}
         </button>
         <button
-          className={`btn ${reportType === 'COLLECTIONS' ? 'btn-primary' : 'btn-secondary'}`}
+          type="button"
+          className={`filter-tab-btn ${reportType === 'COLLECTIONS' ? 'active' : ''}`}
           onClick={() => setReportType('COLLECTIONS')}
         >
-          💰 Repayment & Collections Register
+          💰 {t('report_collection')}
         </button>
       </div>
 
@@ -235,52 +240,50 @@ export function Reports() {
 
       {/* Report Summary Metric Cards */}
       {reportData?.totals && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
-          <div className="card" style={{ padding: '1rem', margin: 0 }}>
-            <div className="info-label">Total Records</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 700, marginTop: '0.25rem' }}>
-              {reportData.totals.count}
-            </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+          <div className="metric-card">
+            <span className="metric-label">Total Records</span>
+            <div className="metric-value">{reportData.totals.count}</div>
           </div>
 
           {reportType === 'COLLECTIONS' ? (
             <>
-              <div className="card" style={{ padding: '1rem', margin: 0 }}>
-                <div className="info-label">Total Received</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#15803d', marginTop: '0.25rem' }}>
+              <div className="metric-card success">
+                <span className="metric-label">Total Received</span>
+                <div className="metric-value" style={{ color: '#059669', fontSize: '1.6rem' }}>
                   {formatRupees(reportData.totals.sumTotalPaise)}
                 </div>
               </div>
-              <div className="card" style={{ padding: '1rem', margin: 0 }}>
-                <div className="info-label">Principal Recovered</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, marginTop: '0.25rem' }}>
+              <div className="metric-card">
+                <span className="metric-label">Principal Recovered</span>
+                <div className="metric-value" style={{ fontSize: '1.6rem' }}>
                   {formatRupees(reportData.totals.sumPrincipalPaise)}
                 </div>
               </div>
-              <div className="card" style={{ padding: '1rem', margin: 0 }}>
-                <div className="info-label">Interest Earned</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#b45309', marginTop: '0.25rem' }}>
+              <div className="metric-card info">
+                <span className="metric-label">Interest Earned</span>
+                <div className="metric-value" style={{ color: '#2563eb', fontSize: '1.6rem' }}>
                   {formatRupees(reportData.totals.sumInterestPaise)}
                 </div>
               </div>
             </>
           ) : (
             <>
-              <div className="card" style={{ padding: '1rem', margin: 0 }}>
-                <div className="info-label">Total Principal</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, marginTop: '0.25rem' }}>
+              <div className="metric-card">
+                <span className="metric-label">Total Principal</span>
+                <div className="metric-value" style={{ fontSize: '1.6rem' }}>
                   {formatRupees(reportData.totals.sumPrincipalPaise)}
                 </div>
               </div>
-              <div className="card" style={{ padding: '1rem', margin: 0 }}>
-                <div className="info-label">Outstanding Principal</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#b45309', marginTop: '0.25rem' }}>
+              <div className="metric-card danger">
+                <span className="metric-label">Outstanding Principal</span>
+                <div className="metric-value" style={{ color: '#dc2626', fontSize: '1.6rem' }}>
                   {formatRupees(reportData.totals.sumOutstandingPrincipalPaise)}
                 </div>
               </div>
-              <div className="card" style={{ padding: '1rem', margin: 0 }}>
-                <div className="info-label">Total Net Gold</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#d97706', marginTop: '0.25rem' }}>
+              <div className="metric-card">
+                <span className="metric-label">Total Net Gold</span>
+                <div className="metric-value" style={{ color: '#92400e', fontSize: '1.6rem' }}>
                   {formatGrams(reportData.totals.sumNetWeightMg)}
                 </div>
               </div>
@@ -290,100 +293,106 @@ export function Reports() {
       )}
 
       {/* Main Table Display */}
-      <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+      <div className="table-card">
         {loading ? (
-          <div style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-            Generating report...
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+            Generating report register...
           </div>
         ) : !reportData || reportData.items.length === 0 ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-            <h3>No Records Match Filter Criteria</h3>
-            <p style={{ marginTop: '0.5rem' }}>Try expanding your date range or clearing search filters.</p>
+          <div style={{ padding: '3.5rem 2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+            <h3 style={{ fontSize: '1.2rem', color: 'var(--text-dark)' }}>No Records Match Filter Criteria</h3>
+            <p style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>Try expanding your date range or clearing search filters.</p>
           </div>
         ) : reportType === 'COLLECTIONS' ? (
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
-            <thead>
-              <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid var(--border-color)', color: 'var(--text-muted)' }}>
-                <th style={{ padding: '0.75rem 1rem' }}>Receipt #</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Date</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Loan #</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Customer</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Mode</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Principal</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Interest</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {reportData.items.map((r) => (
-                <tr key={r.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                  <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#15803d' }}>{r.receipt_number}</td>
-                  <td style={{ padding: '0.75rem 1rem' }}>{r.payment_date}</td>
-                  <td style={{ padding: '0.75rem 1rem', fontWeight: 600 }}>{r.loan_number}</td>
-                  <td style={{ padding: '0.75rem 1rem' }}>
-                    <div>{r.customer_name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{r.customer_phone}</div>
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem' }}>
-                    <span className="badge badge-secondary">{r.payment_mode}</span>
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>{formatRupees(r.principal_component_paise)}</td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>{formatRupees(r.interest_component_paise)}</td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700 }}>{formatRupees(r.total_amount_paise)}</td>
+          <div className="table-responsive">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Receipt #</th>
+                  <th>Date</th>
+                  <th>Loan #</th>
+                  <th>Customer</th>
+                  <th>Mode</th>
+                  <th style={{ textAlign: 'right' }}>Principal</th>
+                  <th style={{ textAlign: 'right' }}>Interest</th>
+                  <th style={{ textAlign: 'right' }}>Total</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {reportData.items.map((r) => (
+                  <tr key={r.id}>
+                    <td style={{ fontWeight: 800, color: '#059669', fontFamily: 'monospace' }}>{r.receipt_number}</td>
+                    <td>{r.payment_date}</td>
+                    <td style={{ fontWeight: 700, color: 'var(--primary-color)', fontFamily: 'monospace' }}>{r.loan_number}</td>
+                    <td>
+                      <div style={{ fontWeight: 700, color: 'var(--text-dark)' }}>{r.customer_name}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{r.customer_phone}</div>
+                    </td>
+                    <td>
+                      <span className="badge badge-secondary">{r.payment_mode}</span>
+                    </td>
+                    <td className="num-col" style={{ textAlign: 'right' }}>{formatRupees(r.principal_component_paise)}</td>
+                    <td className="num-col" style={{ textAlign: 'right' }}>{formatRupees(r.interest_component_paise)}</td>
+                    <td className="num-col" style={{ textAlign: 'right', fontWeight: 800, color: '#059669' }}>{formatRupees(r.total_amount_paise)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         ) : (
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
-            <thead>
-              <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid var(--border-color)', color: 'var(--text-muted)' }}>
-                <th style={{ padding: '0.75rem 1rem' }}>Loan #</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Pledge Date</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Maturity Date</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Customer</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Net Gold Wt</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Principal</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Remaining</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {reportData.items.map((r) => (
-                <tr key={r.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                  <td style={{ padding: '0.75rem 1rem', fontWeight: 600 }}>{r.loan_number}</td>
-                  <td style={{ padding: '0.75rem 1rem' }}>{r.pledge_date || '-'}</td>
-                  <td style={{ padding: '0.75rem 1rem', color: r.is_overdue ? '#b91c1c' : 'inherit', fontWeight: r.is_overdue ? 600 : 'normal' }}>
-                    {r.maturity_date || 'N/A'}
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem' }}>
-                    <div>{r.customer_name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{r.customer_phone}</div>
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 600, color: '#b45309' }}>
-                    {formatGrams(r.total_net_weight_mg)}
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
-                    {formatRupees(r.principal_amount_paise)}
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700 }}>
-                    {formatRupees(r.remaining_principal_paise)}
-                  </td>
-                  <td style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>
-                    {r.is_overdue ? (
-                      <span className="badge" style={{ backgroundColor: '#fee2e2', color: '#b91c1c' }}>
-                        OVERDUE
-                      </span>
-                    ) : (
-                      <span className={`badge ${r.status === 'ACTIVE' ? 'badge-primary' : 'badge-success'}`}>
-                        {r.status}
-                      </span>
-                    )}
-                  </td>
+          <div className="table-responsive">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Loan #</th>
+                  <th>Pledge Date</th>
+                  <th>Maturity Date</th>
+                  <th>Customer</th>
+                  <th style={{ textAlign: 'right' }}>Net Gold Wt</th>
+                  <th style={{ textAlign: 'right' }}>Principal</th>
+                  <th style={{ textAlign: 'right' }}>Remaining</th>
+                  <th style={{ textAlign: 'center' }}>Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {reportData.items.map((r) => (
+                  <tr key={r.id}>
+                    <td style={{ fontWeight: 800, color: 'var(--primary-color)', fontFamily: 'monospace' }}>{r.loan_number}</td>
+                    <td>{r.pledge_date || '-'}</td>
+                    <td>
+                      <span style={{ color: r.is_overdue ? '#dc2626' : 'inherit', fontWeight: r.is_overdue ? 800 : 500 }}>
+                        {r.maturity_date || 'N/A'}
+                      </span>
+                    </td>
+                    <td>
+                      <div style={{ fontWeight: 700, color: 'var(--text-dark)' }}>{r.customer_name}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{r.customer_phone}</div>
+                    </td>
+                    <td className="num-col" style={{ textAlign: 'right', fontWeight: 700, color: '#92400e' }}>
+                      {formatGrams(r.total_net_weight_mg)}
+                    </td>
+                    <td className="num-col" style={{ textAlign: 'right' }}>
+                      {formatRupees(r.principal_amount_paise)}
+                    </td>
+                    <td className="num-col" style={{ textAlign: 'right', fontWeight: 800, color: r.is_overdue ? '#dc2626' : 'inherit' }}>
+                      {formatRupees(r.remaining_principal_paise)}
+                    </td>
+                    <td style={{ textAlign: 'center' }}>
+                      {r.is_overdue ? (
+                        <span className="badge badge-danger">
+                          OVERDUE
+                        </span>
+                      ) : (
+                        <span className={`badge ${r.status === 'ACTIVE' ? 'badge-primary' : 'badge-success'}`}>
+                          {r.status}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { loanService } from '../services/loanService';
 import { customerService } from '../services/customerService';
+import { useLanguage } from '../context/LanguageContext';
+import { InvoiceModal } from '../components/InvoiceModal';
 
 export function Loans() {
   const navigate = useNavigate();
+  const { t, language } = useLanguage();
   const [loans, setLoans] = useState([]);
 
   const [loading, setLoading] = useState(true);
@@ -12,7 +15,7 @@ export function Loans() {
   const [statusFilter, setStatusFilter] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Loan Detail Modal
+  // Loan Detail / Invoice Modal
   const [selectedLoan, setSelectedLoan] = useState(null);
 
   // New Loan Modal State
@@ -25,7 +28,7 @@ export function Loans() {
   const [savingLoan, setSavingLoan] = useState(false);
   const [createError, setCreateError] = useState(null);
 
-  // Custom Ornament inline modal / popover
+  // Custom Ornament inline modal
   const [showCustomOrnamentModal, setShowCustomOrnamentModal] = useState(false);
   const [customOrnamentName, setCustomOrnamentName] = useState('');
   const [customOrnamentPurity, setCustomOrnamentPurity] = useState('22K');
@@ -34,14 +37,12 @@ export function Loans() {
   const [targetItemIdxForCustom, setTargetItemIdxForCustom] = useState(null);
 
   // Loan Form State
-  const [loanType, setLoanType] = useState('FIXED'); // 'FIXED' | 'OPEN'
-  const [principalInput, setPrincipalInput] = useState(''); // Rupees string
-  const [interestType, setInterestType] = useState('MONTHLY'); // 'WEEKLY' | 'MONTHLY'
-  const [interestRate, setInterestRate] = useState('1.5'); // % per week or % per month
-  const [interestDuration, setInterestDuration] = useState('12'); // weeks or months
+  const [loanType, setLoanType] = useState('FIXED');
+  const [principalInput, setPrincipalInput] = useState('');
+  const [interestType, setInterestType] = useState('MONTHLY');
+  const [interestRate, setInterestRate] = useState('1.5');
+  const [interestDuration, setInterestDuration] = useState('12');
   const [pledgeDate, setPledgeDate] = useState(new Date().toISOString().split('T')[0]);
-  
-  // Admin-selected maturity date (Optional - admin decides)
   const [maturityDate, setMaturityDate] = useState('');
   const [notes, setNotes] = useState('');
 
@@ -92,8 +93,7 @@ export function Loans() {
     setInterestDuration('12');
     const today = new Date().toISOString().split('T')[0];
     setPledgeDate(today);
-    setMaturityDate(''); // Optional: admin decides whether to set it
-
+    setMaturityDate('');
     setNotes('');
     setItems([
       {
@@ -124,20 +124,20 @@ export function Loans() {
     } catch (e) {
       console.warn('Could not load ornament master', e);
     }
+
     setShowCreateModal(true);
   };
 
-  // Customer search debounced/manual
-  const searchCustomers = async (text) => {
-    setCustomerSearch(text);
-    if (!text.trim()) {
+  const searchCustomers = async (q) => {
+    setCustomerSearch(q);
+    if (!q || q.trim().length < 2) {
       setCustomerResults([]);
       return;
     }
     try {
       setSearchingCustomer(true);
-      const res = await customerService.search(text);
-      setCustomerResults(res);
+      const res = await customerService.search(q);
+      setCustomerResults(res || []);
     } catch (e) {
       console.error(e);
     } finally {
@@ -145,30 +145,30 @@ export function Loans() {
     }
   };
 
-  // Add Item to Pledged Ornaments
   const addItemRow = () => {
+    const defaultType = ornamentMaster.length > 0 ? ornamentMaster[0].name : 'Ring';
+    const defaultPurity = ornamentMaster.length > 0 ? (ornamentMaster[0].default_purity || '22K') : '22K';
     setItems([
       ...items,
       {
-        ornament_type: ornamentMaster.length > 0 ? ornamentMaster[0].name : 'Ring',
+        ornament_type: defaultType,
         description: '',
         item_count: 1,
         gross_weight_grams: '',
         stone_weight_grams: '0',
-        purity: '22K',
+        purity: defaultPurity,
         estimated_value_rupees: ''
       }
     ]);
   };
 
   const removeItemRow = (idx) => {
-    if (items.length === 1) return;
+    if (items.length <= 1) return;
     setItems(items.filter((_, i) => i !== idx));
   };
 
-  const updateItemField = (idx, field, val) => {
-    if (field === 'ornament_type' && val === '__ADD_CUSTOM__') {
-      // Trigger Add Custom Ornament dialog
+  const updateItemField = (idx, field, value) => {
+    if (field === 'ornament_type' && value === '__ADD_CUSTOM__') {
       setTargetItemIdxForCustom(idx);
       setCustomOrnamentName('');
       setCustomOrnamentPurity('22K');
@@ -178,14 +178,13 @@ export function Loans() {
     }
 
     const updated = [...items];
-    updated[idx][field] = val;
+    updated[idx][field] = value;
     setItems(updated);
   };
 
   const handleSaveCustomOrnament = async (e) => {
     e.preventDefault();
     setCustomOrnamentError(null);
-
     const trimmed = customOrnamentName.trim();
     if (!trimmed || trimmed.length < 2) {
       setCustomOrnamentError('Ornament name must be at least 2 characters.');
@@ -200,11 +199,9 @@ export function Loans() {
         category: 'GOLD'
       });
 
-      // Refresh ornament master list
       const updatedMaster = await loanService.getOrnamentsMaster();
       setOrnamentMaster(updatedMaster);
 
-      // Select newly added ornament in targeted row
       if (targetItemIdxForCustom !== null && items[targetItemIdxForCustom]) {
         const updated = [...items];
         updated[targetItemIdxForCustom].ornament_type = newOrnament.name;
@@ -221,7 +218,6 @@ export function Loans() {
     }
   };
 
-  // Weight Calculations
   const calculateTotals = () => {
     let totalGrossGrams = 0;
     let totalStoneGrams = 0;
@@ -250,7 +246,6 @@ export function Loans() {
 
   const totals = calculateTotals();
 
-  // Create Loan Submit
   const handleCreateLoan = async (e) => {
     e.preventDefault();
     setCreateError(null);
@@ -283,7 +278,6 @@ export function Loans() {
       return;
     }
 
-    // Convert weights to integer milligrams (1g = 1000mg) and money to paise (1₹ = 100 paise)
     const payloadItems = [];
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
@@ -347,9 +341,27 @@ export function Loans() {
 
     try {
       setSavingLoan(true);
-      await loanService.create(payload);
+      const res = await loanService.create(payload);
       setShowCreateModal(false);
       loadLoans();
+
+      // Automatically open the Invoice Modal for the newly created pledge!
+      if (res && res.id) {
+        try {
+          const fullLoan = await loanService.getById(res.id);
+          setSelectedLoan(fullLoan);
+        } catch (e) {
+          setSelectedLoan({
+            ...payload,
+            loan_number: res.loan_number || 'L-NEW',
+            customer_name: selectedCustomer.name,
+            customer_phone: selectedCustomer.phone,
+            customer_code: selectedCustomer.customer_code,
+            customer_address: selectedCustomer.address,
+            customer_city: selectedCustomer.city
+          });
+        }
+      }
     } catch (err) {
       setCreateError(err.message || 'Failed to create loan');
     } finally {
@@ -374,11 +386,43 @@ export function Loans() {
       {/* Header */}
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h2 className="page-title">Pawn Loans Directory</h2>
-          <p className="page-subtitle">Pawn pledges, ornament tracking, and interest records</p>
+          <h2 className="page-title">{t('loan_directory_title')}</h2>
+          <p className="page-subtitle">{t('loan_directory_subtitle')}</p>
         </div>
         <button className="btn btn-primary" onClick={openNewLoanModal}>
-          + New Gold Loan (Pledge)
+          {t('new_gold_loan_btn')}
+        </button>
+      </div>
+
+      {/* Quick Filter Tabs */}
+      <div className="filter-tab-bar">
+        <button
+          type="button"
+          className={`filter-tab-btn ${statusFilter === '' ? 'active' : ''}`}
+          onClick={() => setStatusFilter('')}
+        >
+          {t('all_statuses')} ({loans.length})
+        </button>
+        <button
+          type="button"
+          className={`filter-tab-btn ${statusFilter === 'ACTIVE' ? 'active' : ''}`}
+          onClick={() => setStatusFilter('ACTIVE')}
+        >
+          ● {t('active_only')}
+        </button>
+        <button
+          type="button"
+          className={`filter-tab-btn ${statusFilter === 'OVERDUE' ? 'active' : ''}`}
+          onClick={() => setStatusFilter('OVERDUE')}
+        >
+          ⚠️ {t('overdue_only')}
+        </button>
+        <button
+          type="button"
+          className={`filter-tab-btn ${statusFilter === 'CLOSED' ? 'active' : ''}`}
+          onClick={() => setStatusFilter('CLOSED')}
+        >
+          ✔ {t('closed_only')}
         </button>
       </div>
 
@@ -388,25 +432,23 @@ export function Loans() {
           <input
             type="text"
             className="form-control"
-            placeholder="Search by loan number (e.g. L-0001), customer name, or phone..."
+            placeholder={t('search_loan_placeholder')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{ flex: 1 }}
           />
-          <select
-            className="form-control"
-            style={{ width: '170px' }}
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-          >
-            <option value="">All Statuses</option>
-            <option value="ACTIVE">ACTIVE</option>
-            <option value="OVERDUE">OVERDUE ONLY</option>
-            <option value="CLOSED">CLOSED</option>
-            <option value="DEFAULTED">DEFAULTED</option>
-            <option value="AUCTIONED">AUCTIONED</option>
-          </select>
-          <button type="submit" className="btn btn-primary">Filter</button>
+          <button type="submit" className="btn btn-primary">
+            🔍 {t('filter_btn')}
+          </button>
+          {searchQuery && (
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => { setSearchQuery(''); loadLoans(); }}
+            >
+              {t('reset')}
+            </button>
+          )}
         </form>
       </div>
 
@@ -417,83 +459,89 @@ export function Loans() {
       )}
 
       {/* Loans Data Table */}
-      <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
-        <div style={{ overflowX: 'auto' }}>
-          <table className="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+      <div className="table-card">
+        <div className="table-responsive">
+          <table className="table">
             <thead>
-              <tr style={{ background: '#f8fafc', borderBottom: '1px solid var(--border-color)', textAlign: 'left' }}>
-                <th style={{ padding: '0.75rem 1rem' }}>Loan #</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Pledge Date</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Maturity Date</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Customer</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Principal</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Interest Terms</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Net Weight</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Status</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Action</th>
+              <tr>
+                <th>{t('loan_number')}</th>
+                <th>{t('pledge_date')}</th>
+                <th>{t('maturity_date')}</th>
+                <th>{t('customer')}</th>
+                <th style={{ textAlign: 'right' }}>{t('principal_amount')}</th>
+                <th>{t('interest_rate')}</th>
+                <th>{t('net_gold_weight')}</th>
+                <th>{t('status')}</th>
+                <th style={{ textAlign: 'right', width: '130px' }}>{t('actions')}</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="9" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-                    Loading loans...
+                  <td colSpan="9" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                    Loading pawn loans...
                   </td>
                 </tr>
               ) : loans.length === 0 ? (
                 <tr>
-                  <td colSpan="9" style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-                    No pawn loans found. Click <strong>+ New Gold Loan (Pledge)</strong> to create one.
+                  <td colSpan="9" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                    No pawn loans found. Click <strong>{t('new_gold_loan_btn')}</strong> to create one.
                   </td>
                 </tr>
               ) : (
                 loans.map((ln) => (
-                  <tr key={ln.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '0.75rem 1rem', fontFamily: 'monospace', fontWeight: '600' }}>
-                      <span style={{ color: 'var(--primary-color)' }}>{ln.loan_number}</span>
-                      <span className="badge" style={{ marginLeft: '6px', fontSize: '0.65rem', padding: '2px 5px', backgroundColor: ln.loan_type === 'OPEN' ? '#e0e7ff' : '#f1f5f9', color: ln.loan_type === 'OPEN' ? '#3730a3' : '#475569' }}>
-                        {ln.loan_type || 'FIXED'}
-                      </span>
+                  <tr key={ln.id}>
+                    <td>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <span style={{ fontWeight: 800, color: 'var(--primary-color)', fontFamily: 'monospace', fontSize: '0.95rem' }}>
+                          {ln.loan_number}
+                        </span>
+                        <span className="badge badge-secondary" style={{ fontSize: '0.65rem' }}>
+                          {ln.loan_type || 'FIXED'}
+                        </span>
+                      </div>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{ln.pledge_date || ln.loan_date}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
-                      <span style={{ fontWeight: ln.is_overdue ? '600' : 'normal', color: ln.is_overdue ? 'var(--danger)' : 'inherit' }}>
+                    <td>{ln.pledge_date || ln.loan_date}</td>
+                    <td>
+                      <span style={{ fontWeight: ln.is_overdue ? 800 : 500, color: ln.is_overdue ? '#dc2626' : 'inherit' }}>
                         {ln.maturity_date || ln.due_date || (ln.loan_type === 'OPEN' ? <em style={{ color: 'var(--text-muted)' }}>Open</em> : '-')}
                       </span>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
-                      <div style={{ fontWeight: '500' }}>{ln.customer_name}</div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{ln.customer_phone}</div>
+                    <td>
+                      <div style={{ fontWeight: 700, color: 'var(--text-dark)' }}>{ln.customer_name}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{ln.customer_phone}</div>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: '600' }}>
+                    <td className="num-col" style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem' }}>
                       ₹{(ln.principal_amount_paise / 100).toLocaleString('en-IN')}
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
-                      <div>{ln.monthly_interest_rate_pct}% / {ln.interest_type === 'WEEKLY' ? 'wk' : 'mo'}</div>
-                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                        {ln.interest_duration} {ln.interest_type === 'WEEKLY' ? 'wks' : 'mos'}
+                    <td>
+                      <div style={{ fontWeight: 600 }}>{ln.monthly_interest_rate_pct}% / {ln.interest_type === 'WEEKLY' ? (language === 'ta' ? 'வாரம்' : 'wk') : (language === 'ta' ? 'மாதம்' : 'mo')}</div>
+                      <div style={{ fontSize: '0.725rem', color: '#64748b' }}>
+                        {ln.interest_duration} {ln.interest_type === 'WEEKLY' ? (language === 'ta' ? 'வாரங்கள்' : 'wks') : (language === 'ta' ? 'மாதங்கள்' : 'mos')}
                       </div>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
-                      {(ln.total_net_weight_mg / 1000).toFixed(3)} g
-                      <span style={{ fontSize: '0.75rem', color: '#64748b', marginLeft: '4px' }}>
-                        ({ln.total_item_count} items)
-                      </span>
+                    <td>
+                      <div style={{ fontWeight: 700, color: '#92400e' }}>
+                        {(ln.total_net_weight_mg / 1000).toFixed(3)} g
+                      </div>
+                      <div style={{ fontSize: '0.725rem', color: '#64748b' }}>
+                        {ln.total_item_count} {language === 'ta' ? 'நகைகள்' : 'items'}
+                      </div>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
+                    <td>
                       {ln.is_overdue && ln.status === 'ACTIVE' ? (
-                        <span className="badge" style={{ backgroundColor: '#fee2e2', color: '#b91c1c' }}>
-                          OVERDUE
+                        <span className="badge badge-danger">
+                          ⚠️ {t('status_overdue')}
                         </span>
                       ) : (
-                        <span className={`badge ${ln.status === 'ACTIVE' ? 'badge-success' : 'badge-secondary'}`}>
-                          {ln.status}
+                        <span className={`badge ${ln.status === 'ACTIVE' ? 'badge-primary' : 'badge-success'}`}>
+                          {ln.status === 'ACTIVE' ? `● ${t('status_active')}` : `✔ ${t('status_closed')}`}
                         </span>
                       )}
                     </td>
-                    <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
+                    <td style={{ textAlign: 'right' }}>
                       <button className="btn btn-sm btn-secondary" onClick={() => viewLoanDetails(ln.id)}>
-                        Details
+                        📜 {t('view')}
                       </button>
                     </td>
                   </tr>
@@ -509,7 +557,7 @@ export function Loans() {
         <div className="modal-backdrop" onClick={() => !savingLoan && setShowCreateModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '1100px', width: '96vw' }}>
             <div className="modal-header">
-              <h3>Create New Gold Pledge Loan</h3>
+              <h3>{t('create_pledge_title')}</h3>
               <button className="close-btn" onClick={() => !savingLoan && setShowCreateModal(false)}>×</button>
             </div>
             <form onSubmit={handleCreateLoan}>
@@ -522,13 +570,13 @@ export function Loans() {
 
                 {/* Section 1: Customer Selection */}
                 <div style={{ marginBottom: '1.25rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border-color)' }}>
-                  <label className="form-label" style={{ fontWeight: '600' }}>1. Customer Selection *</label>
+                  <label className="form-label" style={{ fontWeight: '600' }}>{t('step1_select_customer')} *</label>
                   {!selectedCustomer ? (
                     <div>
                       <input
                         type="text"
                         className="form-control"
-                        placeholder="Search existing customer by name, mobile, or CUST code..."
+                        placeholder={t('search_existing_customer')}
                         value={customerSearch}
                         onChange={(e) => searchCustomers(e.target.value)}
                       />
@@ -560,7 +608,7 @@ export function Loans() {
                           ))}
                         </div>
                       )}
-                      {searchingCustomer && <p style={{ fontSize: '0.8rem', color: '#64748b' }}>Searching...</p>}
+                      {searchingCustomer && <p style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('searching')}</p>}
                     </div>
                   ) : (
                     <div style={{
@@ -583,7 +631,7 @@ export function Loans() {
                         className="btn btn-sm btn-outline"
                         onClick={() => setSelectedCustomer(null)}
                       >
-                        Change
+                        {t('reset')}
                       </button>
                     </div>
                   )}
@@ -593,23 +641,23 @@ export function Loans() {
                 <div style={{ marginBottom: '1.25rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
                     <label className="form-label" style={{ fontWeight: '600', margin: 0 }}>
-                      2. Pledged Gold Ornaments & Weight Calculator *
+                      {t('step3_ornaments')} *
                     </label>
                     <button type="button" className="btn btn-sm btn-secondary" onClick={addItemRow}>
-                      + Add Item
+                      {t('add_another_item')}
                     </button>
                   </div>
 
                   <table style={{ width: '100%', fontSize: '0.875rem', borderCollapse: 'collapse' }}>
                     <thead>
                       <tr style={{ background: '#f1f5f9', textAlign: 'left', borderBottom: '1px solid #cbd5e1' }}>
-                        <th style={{ padding: '8px 10px', width: '180px' }}>Ornament</th>
-                        <th style={{ padding: '8px 10px' }}>Description</th>
-                        <th style={{ padding: '8px 10px', width: '70px' }}>Qty</th>
-                        <th style={{ padding: '8px 10px', width: '110px' }}>Gross (g) *</th>
-                        <th style={{ padding: '8px 10px', width: '110px' }}>Stone (g)</th>
-                        <th style={{ padding: '8px 10px', width: '110px' }}>Net (g)</th>
-                        <th style={{ padding: '8px 10px', width: '100px' }}>Purity</th>
+                        <th style={{ padding: '8px 10px', width: '180px' }}>{t('item_type')}</th>
+                        <th style={{ padding: '8px 10px' }}>{t('item_description')}</th>
+                        <th style={{ padding: '8px 10px', width: '70px' }}>{t('item_count')}</th>
+                        <th style={{ padding: '8px 10px', width: '110px' }}>{t('gross_weight')} *</th>
+                        <th style={{ padding: '8px 10px', width: '110px' }}>{t('stone_weight')}</th>
+                        <th style={{ padding: '8px 10px', width: '110px' }}>{t('net_gold_weight')}</th>
+                        <th style={{ padding: '8px 10px', width: '100px' }}>{t('purity')}</th>
                         <th style={{ padding: '8px 10px', width: '40px' }}></th>
                       </tr>
                     </thead>
@@ -632,7 +680,7 @@ export function Loans() {
                                   <option key={om.id} value={om.name}>{om.name}</option>
                                 ))}
                                 <option value="__ADD_CUSTOM__" style={{ color: 'var(--primary-color)', fontWeight: 'bold' }}>
-                                  + Add Custom Ornament...
+                                  {t('add_custom_ornament_btn')}...
                                 </option>
                               </select>
                             </td>
@@ -725,35 +773,35 @@ export function Loans() {
                     marginTop: '8px',
                     fontSize: '0.9rem'
                   }}>
-                    <span>Total Items: <strong>{totals.totalItems}</strong></span>
-                    <span>Total Gross: <strong>{totals.totalGrossGrams} g</strong></span>
-                    <span>Total Stone: <strong>{totals.totalStoneGrams} g</strong></span>
+                    <span>{t('total_items_count')}: <strong>{totals.totalItems}</strong></span>
+                    <span>{t('total_gross_weight')}: <strong>{totals.totalGrossGrams} g</strong></span>
+                    <span>{t('total_stone_weight')}: <strong>{totals.totalStoneGrams} g</strong></span>
                     <span style={{ color: 'var(--primary-color)' }}>
-                      Total Net Gold: <strong>{totals.totalNetGrams} g</strong>
+                      {t('total_net_gold_weight')}: <strong>{totals.totalNetGrams} g</strong>
                     </span>
                   </div>
                 </div>
 
-                {/* Section 3: Financial Terms & Admin-Selected Dates */}
+                {/* Section 3: Financial Terms & Dates */}
                 <div style={{ paddingTop: '1rem', borderTop: '1px solid var(--border-color)' }}>
-                  <label className="form-label" style={{ fontWeight: '600' }}>3. Loan Terms & Admin-Selected Maturity *</label>
+                  <label className="form-label" style={{ fontWeight: '600' }}>{t('step2_loan_terms')} *</label>
 
                   {/* Row 1: Principal & Interest Type */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr 1fr 1fr 1fr', gap: '0.75rem', marginBottom: '0.75rem' }}>
                     <div className="form-group">
-                      <label className="form-label">Loan Type *</label>
+                      <label className="form-label">{t('loan_type')} *</label>
                       <select
                         className="form-control"
                         value={loanType}
                         onChange={(e) => setLoanType(e.target.value)}
                       >
-                        <option value="FIXED">FIXED (Fixed Term)</option>
-                        <option value="OPEN">OPEN (Flexible / No Due Date)</option>
+                        <option value="FIXED">{t('loan_type_fixed')}</option>
+                        <option value="OPEN">{t('loan_type_open')}</option>
                       </select>
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Principal Amount (₹) *</label>
+                      <label className="form-label">{t('principal_input_label')}</label>
                       <input
                         type="number"
                         step="1"
@@ -767,31 +815,30 @@ export function Loans() {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Interest Type *</label>
+                      <label className="form-label">{t('interest_type_label')} *</label>
                       <select
                         className="form-control"
                         value={interestType}
                         onChange={(e) => {
                           const newType = e.target.value;
                           setInterestType(newType);
-                          // Default reasonable rate/duration for the type
                           if (newType === 'WEEKLY') {
-                            setInterestRate('0.5'); // 0.5% per week
-                            setInterestDuration('12'); // 12 weeks
+                            setInterestRate('0.5');
+                            setInterestDuration('12');
                           } else {
-                            setInterestRate('1.5'); // 1.5% per month
-                            setInterestDuration('12'); // 12 months
+                            setInterestRate('1.5');
+                            setInterestDuration('12');
                           }
                         }}
                       >
-                        <option value="MONTHLY">Monthly Interest</option>
-                        <option value="WEEKLY">Weekly Interest</option>
+                        <option value="MONTHLY">{t('interest_monthly')}</option>
+                        <option value="WEEKLY">{t('interest_weekly')}</option>
                       </select>
                     </div>
 
                     <div className="form-group">
                       <label className="form-label">
-                        Interest Rate (% per {interestType === 'WEEKLY' ? 'week' : 'month'}) *
+                        {t('interest_rate_label')} ({interestType === 'WEEKLY' ? (language === 'ta' ? 'வாரம்' : 'week') : (language === 'ta' ? 'மாதம்' : 'month')})
                       </label>
                       <input
                         type="number"
@@ -799,7 +846,7 @@ export function Loans() {
                         min="0"
                         required
                         className="form-control"
-                        placeholder={interestType === 'WEEKLY' ? 'e.g. 0.5' : 'e.g. 1.5'}
+                        placeholder={interestType === 'WEEKLY' ? '0.5' : '1.5'}
                         value={interestRate}
                         onChange={(e) => setInterestRate(e.target.value)}
                       />
@@ -807,7 +854,7 @@ export function Loans() {
 
                     <div className="form-group">
                       <label className="form-label">
-                        Duration ({interestType === 'WEEKLY' ? 'Weeks' : 'Months'}) *
+                        {t('duration_label')} ({interestType === 'WEEKLY' ? t('duration_weeks') : t('duration_months')}) *
                       </label>
                       <input
                         type="number"
@@ -820,10 +867,10 @@ export function Loans() {
                     </div>
                   </div>
 
-                  {/* Row 2: Pledge Date & Admin-Defined Maturity Date */}
+                  {/* Row 2: Pledge Date & Maturity Date */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1.5fr', gap: '0.75rem' }}>
                     <div className="form-group">
-                      <label className="form-label">Pledge Date *</label>
+                      <label className="form-label">{t('pledge_date')} *</label>
                       <input
                         type="date"
                         required
@@ -836,7 +883,7 @@ export function Loans() {
                     <div className="form-group">
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                         <label className="form-label" style={{ margin: 0, color: 'var(--text-dark)' }}>
-                          Maturity Date (Optional)
+                          {t('optional_maturity')}
                         </label>
                         {maturityDate && (
                           <button
@@ -844,7 +891,7 @@ export function Loans() {
                             style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', fontSize: '0.75rem', padding: 0 }}
                             onClick={() => setMaturityDate('')}
                           >
-                            Clear
+                            {t('reset')}
                           </button>
                         )}
                       </div>
@@ -856,13 +903,10 @@ export function Loans() {
                         min={pledgeDate}
                         onChange={(e) => setMaturityDate(e.target.value)}
                       />
-                      <span style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>
-                        Optional: Admin decided date (leave blank if not applicable)
-                      </span>
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Remarks / Notes</label>
+                      <label className="form-label">{t('notes_remarks')}</label>
                       <input
                         type="text"
                         className="form-control"
@@ -882,10 +926,10 @@ export function Loans() {
                   disabled={savingLoan}
                   onClick={() => setShowCreateModal(false)}
                 >
-                  Cancel
+                  {t('cancel')}
                 </button>
                 <button type="submit" className="btn btn-primary" disabled={savingLoan}>
-                  {savingLoan ? 'Processing...' : 'Disburse & Save Loan'}
+                  {savingLoan ? t('issuing_loan') : t('create_loan_submit')}
                 </button>
               </div>
             </form>
@@ -898,7 +942,7 @@ export function Loans() {
         <div className="modal-backdrop" onClick={() => !savingCustomOrnament && setShowCustomOrnamentModal(false)} style={{ zIndex: 1100 }}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '420px' }}>
             <div className="modal-header">
-              <h3>Add Custom Gold Ornament</h3>
+              <h3>{t('add_custom_ornament_btn')}</h3>
               <button className="close-btn" onClick={() => !savingCustomOrnament && setShowCustomOrnamentModal(false)}>×</button>
             </div>
             <form onSubmit={handleSaveCustomOrnament}>
@@ -909,7 +953,7 @@ export function Loans() {
                   </div>
                 )}
                 <div className="form-group" style={{ marginBottom: '1rem' }}>
-                  <label className="form-label">Ornament Name *</label>
+                  <label className="form-label">{t('item_type')} *</label>
                   <input
                     type="text"
                     required
@@ -919,13 +963,10 @@ export function Loans() {
                     value={customOrnamentName}
                     onChange={(e) => setCustomOrnamentName(e.target.value)}
                   />
-                  <span style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '3px' }}>
-                    This item will be saved permanently to your ornament catalog.
-                  </span>
                 </div>
 
                 <div className="form-group">
-                  <label className="form-label">Default Purity</label>
+                  <label className="form-label">{t('purity')}</label>
                   <select
                     className="form-control"
                     value={customOrnamentPurity}
@@ -946,10 +987,10 @@ export function Loans() {
                   disabled={savingCustomOrnament}
                   onClick={() => setShowCustomOrnamentModal(false)}
                 >
-                  Cancel
+                  {t('cancel')}
                 </button>
                 <button type="submit" className="btn btn-primary" disabled={savingCustomOrnament}>
-                  {savingCustomOrnament ? 'Saving...' : 'Add to Catalog'}
+                  {savingCustomOrnament ? t('saving') : t('save')}
                 </button>
               </div>
             </form>
@@ -957,116 +998,13 @@ export function Loans() {
         </div>
       )}
 
-      {/* Loan Details Modal */}
-      {selectedLoan && (
-        <div className="modal-backdrop" onClick={() => setSelectedLoan(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '700px' }}>
-            <div className="modal-header">
-              <h3>Pawn Ticket Details: {selectedLoan.loan_number}</h3>
-              <button className="close-btn" onClick={() => setSelectedLoan(null)}>×</button>
-            </div>
-            <div className="modal-body">
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
-                <div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Customer</span>
-                  <div style={{ fontWeight: '600', fontSize: '1.05rem' }}>{selectedLoan.customer_name}</div>
-                  <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
-                    {selectedLoan.customer_phone} ({selectedLoan.customer_code})
-                  </div>
-                </div>
-                <div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Pledge Date / Maturity Date</span>
-                  <div style={{ fontWeight: '500' }}>
-                    {selectedLoan.pledge_date || selectedLoan.loan_date} / <strong style={{ color: selectedLoan.is_overdue ? 'var(--danger)' : 'inherit' }}>{selectedLoan.maturity_date || selectedLoan.due_date}</strong>
-                  </div>
-                  <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
-                    Duration: {selectedLoan.interest_duration || selectedLoan.term_months} {selectedLoan.interest_type === 'WEEKLY' ? 'Weeks' : 'Months'}
-                  </div>
-                </div>
-                <div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Principal Amount</span>
-                  <div style={{ fontWeight: '700', fontSize: '1.2rem', color: 'var(--primary-color)' }}>
-                    ₹{(selectedLoan.principal_amount_paise / 100).toLocaleString('en-IN')}
-                  </div>
-                </div>
-                <div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Interest Terms</span>
-                  <div style={{ fontWeight: '600' }}>
-                    {selectedLoan.monthly_interest_rate_pct}% per {selectedLoan.interest_type === 'WEEKLY' ? 'week' : 'month'} ({selectedLoan.interest_type})
-                  </div>
-                  <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
-                    Approx ₹{((selectedLoan.principal_amount_paise / 100) * (selectedLoan.monthly_interest_rate_pct / 100)).toFixed(2)} / {selectedLoan.interest_type === 'WEEKLY' ? 'week' : 'month'}
-                  </div>
-                </div>
-              </div>
-
-              <h4 style={{ marginBottom: '0.75rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.4rem' }}>
-                Pledged Ornaments ({selectedLoan.items ? selectedLoan.items.length : 0})
-              </h4>
-              <table style={{ width: '100%', fontSize: '0.85rem', marginBottom: '1rem' }}>
-                <thead>
-                  <tr style={{ textAlign: 'left', borderBottom: '1px solid #cbd5e1' }}>
-                    <th>Item</th>
-                    <th>Qty</th>
-                    <th>Gross</th>
-                    <th>Stone</th>
-                    <th>Net Weight</th>
-                    <th>Purity</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {selectedLoan.items?.map((it) => (
-                    <tr key={it.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                      <td style={{ padding: '6px 0', fontWeight: '500' }}>
-                        {it.ornament_type} {it.description ? `(${it.description})` : ''}
-                      </td>
-                      <td>{it.item_count}</td>
-                      <td>{(it.gross_weight_mg / 1000).toFixed(3)} g</td>
-                      <td>{(it.stone_weight_mg / 1000).toFixed(3)} g</td>
-                      <td style={{ fontWeight: '600' }}>{(it.net_weight_mg / 1000).toFixed(3)} g</td>
-                      <td>{it.purity}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-
-              <div style={{
-                background: '#f8fafc',
-                padding: '8px 12px',
-                borderRadius: '6px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                fontSize: '0.9rem'
-              }}>
-                <span>Total Items: <strong>{selectedLoan.total_item_count}</strong></span>
-                <span>Total Gross: <strong>{(selectedLoan.total_gross_weight_mg / 1000).toFixed(3)} g</strong></span>
-                <span style={{ color: 'var(--primary-color)' }}>
-                  Total Net Gold: <strong>{(selectedLoan.total_net_weight_mg / 1000).toFixed(3)} g</strong>
-                </span>
-              </div>
-            </div>
-            <div className="modal-footer" style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
-              <div>
-                {selectedLoan.status === 'ACTIVE' && (
-                  <button
-                    className="btn btn-primary"
-                    onClick={() => {
-                      setSelectedLoan(null);
-                      navigate('/payments');
-                    }}
-                  >
-                    💳 Record Payment / Settle Loan
-                  </button>
-                )}
-              </div>
-              <button className="btn btn-secondary" onClick={() => setSelectedLoan(null)}>
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Integrated Bilingual Invoice Modal with Print & PDF options */}
+      <InvoiceModal
+        isOpen={Boolean(selectedLoan)}
+        onClose={() => setSelectedLoan(null)}
+        type="LOAN"
+        data={selectedLoan}
+      />
     </div>
   );
 }
-

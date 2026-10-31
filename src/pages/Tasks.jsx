@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { reportService } from '../services/reportService';
+import { useLanguage } from '../context/LanguageContext';
 
 export function Tasks() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [overdueLoans, setOverdueLoans] = useState([]);
@@ -47,11 +49,11 @@ export function Tasks() {
     <div className="page-container">
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <h2 className="page-title">Tasks & Due Reminders</h2>
-          <p className="page-subtitle">Track loans reaching maturity, overdue notices, and daily collection follow-ups</p>
+          <h2 className="page-title">{t('tasks_title')}</h2>
+          <p className="page-subtitle">{t('tasks_subtitle')}</p>
         </div>
         <button className="btn btn-secondary" onClick={loadTasks} disabled={loading}>
-          {loading ? 'Refreshing...' : '🔄 Refresh Reminders'}
+          {loading ? t('refreshing') : t('refresh_data')}
         </button>
       </div>
 
@@ -62,127 +64,170 @@ export function Tasks() {
       )}
 
       {/* Summary Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '1.5rem' }}>
-        <div className="card" style={{ borderLeft: '4px solid #ef4444', margin: 0 }}>
-          <div className="info-label" style={{ color: '#b91c1c' }}>Action Required: Overdue Loans</div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.25rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', marginBottom: '1.75rem' }}>
+        <div className="metric-card danger">
+          <div className="metric-header">
+            <span className="metric-label" style={{ color: 'var(--danger)' }}>⚠️ {t('overdue_loans_count')}</span>
+            <div className="metric-icon-bubble">🚨</div>
+          </div>
+          <div className="metric-value" style={{ color: overdueLoans.length > 0 ? 'var(--danger)' : 'var(--text-dark)' }}>
             {loading ? '...' : overdueLoans.length}
           </div>
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            Maturity date elapsed. Follow up for interest renewal or redemption.
+          <div className="metric-subtext">
+            {overdueLoans.length > 0 ? t('loans_overdue_alert') : 'All loans currently within maturity'}
           </div>
         </div>
 
-        <div className="card" style={{ borderLeft: '4px solid #f59e0b', margin: 0 }}>
-          <div className="info-label" style={{ color: '#b45309' }}>Upcoming Maturities (Next 15 Days)</div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#b45309', marginTop: '0.25rem' }}>
+        <div className="metric-card">
+          <div className="metric-header">
+            <span className="metric-label">📅 {t('maturity_date')} (15 Days)</span>
+            <div className="metric-icon-bubble">⏳</div>
+          </div>
+          <div className="metric-value" style={{ color: upcomingMaturity.length > 0 ? 'var(--gold-accent)' : 'var(--text-dark)' }}>
             {loading ? '...' : upcomingMaturity.length}
           </div>
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            Gold loans maturing soon. Prepare notice alerts if needed.
+          <div className="metric-subtext">
+            Loans maturing in the next 15 days
           </div>
         </div>
       </div>
 
       {/* Overdue Follow-up List */}
-      <div className="card" style={{ marginBottom: '1.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <h3 className="card-title" style={{ margin: 0, color: '#b91c1c' }}>
-            ⚠️ Overdue Loans Follow-up ({overdueLoans.length})
+      <div className="table-card" style={{ marginBottom: '1.75rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.15rem 1.35rem', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-subtle)' }}>
+          <h3 className="card-title" style={{ margin: 0, fontSize: '1.05rem', color: overdueLoans.length > 0 ? 'var(--danger)' : 'var(--text-dark)' }}>
+            <span>⚠️</span> {t('overdue_loans_count')} ({overdueLoans.length})
           </h3>
-          <button className="btn btn-outline btn-sm" onClick={() => navigate('/reports')}>
-            View in Reports
+          <button className="btn btn-secondary btn-sm" onClick={() => navigate('/reports')}>
+            {t('reports')} →
           </button>
         </div>
 
         {overdueLoans.length === 0 ? (
-          <div style={{ padding: '1.5rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-            ✔ No overdue loans currently pending. All active loans are within maturity!
+          <div className="empty-state-card">
+            <div className="empty-state-icon-bubble" style={{ background: 'var(--success-light)', color: 'var(--success)' }}>
+              🛡️
+            </div>
+            <h4 className="empty-state-title" style={{ color: 'var(--success)' }}>
+              All Accounts In Good Standing
+            </h4>
+            <p className="empty-state-desc">
+              No overdue loans currently pending. All active borrower pledges are within their agreed terms.
+            </p>
           </div>
         ) : (
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-muted)', textAlign: 'left' }}>
-                <th style={{ padding: '0.6rem' }}>Loan #</th>
-                <th style={{ padding: '0.6rem' }}>Customer</th>
-                <th style={{ padding: '0.6rem' }}>Maturity Date</th>
-                <th style={{ padding: '0.6rem', textAlign: 'right' }}>Remaining Principal</th>
-                <th style={{ padding: '0.6rem', textAlign: 'center' }}>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {overdueLoans.map((l) => (
-                <tr key={l.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                  <td style={{ padding: '0.6rem', fontWeight: 600 }}>{l.loan_number}</td>
-                  <td style={{ padding: '0.6rem' }}>
-                    <div>{l.customer_name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{l.customer_phone}</div>
-                  </td>
-                  <td style={{ padding: '0.6rem', color: '#b91c1c', fontWeight: 600 }}>
-                    {l.maturity_date}
-                  </td>
-                  <td style={{ padding: '0.6rem', textAlign: 'right', fontWeight: 700 }}>
-                    {formatRupees(l.remaining_principal_paise)}
-                  </td>
-                  <td style={{ padding: '0.6rem', textAlign: 'center' }}>
-                    <button
-                      className="btn btn-primary btn-sm"
-                      onClick={() => navigate('/payments')}
-                    >
-                      Collect
-                    </button>
-                  </td>
+          <div className="table-responsive">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>{t('loan_number')}</th>
+                  <th>{t('customer')}</th>
+                  <th>{t('maturity_date')}</th>
+                  <th style={{ textAlign: 'right' }}>{t('principal_amount')}</th>
+                  <th style={{ textAlign: 'center', width: '160px' }}>{t('actions')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {overdueLoans.map((l) => (
+                  <tr key={l.id}>
+                    <td>
+                      <span style={{ fontWeight: 800, color: 'var(--primary-color)', fontFamily: 'var(--font-mono)' }}>
+                        {l.loan_number}
+                      </span>
+                    </td>
+                    <td>
+                      <div style={{ fontWeight: 700, color: 'var(--text-dark)' }}>{l.customer_name}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{l.customer_phone}</div>
+                    </td>
+                    <td>
+                      <span className="badge badge-danger">
+                        {l.maturity_date}
+                      </span>
+                    </td>
+                    <td className="num-col" style={{ fontWeight: 800, color: 'var(--danger)' }}>
+                      {formatRupees(l.remaining_principal_paise)}
+                    </td>
+                    <td style={{ textAlign: 'center' }}>
+                      <button
+                        className="btn btn-primary btn-sm"
+                        onClick={() => navigate('/payments')}
+                      >
+                        💳 {t('action_record_payment')}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
       {/* Upcoming Maturities */}
-      <div className="card">
-        <h3 className="card-title">📅 Approaching Maturity ({upcomingMaturity.length})</h3>
+      <div className="table-card">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.15rem 1.35rem', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-subtle)' }}>
+          <h3 className="card-title" style={{ margin: 0, fontSize: '1.05rem', color: 'var(--text-dark)' }}>
+            <span>📅</span> {t('maturity_date')} ({upcomingMaturity.length})
+          </h3>
+        </div>
+
         {upcomingMaturity.length === 0 ? (
-          <div style={{ padding: '1.5rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-            No loans maturing within the next 15 days.
+          <div className="empty-state-card">
+            <div className="empty-state-icon-bubble" style={{ background: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
+              ⏳
+            </div>
+            <h4 className="empty-state-title">
+              No Loans Maturing in the Next 15 Days
+            </h4>
+            <p className="empty-state-desc">
+              All active pledge maturity dates are beyond the 15-day alert window. Automated reminders will appear here when loans approach maturity.
+            </p>
           </div>
         ) : (
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-muted)', textAlign: 'left' }}>
-                <th style={{ padding: '0.6rem' }}>Loan #</th>
-                <th style={{ padding: '0.6rem' }}>Customer</th>
-                <th style={{ padding: '0.6rem' }}>Maturity Date</th>
-                <th style={{ padding: '0.6rem', textAlign: 'right' }}>Principal</th>
-                <th style={{ padding: '0.6rem', textAlign: 'center' }}>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {upcomingMaturity.map((l) => (
-                <tr key={l.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                  <td style={{ padding: '0.6rem', fontWeight: 600 }}>{l.loan_number}</td>
-                  <td style={{ padding: '0.6rem' }}>
-                    <div>{l.customer_name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{l.customer_phone}</div>
-                  </td>
-                  <td style={{ padding: '0.6rem', fontWeight: 600, color: '#b45309' }}>
-                    {l.maturity_date}
-                  </td>
-                  <td style={{ padding: '0.6rem', textAlign: 'right', fontWeight: 600 }}>
-                    {formatRupees(l.principal_amount_paise)}
-                  </td>
-                  <td style={{ padding: '0.6rem', textAlign: 'center' }}>
-                    <button
-                      className="btn btn-secondary btn-sm"
-                      onClick={() => navigate('/payments')}
-                    >
-                      Payment
-                    </button>
-                  </td>
+          <div className="table-responsive">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>{t('loan_number')}</th>
+                  <th>{t('customer')}</th>
+                  <th>{t('maturity_date')}</th>
+                  <th style={{ textAlign: 'right' }}>{t('principal_amount')}</th>
+                  <th style={{ textAlign: 'center', width: '160px' }}>{t('actions')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {upcomingMaturity.map((l) => (
+                  <tr key={l.id}>
+                    <td>
+                      <span style={{ fontWeight: 800, color: 'var(--primary-color)', fontFamily: 'var(--font-mono)' }}>
+                        {l.loan_number}
+                      </span>
+                    </td>
+                    <td>
+                      <div style={{ fontWeight: 700, color: 'var(--text-dark)' }}>{l.customer_name}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{l.customer_phone}</div>
+                    </td>
+                    <td>
+                      <span className="badge badge-warning">
+                        {l.maturity_date}
+                      </span>
+                    </td>
+                    <td className="num-col" style={{ fontWeight: 700 }}>
+                      {formatRupees(l.principal_amount_paise)}
+                    </td>
+                    <td style={{ textAlign: 'center' }}>
+                      <button
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => navigate('/payments')}
+                      >
+                        {t('action_record_payment')}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>
