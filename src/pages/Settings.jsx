@@ -286,7 +286,7 @@ export function Settings() {
                     Recent Backup Snapshots ({backups.length})
                   </div>
                   {backups.slice(0, 5).map((b) => (
-                    <div key={b.id} style={{ padding: '0.4rem 0', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div key={b.id} style={{ padding: '0.4rem 0', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div style={{ maxWidth: '65%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         <span style={{ fontWeight: 500 }} title={b.filepath}>{b.filename}</span>
                         <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{(b.size_bytes / 1024).toFixed(0)} KB | {b.status}</div>

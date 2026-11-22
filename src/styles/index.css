@@ -669,6 +669,16 @@ body {
 /* ==========================================================================
    Data Table System (Banking Grade Fintech Styling)
    ========================================================================== */
+.table-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.15rem 1.35rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
 .table-card {
   background-color: var(--bg-card);
   border-radius: 12px;
@@ -797,16 +807,28 @@ body {
 }
 
 .btn-secondary {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   color: var(--text-dark);
-  border-color: #cbd5e1;
+  border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
 }
 
+[data-theme="dark"] .btn-secondary {
+  background-color: var(--bg-subtle);
+  color: var(--text-dark);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
 .btn-secondary:hover {
-  background-color: #f8fafc;
-  border-color: #94a3b8;
-  color: #0f172a;
+  background-color: var(--bg-subtle);
+  border-color: var(--primary-color);
+  color: var(--text-heading);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--primary-color);
+  color: #ffffff;
 }
 
 .btn-outline {
@@ -911,7 +933,7 @@ body {
   font-size: 0.9rem;
   font-family: inherit;
   color: var(--text-dark);
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   outline: none;
   transition: all 0.2s ease;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
@@ -938,7 +960,7 @@ body {
 }
 
 .modal-content {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border-radius: 14px;
   width: 100%;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
@@ -967,7 +989,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ffffff;
+  background: var(--bg-card);
 }
 
 .modal-header h3 {
@@ -1063,7 +1085,7 @@ body {
 }
 
 .filter-tab-btn.active {
-  background: #ffffff;
+  background: var(--bg-card);
   color: var(--primary-color);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }

@@ -1,0 +1,22 @@
+# DOCUMENTATION ACCURACY & CONTRADICTIONS AUDIT
+**Project:** Sri Gold Pawn Shop Billing & Gold Loan Management System  
+**Audit Scope:** Comparison of all `.md` files against actual source code  
+**Auditor Classification:** P1 – Documentation Fidelity & Accuracy Review
+
+---
+
+### Itemized Documentation Mismatch Register
+
+| # | Document Name | Section / Heading | Existing Statement in Documentation | Actual Source Code Evidence | Recommended Correction | Priority |
+|---|---|---|---|---|---|---|
+| **1** | `README.md` & `Sri_Gold_Pawn_Shop_Complete_Documentation.md` | Security & Privacy (Lines 14 & 45) | *"All customer identities, gold pledge records, accounting transactions, and daily collection data remain securely stored in an encrypted/contained local SQLite database."* | Codebase inspection shows zero SQLCipher, zero crypto libraries, and zero encryption keys. Standard vanilla SQLite 3 is used. KYC columns (`phone`, `id_proof_number`, `address`) are stored in plain text. | Replace "encrypted" with: *"stored locally in an offline, process-isolated SQLite database protected by operating system user-profile access controls."* | **P0** |
+| **2** | `README.md`, `PROJECT_STATUS.md`, `FOLDER_STRUCTURE.md` | Tech Stack & Dependencies | Claims **React 18.3.1** across multiple headings and architecture diagrams. | `package.json` specifies `"react": "^19.0.0"`. `package-lock.json` and `node_modules` are installed with **React 19.3.0**. | Update all references from React 18.3.1 to **React 19.3.0**. | **P1** |
+| **3** | `README.md`, `DATABASE_DOCUMENTATION.md` | Tech Stack & Dependencies | Claims driver is **`better-sqlite3` v11.8.1**. | `package.json` declares `^11.8.0`, but `package-lock.json` and `node_modules` have installed **`better-sqlite3` 11.10.0**. | Update driver version reference to **better-sqlite3 v11.10.0**. | **P2** |
+| **4** | Various Summaries | Frontend Framework | Mentions "Tailwind CSS 4.0.0". | `package.json` contains no Tailwind dependencies. `src/styles/index.css` is a 1,453-line custom pure CSS design system. | Clarify that UI uses a bespoke vanilla CSS design system, not Tailwind. | **P2** |
+| **5** | `API_AND_IPC_DOCUMENTATION.md` | Section 2: Complete IPC Channel Reference | Reports **18 IPC Channels**. | Direct inspection of `electron/ipc/` files (`customerHandler`, `loanHandler`, `paymentHandler`, `reportHandler`, `settingHandler`, `databaseHandler`) reveals **23 active IPC channel handlers**. | Update channel inventory table to include all 23 channels (adding `ornaments:get-master`, `ornaments:add-custom`, etc.). | **P1** |
+| **6** | `FOLDER_STRUCTURE.md` | Electron IPC Documentation | Refers to `window.electronAPI`. | `electron/preload.js` strictly exposes **`window.api`** (`contextBridge.exposeInMainWorld('api', ...)`). | Correct all renderer code snippets to use `window.api`. | **P1** |
+| **7** | Previous Conversation Summaries | Business Logic Summary | Stated: *"Rounding Rule: Source code strictly applies Math.ceil() to avoid fractional paise deficits."* | In [`electron/ipc/paymentHandler.js`](file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/paymentHandler.js) line 127: `estimatedTotalAccruedInterestPaise = Math.round(grossAccrued);`. It uses `Math.round()`, not `Math.ceil()`. (Only weekly elapsed weeks uses `Math.ceil(days / 7)`). | Correct documentation to state: *"Cumulative gross accrued interest is rounded to the nearest integer paise using Math.round()."* | **P1** |
+| **8** | `PROJECT_STATUS.md` | Deployment Status | Claims application is production-ready based on existing installer. | Existing installer in `release/` was built Nov 5, 2026, and is missing all recent SQLite connection bug fixes and dark mode updates. | Explicitly flag that the installer in `release/` is stale and must be recompiled prior to production delivery. | **P0** |
+| **9** | `DEPLOYMENT_GUIDE.md` | Printing Configuration | Mentions direct hardware thermal printer integration. | `InvoiceModal.jsx` uses standard browser `window.print()` and client-side canvas PDF generation (`jsPDF` + `html2canvas`). No ESC/POS hardware driver exists. | Clarify that thermal printing is supported via standard Windows printer drivers using the system print dialog. | **P2** |
+| **10**| `TESTING_DOCUMENTATION.md` | Test Suite Execution | Implies tests run via standard `npm test`. | `package.json` has no `"test"` script. Tests must be executed using custom Electron runners in `scratch/`. | Document exact execution commands using `npx electron scratch/...` or batch scripts. | **P2** |
+

@@ -305,7 +305,7 @@ export function Customers() {
                 <div style={{ maxHeight: '200px', overflowY: 'auto' }}>
                   <table style={{ width: '100%', fontSize: '0.85rem' }}>
                     <thead>
-                      <tr style={{ textAlign: 'left', borderBottom: '1px solid #e2e8f0' }}>
+                      <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--border-color)' }}>
                         <th>{t('loan_number')}</th>
                         <th>{t('date')}</th>
                         <th>{t('principal_amount')}</th>
@@ -315,7 +315,7 @@ export function Customers() {
                     </thead>
                     <tbody>
                       {selectedCustomer.loans.map((ln) => (
-                        <tr key={ln.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <tr key={ln.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                           <td style={{ padding: '0.4rem 0', fontWeight: '500' }}>{ln.loan_number}</td>
                           <td>{ln.loan_date}</td>
                           <td>₹{(ln.principal_amount_paise / 100).toLocaleString('en-IN')}</td>

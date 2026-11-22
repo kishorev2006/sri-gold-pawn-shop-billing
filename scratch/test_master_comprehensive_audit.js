@@ -613,6 +613,7 @@ async function runMasterAudit() {
     console.log('======================================================================\n');
 
     db.close();
+    process.exit(0);
 
   } catch (error) {
     console.error('\nAUDIT FAILED WITH UNHANDLED ERROR:', error);

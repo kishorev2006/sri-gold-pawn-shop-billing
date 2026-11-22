@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sri Gold Pawn Shop Billing & Loan Management System - Complete Master Documentation</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --border: #e2e8f0;
+      --code-bg: #f1f5f9;
+      --accent: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background-color: var(--bg);
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 30px;
+    }
+
+    .header-banner {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 24px;
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      color: #1e293b;
+      margin-top: 36px;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      color: #334155;
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      color: #475569;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    a {
+      color: var(--primary-light);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    ul, ol {
+      margin-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    blockquote {
+      border-left: 4px solid var(--primary-light);
+      padding: 10px 16px;
+      margin: 16px 0;
+      background-color: var(--bg-alt);
+      color: var(--text-muted);
+      border-radius: 0 4px 4px 0;
+    }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background-color: var(--border);
+      margin: 32px 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background-color: var(--code-bg);
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 18px 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 16px 0 20px 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: var(--bg-alt);
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafbfc;
+    }
+
+    tr:hover td {
+      background-color: #f1f5f9;
+    }
+
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @media print {
+      body {
+        font-size: 11pt;
+        line-height: 1.45;
+        background: #fff;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .page-break {
+        page-break-after: always;
+        break-after: page;
+      }
+      pre {
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1;
+      }
+      th {
+        background-color: #f1f5f9 !important;
+      }
+      a {
+        color: #000;
+        text-decoration: underline;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="sri-gold-pawn-shop-billing-loan-management-system">Sri Gold Pawn Shop Billing & Loan Management System</h1>
+<h2 id="complete-master-documentation-audit-report">Complete Master Documentation & Audit Report</h2>
+<p><strong>Generated on:</strong> November 17, 2026</p>
+<p><strong>Application Version:</strong> 1.0.0</p>
+<p><strong>Environment:</strong> Electron 34.5.8 / React 19.0.0 / SQLite (better-sqlite3 11.8.1)</p>
+<p><strong>Author:</strong> DeepMind Agentic Assistant (Audit & Verification Suite)</p>
+<hr />
+<h2 id="master-table-of-contents">Master Table of Contents</h2>
+<ol>
+<li><a href="#1-project-overview--quick-start">Project Overview & Quick Start</a></li>
+<li><a href="#2-project-architecture--system-design">Project Architecture & System Design</a></li>
+<li><a href="#3-folder-structure--file-by-file-inventory">Folder Structure & File-by-File Inventory</a></li>
+<li><a href="#4-database-architecture--schema">Database Architecture & Schema</a></li>
+<li><a href="#5-application-module-workflows">Application Module Workflows</a></li>
+<li><a href="#6-business-logic--calculation-rules">Business Logic & Calculation Rules</a></li>
+<li><a href="#7-api--ipc-communication-layer">API & IPC Communication Layer</a></li>
+<li><a href="#8-testing-suite--verification-history">Testing Suite & Verification History</a></li>
+<li><a href="#9-deployment-installation--operations-guide">Deployment, Installation & Operations Guide</a></li>
+<li><a href="#10-project-status--known-issues-audit">Project Status & Known Issues Audit</a></li>
+<li><a href="#11-security-architecture--backup-policy">Security Architecture & Backup Policy</a></li>
+<li><a href="#12-project-changelog--revision-history">Project Changelog & Revision History</a></li>
+</ol>
+<hr />
+<div class="page-break"></div>
+<hr />
+<h1 id="sri-gold-pawn-shop-billing-gold-loan-management-system">Sri Gold Pawn Shop Billing & Gold Loan Management System</h1>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Target Platform:</strong> Windows 10 / Windows 11 (64-bit Desktop)</p>
+<p><strong>Architecture:</strong> Electron 34.5.8 + React 18.3.1 + SQLite 3 (better-sqlite3 11.8.1)</p>
+<p><strong>Operation Mode:</strong> 100% Offline / Local-First</p>
+<hr />
+<h2 id="1-executive-summary">1. Executive Summary</h2>
+<p><strong>Sri Gold Pawn Shop Billing</strong> is an offline, banking-grade desktop billing, pledge loan management, daily interest calculation, repayment receipting, and statutory compliance reporting software. Specifically engineered for pawn brokers, jewellers, and money lenders in Tamil Nadu, India, it strictly conforms to the <strong>Tamil Nadu Pawn Brokers Act</strong> and Indian jewelry trade practices.</p>
+<p>The application operates entirely on the local machine without requiring an active internet connection, cloud services, or remote database servers. All customer identities, gold pledge records, accounting transactions, and daily collection data remain securely stored in an encrypted/contained local SQLite database.</p>
+<hr />
+<h2 id="2-key-capabilities-technical-highlights">2. Key Capabilities & Technical Highlights</h2>
+<ul>
+<li><strong>Local-First & Zero Cloud Dependency:</strong> Completely functional offline with zero external network calls.</li>
+<li><strong>Agreed Daily Interest Calculation Engine:</strong> Computes exact accrued interest on daily intervals ($\frac{\text{Monthly Rate} / 100}{30}$), handling dated segmented repayments and leap years automatically.</li>
+<li><strong>Strict Integer Monetary & Weight Precision:</strong></li>
+<li><strong>Currency:</strong> Stored and calculated in <strong>integer paise</strong> (e.g., ₹50,000.00 is stored as <code>5000000</code>), completely eliminating floating-point rounding errors.</li>
+<li><strong>Gold Weights:</strong> Stored and calculated in <strong>integer milligrams</strong> (e.g., 8.500 grams is stored as <code>8500</code> mg). Net weight is calculated as $\text{Gross Weight} - \text{Stone Weight}$.</li>
+<li><strong>Multi-Item Gold Pledge Management:</strong> Pledges support multiple ornaments in a single loan pledge ticket with purity classification (22K / 916 Hallmark, 24K, 20K, 18K, Other).</li>
+<li><strong>Dual Loan Structuring:</strong></li>
+<li><strong>FIXED Loans:</strong> Fixed maturity date with statutory overdue monitoring.</li>
+<li><strong>OPEN Loans:</strong> Open-ended pawn pledges with flexible closure dates.</li>
+<li><strong>Settlement Safety Guardrails:</strong> Prevents loan closure while outstanding principal or accrued interest remains unpaid. Concessions or waivers require explicit mandatory justification and audit logging.</li>
+<li><strong>Gap-Free Sequential Numbering:</strong> Atomic document sequence generation backed by database transactions:</li>
+<li>Customer IDs: <code>CUST-0001</code>, <code>CUST-0002</code>, ...</li>
+<li>Pawn Loan Numbers: <code>L-0001</code>, <code>L-0002</code>, ...</li>
+<li>Repayment Receipts: <code>RCP-0001</code>, <code>RCP-0002</code>, ...</li>
+<li><strong>Bilingual Tamil & English Interface:</strong> Complete bilingual support with instant toggle for Tamil Nadu pawn shop operators.</li>
+<li><strong>Statutory Compliance & Invoice Generation:</strong> Bilingual pawn tickets and repayment receipts adhering to Form F / Form G pawn ticket requirements, with browser printing and jsPDF export.</li>
+<li><strong>Online Consistent WAL Backups:</strong> Hot database backup using SQLite's native <code>db.backup()</code> API capturing active Write-Ahead Logs consistently.</li>
+<li><strong>Fintech UI Theme:</strong> High-contrast Luxury Gold and Midnight Obsidian theme with dedicated Dark and Light modes.</li>
+</ul>
+<hr />
+<h2 id="3-quick-start-guide-local-development-testing">3. Quick Start Guide (Local Development & Testing)</h2>
+<p>The project operates under a strict <strong>Local-First Development Policy</strong>. Development and testing must always use the isolated <strong>TEST database</strong> located on the Desktop, ensuring the production <strong>LIVE database</strong> is never touched.</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Windows 10 or Windows 11 (64-bit)</li>
+<li>Node.js v20.x LTS or higher</li>
+<li>npm v10.x or higher</li>
+</ul>
+<h3 id="launching-the-application-in-local-test-mode">Launching the Application in Local TEST Mode</h3>
+<p>Double-click the 1-click batch launcher in the project root:</p>
+<pre><code class="language-cmd">run_test.bat
+</code></pre>
+<p>Or execute from PowerShell / Command Prompt:</p>
+<pre><code class="language-cmd">npm run dev:test
+</code></pre>
+<p>This starts the Vite React dev server on port 5173 and boots Electron configured with:</p>
+<ul>
+<li>Window Title: <code>Sri Gold Pawn Shop Billing [TEST DATABASE]</code></li>
+<li>Active Database: <code>C:\Users\Kishore\OneDrive\Desktop\sri_gold_pawn_shop_testing.sqlite</code></li>
+<li>DB Status Banner: <code>● SQLite Connected (WAL Mode)</code></li>
+</ul>
+<hr />
+<h2 id="4-running-the-verification-test-suites">4. Running the Verification Test Suites</h2>
+<p>To verify database integrity, interest calculations, security rules, and all module boundaries:</p>
+<h3 id="master-quality-audit-89-tests">Master Quality Audit (89 Tests)</h3>
+<pre><code class="language-cmd">cmd.exe /c "set ELECTRON_RUN_AS_NODE=&amp; node_modules\electron\dist\electron.exe scratch\test_master_comprehensive_audit.js"
+</code></pre>
+<p><em>Pass Rate: 89/89 (100%)</em></p>
+<h3 id="all-possibilities-deep-verification-67-tests">All-Possibilities Deep Verification (67 Tests)</h3>
+<pre><code class="language-cmd">cmd.exe /c "set ELECTRON_RUN_AS_NODE=&amp; node_modules\electron\dist\electron.exe scratch\test_all_possibilities_deep.js"
+</code></pre>
+<p><em>Pass Rate: 67/67 (100%)</em></p>
+<h3 id="production-frontend-compilation">Production Frontend Compilation</h3>
+<pre><code class="language-cmd">cmd.exe /c "npm run build:react"
+</code></pre>
+<p><em>Status: Clean build with Vite 6.4.3 (0 errors)</em></p>
+<hr />
+<h2 id="5-strict-project-operational-policies">5. Strict Project Operational Policies</h2>
+<ol>
+<li><strong>Local-First Rule:</strong> Never generate a Windows installer after every modification. Test changes thoroughly in <code>npm run dev:test</code> first.</li>
+<li><strong>Production Isolation:</strong> Never open, modify, populate, migrate, or reset the production LIVE database (<code>%APPDATA%\sri-gold-pawn-shop-billing\sri_gold_pawn_shop.sqlite</code>) during development.</li>
+<li><strong>Database File Protection:</strong> Never manually delete <code>.sqlite</code>, <code>.sqlite-wal</code>, or <code>.sqlite-shm</code> files.</li>
+<li><strong>Native Module Preservation:</strong> Do not run <code>npm rebuild</code> or <code>electron-rebuild</code> without explicit authorization. The bundled <code>better-sqlite3</code> native binary is matched to Electron 34.5.8 (<code>NODE_MODULE_VERSION 132</code>).</li>
+<li><strong>Explicit Build Approval:</strong> Production installers (<code>release/*.exe</code>) may only be generated after formal verification and explicit approval.</li>
+</ol>
+<hr />
+<h2 id="6-documentation-directory-structure">6. Documentation Directory Structure</h2>
+<p>This documentation package contains the complete technical specifications for the system:</p>
+<div class="table-container"><table><thead>
+<tr><th>File</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><a href="PROJECT_ARCHITECTURE.md"><code>PROJECT_ARCHITECTURE.md</code></a></td><td>Multi-tier Electron, IPC bridge, React frontend, and SQLite WAL architecture.</td></tr>
+<tr><td><a href="FOLDER_STRUCTURE.md"><code>FOLDER_STRUCTURE.md</code></a></td><td>File-by-file inventory of every source file, component, service, and script.</td></tr>
+<tr><td><a href="DATABASE_DOCUMENTATION.md"><code>DATABASE_DOCUMENTATION.md</code></a></td><td>Complete database schema (11 tables), column types, constraints, and migrations.</td></tr>
+<tr><td><a href="MODULE_DOCUMENTATION.md"><code>MODULE_DOCUMENTATION.md</code></a></td><td>Workflows, validations, and UI specifications for all 14 application modules.</td></tr>
+<tr><td><a href="BUSINESS_LOGIC.md"><code>BUSINESS_LOGIC.md</code></a></td><td>Daily interest math, segmented repayment rules, gold calculations, and concessions.</td></tr>
+<tr><td><a href="API_AND_IPC_DOCUMENTATION.md"><code>API_AND_IPC_DOCUMENTATION.md</code></a></td><td>Full contract of all 18 Electron IPC channels, payload schemas, and service methods.</td></tr>
+<tr><td><a href="TESTING_DOCUMENTATION.md"><code>TESTING_DOCUMENTATION.md</code></a></td><td>Test suites, test case inventory, regression results, and manual checklists.</td></tr>
+<tr><td><a href="DEPLOYMENT_GUIDE.md"><code>DEPLOYMENT_GUIDE.md</code></a></td><td>New laptop setup, building installers, shop deployment, and disaster recovery.</td></tr>
+<tr><td><a href="PROJECT_STATUS.md"><code>PROJECT_STATUS.md</code></a></td><td>Completed vs pending features, technical risk assessment, and packaging status.</td></tr>
+<tr><td><a href="SECURITY_AND_BACKUP.md"><code>SECURITY_AND_BACKUP.md</code></a></td><td>Security threat model, injection defenses, and online WAL backup/restore workflows.</td></tr>
+<tr><td><a href="CHANGELOG.md"><code>CHANGELOG.md</code></a></td><td>Complete chronological development history, bug fixes, and cleanup audit records.</td></tr>
+<tr><td><code>Sri_Gold_Pawn_Shop_Complete_Documentation.docx</code></td><td>Comprehensive consolidated Word manual ready for printing or offline handover.</td></tr>
+</tbody></table></div>
+<div class="page-break"></div>
+<hr />
+<h1 id="project-architecture-system-design">Project Architecture & System Design</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Document Type:</strong> Technical Architecture Specification</p>
+<hr />
+<h2 id="1-system-overview-architectural-philosophy">1. System Overview & Architectural Philosophy</h2>
+<p>Sri Gold Pawn Shop Billing is designed as a <strong>Local-First, Offline Desktop Application</strong>. The system eliminates the vulnerabilities, operational overhead, and network reliance of cloud-based web applications by coupling a hardened Electron main process with a reactive React frontend and an in-process C++ native SQLite database engine.</p>
+<h3 id="core-architectural-pillars">Core Architectural Pillars</h3>
+<ol>
+<li><strong>Zero External Latency & 100% Offline Resilience:</strong> No remote APIs, microservices, or internet connections are required. The application boots and operates entirely locally on the shop computer.</li>
+<li><strong>Deterministic Data Integrity:</strong> Synchronous transactional SQLite writes ensure zero race conditions, complete ACID compliance, and immediate durability.</li>
+<li><strong>Strict Separation of Concerns:</strong> Direct Node.js modules and filesystem APIs are completely isolated from the user-facing React renderer.</li>
+<li><strong>Environment Isolation:</strong> Complete separation between the production <strong>LIVE database</strong> and the development/staging <strong>TEST database</strong>, strictly enforced at the database connection manager level.</li>
+</ol>
+<hr />
+<h2 id="2-high-level-system-architecture">2. High-Level System Architecture</h2>
+<pre><code class="language-mermaid">flowchart TD
+    subgraph UI["React 18 Renderer Process (Sandboxed Browser)"]
+        Pages["UI Pages\n(Dashboard, Customers, Loans, Payments, Reports, Settings, Tasks)"]
+        Services["Frontend Services Layer\n(customerService, loanService, paymentService, etc.)"]
+        Contexts["Context Providers\n(LanguageContext, ThemeContext)"]
+        Pages --&gt; Services
+        Pages --&gt; Contexts
+    end
+
+    subgraph Bridge["Electron Preload Boundary (preload.js)"]
+        ContextBridge["contextBridge.exposeInMainWorld('api', { ... })"]
+        IPCRenderer["ipcRenderer.invoke(channel, payload)"]
+        Services --&gt; ContextBridge
+        ContextBridge --&gt; IPCRenderer
+    end
+
+    subgraph Backend["Electron Main Process (Node.js 20.18.3)"]
+        IPCMain["ipcMain.handle(channel, handler)"]
+        IPCRenderer --&gt;|"IPC (Inter-Process Communication)"| IPCMain
+        
+        Handlers["Domain Handlers\n(customerHandler, loanHandler, paymentHandler, reportHandler, settingHandler)"]
+        IPCMain --&gt; Handlers
+        
+        ConnManager["Connection Manager (connection.js)\n• APP_ENV Mode Resolution\n• WAL Pragma Configuration\n• Physical Logging"]
+        Handlers --&gt; ConnManager
+        
+        SchemaRunner["Schema &amp; Migration Runner (schema.js)\n• Incremental Migrations v1 -&gt; v5\n• Atomic Sequences (CUST-, L-, RCP-)"]
+        ConnManager --&gt; SchemaRunner
+    end
+
+    subgraph Storage["Embedded Local Storage (C++ Native)"]
+        BetterSQLite["better-sqlite3 v11.8.1\n(NODE_MODULE_VERSION 132)"]
+        ConnManager --&gt; BetterSQLite
+        
+        LiveDB[("LIVE Database\n%APPDATA%\\sri-gold-pawn-shop-billing\\\nsri_gold_pawn_shop.sqlite\n(WAL + SHM)")]
+        TestDB[("TEST Database\nDesktop\\\nsri_gold_pawn_shop_testing.sqlite\n(WAL + SHM)")]
+        
+        BetterSQLite --&gt;|"APP_ENV=live"| LiveDB
+        BetterSQLite --&gt;|"APP_ENV=test"| TestDB
+    end
+</code></pre>
+<hr />
+<h2 id="3-tier-by-tier-technical-breakdown">3. Tier-by-Tier Technical Breakdown</h2>
+<h3 id="3-1-tier-1-react-renderer-process-ui-layer">3.1 Tier 1: React Renderer Process (UI Layer)</h3>
+<ul>
+<li><strong>Framework:</strong> React 18.3.1 structured as a Single Page Application (SPA).</li>
+<li><strong>Routing:</strong> Handled client-side via <code>HashRouter</code> from <code>react-router-dom</code> v6.28.0. Hash routing is mandatory for Electron applications loaded from local files (<code>file://</code> protocol) to prevent route resolution errors when packaged into an ASAR archive.</li>
+<li><strong>State Management:</strong> Local React hooks (<code>useState</code>, <code>useEffect</code>, <code>useCallback</code>) coupled with modular context providers:</li>
+<li><code>LanguageContext</code>: Manages bilingual state (English / Tamil), language persistence in <code>localStorage</code>, and reactive dictionary lookup <code>t(key)</code>.</li>
+<li><code>ThemeContext</code>: Manages Light Mode and Luxury Obsidian Gold Dark Mode, setting the <code>[data-theme="dark"]</code> attribute on <code>document.documentElement</code>.</li>
+<li><strong>Service Abstraction:</strong> Pages never call <code>window.api</code> directly. All IPC invocations are encapsulated within dedicated frontend service files (<code>customerService.js</code>, <code>loanService.js</code>, <code>paymentService.js</code>, <code>reportService.js</code>, <code>settingService.js</code>, <code>databaseService.js</code>). This layer verifies bridge availability, validates input types, handles promise rejection, and formats response errors into human-readable messages.</li>
+</ul>
+<h3 id="3-2-tier-2-electron-preload-context-isolation-layer">3.2 Tier 2: Electron Preload & Context Isolation Layer</h3>
+<ul>
+<li><strong>File:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/preload.js"><code>electron/preload.js</code></a></li>
+<li><strong>Security Model:</strong></li>
+<li><code>contextIsolation: true</code>: Prevents scripts running in the renderer process from accessing Electron internals or prototype pollution vectors.</li>
+<li><code>nodeIntegration: false</code>: Renderer has zero direct access to Node.js built-ins (<code>fs</code>, <code>path</code>, <code>child_process</code>).</li>
+<li><code>sandbox: false</code>: Configured specifically on the browser window to permit the preload script to execute Node-based IPC bridges while keeping the renderer sandboxed.</li>
+<li><strong>Contract:</strong> Exposes an immutable <code>window.api</code> object on the global scope containing only allowlisted domain methods.</li>
+</ul>
+<h3 id="3-3-tier-3-electron-main-process-layer">3.3 Tier 3: Electron Main Process Layer</h3>
+<ul>
+<li><strong>File:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/main.js"><code>electron/main.js</code></a></li>
+<li><strong>Responsibilities:</strong></li>
+</ul>
+<ol>
+<li><strong>Lifecycle Management:</strong> Controls application initialization, window creation, single-instance enforcement, and clean termination.</li>
+<li><strong>Startup Logging:</strong> Implements <code>logStartup(level, message)</code> which records diagnostic events safely to <code>%APPDATA%\sri-gold-pawn-shop-billing\startup.log</code> without exposing sensitive customer information.</li>
+<li><strong>Ordered Initialization Sequence:</strong></li>
+</ol>
+<ul>
+<li>Configures custom <code>userData</code> path to guarantee deterministic database and log placement.</li>
+<li>Invokes <code>initDatabase()</code> <strong>before</strong> serving IPC requests or creating windows.</li>
+<li>Registers all domain IPC handlers via <code>registerIpcHandlers()</code>.</li>
+<li>Creates the primary <code>BrowserWindow</code> and loads the appropriate URL.</li>
+</ul>
+<ol>
+<li><strong>Smart Dev/Production Loader:</strong></li>
+</ol>
+<ul>
+<li>In development mode: Probes <code>http://localhost:5173</code> with automated retry delays (up to 4 attempts) to synchronize with Vite's dev server.</li>
+<li>In production/packaged mode (or fallback): Loads pre-compiled HTML directly from <code>dist/index.html</code>.</li>
+</ul>
+<h3 id="3-4-tier-4-database-connection-schema-management-layer">3.4 Tier 4: Database Connection & Schema Management Layer</h3>
+<ul>
+<li><strong>Files:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/database/connection.js"><code>electron/database/connection.js</code></a> and <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/database/schema.js"><code>electron/database/schema.js</code></a></li>
+<li><strong>Driver:</strong> <code>better-sqlite3</code> v11.8.1. Uses synchronous C++ bindings compiled for Electron 34 (<code>NODE_MODULE_VERSION 132</code>).</li>
+<li><strong>Concurrence & Reliability Optimizations:</strong></li>
+</ul>
+<pre><code class="language-sql">  PRAGMA journal_mode = WAL;
+  PRAGMA foreign_keys = ON;
+  PRAGMA synchronous = NORMAL;
+</code></pre>
+<ul>
+<li><strong>WAL (Write-Ahead Logging):</strong> Allows concurrent readers while writing, prevents database locking errors during intense multi-record lookups, and provides crash durability.</li>
+<li><strong>Foreign Key Enforcement:</strong> Guarantees referential integrity at the database engine level (e.g., prevents deleting a customer who has active pledge loans).</li>
+<li><strong>Gap-Free Sequence Number Generator:</strong></li>
+</ul>
+<p>All document sequence numbering (<code>CUST-0001</code>, <code>L-0001</code>, <code>RCP-0001</code>) is executed inside an atomic SQLite transaction:</p>
+<pre><code class="language-javascript">  const getSeqTx = db.transaction(() =&gt; {
+    db.prepare('UPDATE sequences SET current_value = current_value + 1 WHERE name = ?').run(name);
+    const row = db.prepare('SELECT prefix, current_value, padding FROM sequences WHERE name = ?').get(name);
+    return `${row.prefix}${String(row.current_value).padStart(row.padding, '0')}`;
+  });
+</code></pre>
+<hr />
+<h2 id="4-environment-resolution-dual-database-isolation">4. Environment Resolution & Dual Database Isolation</h2>
+<p>The application enforces absolute physical separation between development testing and production live data:</p>
+<div class="table-container"><table><thead>
+<tr><th>Environment</th><th>Mode Flag (<code>APP_ENV</code>)</th><th>Target Database File Path</th><th>Window Title</th></tr>
+</thead><tbody>
+<tr><td><strong>TEST Mode</strong></td><td><code>APP_ENV=test</code></td><td><code>C:\Users\Kishore\OneDrive\Desktop\sri_gold_pawn_shop_testing.sqlite</code></td><td><code>Sri Gold Pawn Shop Billing [TEST DATABASE]</code></td></tr>
+<tr><td><strong>LIVE Mode</strong></td><td><code>APP_ENV=live</code> (or default)</td><td><code>C:\Users\Kishore\AppData\Roaming\sri-gold-pawn-shop-billing\sri_gold_pawn_shop.sqlite</code></td><td><code>Sri Gold Pawn Shop Billing</code></td></tr>
+</tbody></table></div>
+<h3 id="fallback-protection-guardrail">Fallback Protection Guardrail</h3>
+<p>In <code>connection.js</code>, if <code>isTestMode()</code> is active and the test database path cannot be resolved or its parent directory does not exist, the connection manager throws a fatal exception and halts. <strong>It will never fall back to the LIVE database under any circumstance.</strong></p>
+<hr />
+<h2 id="5-security-isolation-architecture">5. Security & Isolation Architecture</h2>
+<ol>
+<li><strong>Parameter Sanitization:</strong> Every SQL statement across all handlers uses parameterized query placeholders (<code>?</code>) exclusively. Dynamic SQL string concatenation is strictly banned, preventing SQL injection vulnerabilities.</li>
+<li><strong>Formula Injection Defense:</strong> In <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/reportHandler.js"><code>electron/ipc/reportHandler.js</code></a>, CSV export data fields starting with <code>= </code>, <code>+</code>, <code>-</code>, or <code>@</code> are escaped with a leading single quote (<code>'</code>), neutralizing spreadsheet formula execution attacks.</li>
+<li><strong>ASAR Virtual Archive Protection:</strong> In production, application code is packaged into <code>app.asar</code>. The application code guarantees that no runtime writes are attempted relative to <code>__dirname</code>, redirecting all logs, backups, and databases to the physical, writable <code>%APPDATA%</code> directory.</li>
+</ol>
+<div class="page-break"></div>
+<hr />
+<h1 id="project-folder-structure-file-by-file-inventory">Project Folder Structure & File-by-File Inventory</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Document Type:</strong> Source Tree & Module Dependency Reference</p>
+<hr />
+<h2 id="1-complete-project-directory-tree">1. Complete Project Directory Tree</h2>
+<pre><code class="language-text">C:\Users\Kishore\OneDrive\Desktop\siva\
+├── .gitignore                                  # Git exclusion configuration
+├── index.html                                  # HTML entry shell for Vite bundler
+├── package.json                                # Node manifest, scripts &amp; electron-builder config
+├── package-lock.json                           # Pinned dependency lockfile
+├── README.md                                   # Root project readme
+├── run_test.bat                                # 1-Click Windows batch launcher for TEST mode
+├── vite.config.js                              # Vite bundler configuration
+│
+├── electron\                                   # Electron Main Process &amp; Native Backend
+│   ├── main.js                                 # Main process entry, window creation &amp; lifecycle
+│   ├── preload.js                              # ContextBridge secure IPC bridge
+│   ├── database\                               # Database abstraction &amp; migration runner
+│   │   ├── connection.js                       # SQLite connection manager &amp; APP_ENV resolver
+│   │   ├── schema.js                           # Migration orchestrator &amp; sequence generator
+│   │   └── migrations\                         # Transactional schema migrations
+│   │       ├── 002_business_schema.js          # Migration 002 (sequences, items, audit_logs)
+│   │       ├── 003_enhanced_loans.js           # Migration 003 (status history, weights in mg)
+│   │       ├── 004_settings_and_backups.js     # Migration 004 (app_settings, backup_history)
+│   │       └── 005_loan_types_and_payments.js  # Migration 005 (loan types, payment details)
+│   └── ipc\                                    # Modular IPC domain handlers
+│       ├── index.js                            # Central IPC handler aggregator
+│       ├── customerHandler.js                  # Customer CRUD, search &amp; validation IPC
+│       ├── databaseHandler.js                  # DB status &amp; health reporting IPC
+│       ├── loanHandler.js                      # Loan pledge creation, directory &amp; items IPC
+│       ├── paymentHandler.js                   # Daily interest engine, repayments &amp; settlement IPC
+│       ├── reportHandler.js                    # Dashboard KPIs, registers &amp; ledger IPC
+│       └── settingHandler.js                   # Settings, WAL backup &amp; restore IPC
+│
+├── src\                                        # React 18 Frontend Application
+│   ├── App.jsx                                 # Route definitions &amp; SPA page map
+│   ├── main.jsx                                # React DOM root bootstrap &amp; context providers
+│   ├── components\                             # Reusable UI presentation components
+│   │   ├── Header.jsx                          # App top bar (status beacon, theme, language)
+│   │   ├── InvoiceModal.jsx                    # Bilingual pawn ticket &amp; receipt generator
+│   │   └── Sidebar.jsx                         # Main navigation sidebar with offline badge
+│   ├── context\                                # Global application context providers
+│   │   ├── LanguageContext.jsx                 # Tamil/English i18n context provider
+│   │   └── ThemeContext.jsx                    # Light/Dark obsidian theme context provider
+│   ├── i18n\                                   # Localization dictionaries
+│   │   └── translations.js                     # Complete bilingual English &amp; Tamil string catalog
+│   ├── layouts\                                # UI page wrappers
+│   │   └── MainLayout.jsx                      # App scaffold combining Sidebar, Header &amp; Content
+│   ├── pages\                                  # Top-level application views
+│   │   ├── Customers.jsx                       # Customer directory &amp; registration modal
+│   │   ├── Dashboard.jsx                       # Financial metrics, KPIs &amp; quick actions
+│   │   ├── Loans.jsx                           # Gold loans directory &amp; new pledge modal
+│   │   ├── Payments.jsx                        # Payment recording, interest &amp; settlements
+│   │   ├── Reports.jsx                         # Loan/Collection registers &amp; CSV exports
+│   │   ├── Settings.jsx                        # Shop info, backup history &amp; integrity check
+│   │   └── Tasks.jsx                           # Overdue loans &amp; upcoming maturity tracker
+│   ├── services\                               # Frontend service abstraction layer
+│   │   ├── customerService.js                  # Customer IPC service wrapper
+│   │   ├── databaseService.js                  # Database status IPC service wrapper
+│   │   ├── loanService.js                      # Loan &amp; ornament IPC service wrapper
+│   │   ├── paymentService.js                   # Payment &amp; settlement IPC service wrapper
+│   │   ├── reportService.js                    # Reporting &amp; metrics IPC service wrapper
+│   │   └── settingService.js                   # Settings &amp; backup IPC service wrapper
+│   └── styles\                                 # Global CSS &amp; Design System
+│       └── index.css                           # Luxury Gold / Obsidian Fintech styling &amp; print media
+│
+├── release\                                    # Built production output
+│   ├── Sri Gold Pawn Shop Billing Setup 1.0.0.exe # Windows x64 NSIS standalone installer
+│   └── win-unpacked\                           # Unpacked portable executable &amp; ASAR archive
+│
+├── scratch\                                    # Canonical Test Tools &amp; Diagnostics
+│   ├── all_possibilities_report.json           # Output report of deep verification test suite
+│   ├── all_possibilities_test_output.txt       # Terminal log output of all-possibilities suite
+│   ├── audit_asar_direct.js                    # Low-level ASAR archive inspector
+│   ├── init_verification.json                  # Physical runtime verification log (LIVE mode)
+│   ├── init_verification_test.json             # Physical runtime verification log (TEST mode)
+│   ├── test_all_possibilities_deep.js          # 67-test exhaustive module boundary suite
+│   ├── test_disposable_validation.js           # Disposable sandbox database validation test
+│   ├── test_local_sqlite_fix_verification.js   # Local fix validation harness
+│   ├── test_master_comprehensive_audit.js      # 89-test master quality &amp; financial regression suite
+│   ├── test_packaged_init_simulation.js        # Packaged runtime simulation test
+│   ├── verify_live_clean.js                    # Read-only LIVE database baseline auditor
+│   └── verify_packaged_asar.js                 # Packaged ASAR structure verifier
+│
+└── project-documentation\                      # Complete Technical Documentation Library
+</code></pre>
+<hr />
+<h2 id="2-file-by-file-technical-inventory">2. File-by-File Technical Inventory</h2>
+<h3 id="2-1-root-configuration-launchers">2.1 Root Configuration & Launchers</h3>
+<h4 id="run-test-bat"><code>run_test.bat</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\run_test.bat</code></li>
+<li><strong>Purpose:</strong> 1-Click Windows batch script to launch the application safely in local TEST mode.</li>
+<li><strong>What it does:</strong> Unsets <code>ELECTRON_RUN_AS_NODE</code>, sets <code>APP_ENV=test</code>, sets title to <code>Sri Gold Pawn Shop - TEST Mode Runner</code>, and executes <code>npm run dev:test</code>.</li>
+<li><strong>Dependencies:</strong> Depended upon by developers and QA for daily manual testing without touching LIVE data.</li>
+</ul>
+<h4 id="vite-config-js"><code>vite.config.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\vite.config.js</code></li>
+<li><strong>Purpose:</strong> Vite bundler and dev server configuration.</li>
+<li><strong>What it does:</strong> Sets base path to <code>'./'</code> for relative asset resolution in packaged Electron applications, configures <code>@vitejs/plugin-react</code>, and sets dev server port to 5173.</li>
+<li><strong>Dependencies:</strong> Used by <code>npm run dev:react</code> and <code>npm run build:react</code>.</li>
+</ul>
+<h4 id="package-json"><code>package.json</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\package.json</code></li>
+<li><strong>Purpose:</strong> Application manifest, dependencies, npm scripts, and <code>electron-builder</code> configuration.</li>
+<li><strong>What it does:</strong> Declares Electron entry point (<code>electron/main.js</code>), scripts (<code>dev:test</code>, <code>build:react</code>, <code>dist</code>), packaging target (<code>nsis</code> x64), and ASAR unpack rules (<code><strong>/better-sqlite3/</strong></code>).</li>
+<li><strong>Dependencies:</strong> Core project file required by Node.js, Vite, and Electron.</li>
+</ul>
+<hr />
+<h3 id="2-2-electron-backend-electron">2.2 Electron Backend (<code>electron/</code>)</h3>
+<h4 id="electron-main-js"><code>electron/main.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\electron\main.js</code></li>
+<li><strong>Purpose:</strong> Electron main process entry point.</li>
+<li><strong>What it does:</strong> Handles app ready/closed lifecycle, sets custom <code>userData</code> directory, configures browser window, runs <code>initDatabase()</code> before window creation, registers IPC handlers, implements startup error logging to <code>%APPDATA%\...\startup.log</code>, and manages dev/production URL loading.</li>
+<li><strong>Dependencies:</strong> Imports <code>connection.js</code>, <code>ipc/index.js</code>. Depended on by Electron runtime.</li>
+</ul>
+<h4 id="electron-preload-js"><code>electron/preload.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\electron\preload.js</code></li>
+<li><strong>Purpose:</strong> Secure context isolation bridge.</li>
+<li><strong>What it does:</strong> Uses <code>contextBridge.exposeInMainWorld('api', { ... })</code> to expose safe IPC invoke wrappers across 6 domains (database, customers, loans, ornaments, payments, reports, settings).</li>
+<li><strong>Dependencies:</strong> Imports <code>contextBridge</code>, <code>ipcRenderer</code> from <code>electron</code>. Depended on by all React services via <code>window.api</code>.</li>
+</ul>
+<h4 id="electron-database-connection-js"><code>electron/database/connection.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\electron\database\connection.js</code></li>
+<li><strong>Purpose:</strong> SQLite connection factory and mode resolver.</li>
+<li><strong>What it does:</strong> Evaluates <code>APP_ENV</code> (<code>live</code> vs <code>test</code>), resolves absolute database paths, connects via <code>better-sqlite3</code>, enables WAL mode and foreign keys, invokes <code>initializeSchema()</code>, and writes diagnostic logs to the physical database directory.</li>
+<li><strong>Dependencies:</strong> Imports <code>better-sqlite3</code>, <code>schema.js</code>. Depended on by <code>main.js</code> and all IPC handlers.</li>
+</ul>
+<h4 id="electron-database-schema-js"><code>electron/database/schema.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\electron\database\schema.js</code></li>
+<li><strong>Purpose:</strong> Transactional migration runner and sequence generator.</li>
+<li><strong>What it does:</strong> Initializes <code>_schema_meta</code>, checks version against <code>TARGET_SCHEMA_VERSION = 5</code>, applies migrations sequentially within discrete transactions, and provides atomic <code>getNextSequence(db, name)</code> for document numbering.</li>
+<li><strong>Dependencies:</strong> Imports migrations <code>002</code>, <code>003</code>, <code>004</code>, <code>005</code>. Depended on by <code>connection.js</code> and IPC handlers.</li>
+</ul>
+<h4 id="electron-database-migrations-js"><code>electron/database/migrations/*.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>electron/database/migrations/002_business_schema.js</code> to <code>005_loan_types_and_payments.js</code></li>
+<li><strong>Purpose:</strong> Incremental schema migration scripts.</li>
+<li><strong>What they do:</strong> Define <code>targetVersion</code> and transactional <code>up(db)</code> functions to create tables, alter columns, and insert seed catalogs idempotently.</li>
+<li><strong>Dependencies:</strong> Depended on by <code>schema.js</code>.</li>
+</ul>
+<h4 id="electron-ipc-customerhandler-js"><code>electron/ipc/customerHandler.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\electron\ipc\customerHandler.js</code></li>
+<li><strong>Purpose:</strong> Customer domain IPC handlers.</li>
+<li><strong>What it does:</strong> Implements <code>customers:search</code>, <code>customers:get-by-id</code>, <code>customers:create</code>, <code>customers:update</code>. Validates phone numbers (10 digits), prevents duplicate active phones, generates <code>CUST-XXXX</code>, and logs audit trails.</li>
+<li><strong>Dependencies:</strong> Imports <code>connection.js</code>, <code>schema.js</code>. Depended on by <code>ipc/index.js</code>.</li>
+</ul>
+<h4 id="electron-ipc-loanhandler-js"><code>electron/ipc/loanHandler.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\electron\ipc\loanHandler.js</code></li>
+<li><strong>Purpose:</strong> Pawn loan and gold ornament IPC handlers.</li>
+<li><strong>What it does:</strong> Implements <code>loans:create</code>, <code>loans:list</code>, <code>loans:get-by-id</code>, <code>ornaments:get-master</code>, <code>ornaments:add-custom</code>. Validates items, calculates net weight from gross and stone weight, enforces due date on FIXED loans, and atomically inserts multi-item pledges.</li>
+<li><strong>Dependencies:</strong> Imports <code>connection.js</code>, <code>schema.js</code>. Depended on by <code>ipc/index.js</code>.</li>
+</ul>
+<h4 id="electron-ipc-paymenthandler-js"><code>electron/ipc/paymentHandler.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\electron\ipc\paymentHandler.js</code></li>
+<li><strong>Purpose:</strong> Financial interest calculation engine, repayments, and loan settlement.</li>
+<li><strong>What it does:</strong> Implements <code>calculateLoanInterestSummary()</code> (pure calculation function), <code>payments:get-loan-summary</code>, <code>payments:record</code>, <code>payments:list</code>. Enforces overpayment limits, checks settlement conditions, applies interest concessions, updates loan status to <code>CLOSED</code>, and generates <code>RCP-XXXX</code>.</li>
+<li><strong>Dependencies:</strong> Imports <code>connection.js</code>, <code>schema.js</code>. Depended on by <code>ipc/index.js</code>.</li>
+</ul>
+<h4 id="electron-ipc-reporthandler-js"><code>electron/ipc/reportHandler.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\electron\ipc\reportHandler.js</code></li>
+<li><strong>Purpose:</strong> Reports and live dashboard analytics.</li>
+<li><strong>What it does:</strong> Implements <code>reports:get-dashboard-metrics</code>, <code>reports:get-loan-register</code>, <code>reports:get-collection-report</code>, <code>reports:get-customer-ledger</code>. Sanitizes CSV formula injection.</li>
+<li><strong>Dependencies:</strong> Imports <code>connection.js</code>. Depended on by <code>ipc/index.js</code>.</li>
+</ul>
+<h4 id="electron-ipc-settinghandler-js"><code>electron/ipc/settingHandler.js</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\electron\ipc\settingHandler.js</code></li>
+<li><strong>Purpose:</strong> App settings, PRAGMA integrity verification, and WAL backups.</li>
+<li><strong>What it does:</strong> Implements <code>settings:get-all</code>, <code>settings:save</code>, <code>settings:create-backup</code> (using <code>db.backup()</code>), <code>settings:list-backups</code>, <code>settings:verify-integrity</code>, <code>settings:restore-backup</code>.</li>
+<li><strong>Dependencies:</strong> Imports <code>connection.js</code>. Depended on by <code>ipc/index.js</code>.</li>
+</ul>
+<hr />
+<h3 id="2-3-react-frontend-src">2.3 React Frontend (<code>src/</code>)</h3>
+<h4 id="src-main-jsx-src-app-jsx"><code>src/main.jsx</code> & <code>src/App.jsx</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>src/main.jsx</code> and <code>src/App.jsx</code></li>
+<li><strong>Purpose:</strong> React mounting point and route dispatcher.</li>
+<li><strong>What they do:</strong> Wrap the root component inside <code>ThemeProvider</code>, <code>LanguageProvider</code>, and <code>HashRouter</code>. Define routes to all 7 pages nested within <code>MainLayout</code>.</li>
+<li><strong>Dependencies:</strong> Depend on <code>LanguageContext</code>, <code>ThemeContext</code>, <code>MainLayout</code>, and all page components.</li>
+</ul>
+<h4 id="src-layouts-mainlayout-jsx"><code>src/layouts/MainLayout.jsx</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\src\layouts\MainLayout.jsx</code></li>
+<li><strong>Purpose:</strong> Global application scaffold.</li>
+<li><strong>What it does:</strong> Renders the fixed <code>Sidebar</code> on the left, the dynamic <code>Header</code> at the top, and an <code><Outlet /></code> content container. Computes localized page titles from the current URL path.</li>
+<li><strong>Dependencies:</strong> Imports <code>Sidebar</code>, <code>Header</code>, <code>LanguageContext</code>. Depended on by <code>App.jsx</code>.</li>
+</ul>
+<h4 id="src-components-header-jsx"><code>src/components/Header.jsx</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\src\components\Header.jsx</code></li>
+<li><strong>Purpose:</strong> Application top header bar.</li>
+<li><strong>What it does:</strong> Displays current page title, segmented theme toggle (Light / Dark), segmented language toggle (English / Tamil), and real-time database connection status badge (<code>● SQLite Connected</code>).</li>
+<li><strong>Dependencies:</strong> Imports <code>databaseService</code>, <code>LanguageContext</code>, <code>ThemeContext</code>. Depended on by <code>MainLayout.jsx</code>.</li>
+</ul>
+<h4 id="src-components-sidebar-jsx"><code>src/components/Sidebar.jsx</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\src\components\Sidebar.jsx</code></li>
+<li><strong>Purpose:</strong> Left navigation drawer.</li>
+<li><strong>What it does:</strong> Renders brand badge, localized navigation links with active state styling, and offline desktop indicator in the footer.</li>
+<li><strong>Dependencies:</strong> Imports <code>LanguageContext</code>. Depended on by <code>MainLayout.jsx</code>.</li>
+</ul>
+<h4 id="src-components-invoicemodal-jsx"><code>src/components/InvoiceModal.jsx</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\src\components\InvoiceModal.jsx</code></li>
+<li><strong>Purpose:</strong> Statutory bilingual pawn ticket and repayment receipt print/export modal.</li>
+<li><strong>What it does:</strong> Renders standard Tamil Nadu pawn broker layout with bilingual terms, item breakdown, customer details, and barcode/receipt header. Provides native printing via <code>window.print()</code> and client-side PDF export via <code>jspdf</code> and <code>html2canvas</code>.</li>
+<li><strong>Dependencies:</strong> Imports <code>jspdf</code>, <code>html2canvas</code>, <code>LanguageContext</code>. Depended on by <code>Loans.jsx</code> and <code>Payments.jsx</code>.</li>
+</ul>
+<h4 id="src-pages-jsx-7-pages"><code>src/pages/*.jsx</code> (7 Pages)</h4>
+<ul>
+<li><strong><code>Dashboard.jsx</code>:</strong> Financial KPI cards, quick-action shortcuts, recent pledges and collections tables.</li>
+<li><strong><code>Customers.jsx</code>:</strong> Customer directory, search input, customer detail modal with loan history, and customer registration modal.</li>
+<li><strong><code>Loans.jsx</code>:</strong> Active/overdue/closed loan registers, multi-item pawn creation modal, custom ornament modal, and invoice preview.</li>
+<li><strong><code>Payments.jsx</code>:</strong> Payment recording modal, auto-calculation of interest standing, payment mode selection, and receipt preview.</li>
+<li><strong><code>Tasks.jsx</code>:</strong> Overdue loans list and upcoming maturity alerts (15-day forward horizon).</li>
+<li><strong><code>Reports.jsx</code>:</strong> Searchable loan and collection registers, customer ledger view, and CSV data export.</li>
+<li><strong><code>Settings.jsx</code>:</strong> Shop branding configuration, interest rate defaults, PRAGMA integrity verification, and database backup list.</li>
+</ul>
+<h4 id="src-services-js-6-service-modules"><code>src/services/*.js</code> (6 Service Modules)</h4>
+<ul>
+<li><strong>Purpose:</strong> Decoupled API abstraction layer wrapping <code>window.api</code>.</li>
+<li><strong>What they do:</strong> Validate bridge availability, invoke IPC channels, handle errors gracefully, and return unmarshalled data objects to React pages.</li>
+</ul>
+<h4 id="src-styles-index-css"><code>src/styles/index.css</code></h4>
+<ul>
+<li><strong>Path:</strong> <code>C:\Users\Kishore\OneDrive\Desktop\siva\src\styles\index.css</code></li>
+<li><strong>Purpose:</strong> Master design system and print stylesheet.</li>
+<li><strong>What it does:</strong> Defines CSS custom properties for Light and Luxury Obsidian Dark themes, banking-grade data table styles, modal backdrops, typography, form controls, and <code>@media print</code> rules.</li>
+</ul>
+<div class="page-break"></div>
+<hr />
+<h1 id="database-architecture-schema-documentation">Database Architecture & Schema Documentation</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Database Engine:</strong> SQLite 3 (Driver: <code>better-sqlite3</code> v11.8.1)</p>
+<p><strong>Active Schema Version:</strong> 5</p>
+<p><strong>Document Type:</strong> Complete Relational Schema & Storage Specification</p>
+<hr />
+<h2 id="1-physical-database-paths-storage-architecture">1. Physical Database Paths & Storage Architecture</h2>
+<p>The application enforces strict physical separation between the <strong>LIVE</strong> production database and the <strong>TEST</strong> development database.</p>
+<div class="table-container"><table><thead>
+<tr><th>Environment</th><th>Purpose</th><th>Exact Physical File Path</th><th>Parent Folder</th></tr>
+</thead><tbody>
+<tr><td><strong>LIVE Mode</strong></td><td>Production shop transactions</td><td><code>C:\Users\Kishore\AppData\Roaming\sri-gold-pawn-shop-billing\sri_gold_pawn_shop.sqlite</code></td><td><code>%APPDATA%\sri-gold-pawn-shop-billing\</code></td></tr>
+<tr><td><strong>TEST Mode</strong></td><td>Development & quality testing</td><td><code>C:\Users\Kishore\OneDrive\Desktop\sri_gold_pawn_shop_testing.sqlite</code></td><td><code>C:\Users\Kishore\OneDrive\Desktop\</code></td></tr>
+<tr><td><strong>LIVE Backups</strong></td><td>Production database snapshots</td><td><code>%APPDATA%\sri-gold-pawn-shop-billing\backups\sri_gold_backup_YYYY-MM-DD-HH-mm-ss.sqlite</code></td><td><code>%APPDATA%\sri-gold-pawn-shop-billing\backups\</code></td></tr>
+<tr><td><strong>TEST Backups</strong></td><td>Test database snapshots</td><td><code>C:\Users\Kishore\OneDrive\Desktop\sri_gold_testing_backups\sri_gold_test_backup_YYYY-MM-DD-HH-mm-ss.sqlite</code></td><td><code>C:\Users\Kishore\OneDrive\Desktop\sri_gold_testing_backups\</code></td></tr>
+</tbody></table></div>
+<h3 id="associated-sqlite-runtime-files">Associated SQLite Runtime Files</h3>
+<p>When the database is open in Write-Ahead Logging (WAL) mode, SQLite creates two transient helper files in the same directory:</p>
+<ul>
+<li><code>*.sqlite-wal</code>: The Write-Ahead Log containing committed transactions awaiting checkpointing.</li>
+<li><code>*.sqlite-shm</code>: The shared-memory index file used for coordinated concurrent access.</li>
+<li><strong>Important:</strong> These files must never be deleted manually while SQLite connections are open.</li>
+</ul>
+<hr />
+<h2 id="2-connection-logic-runtime-pragmas">2. Connection Logic & Runtime Pragmas</h2>
+<h3 id="2-1-connection-factory-electron-database-connection-js">2.1 Connection Factory (<code>electron/database/connection.js</code>)</h3>
+<p>When <code>initDatabase()</code> is called:</p>
+<ol>
+<li>Evaluates <code>APP_ENV</code>. If equal to <code>'test'</code>, switches to <strong>TEST mode</strong>; otherwise defaults to <strong>LIVE mode</strong>.</li>
+<li>Resolves the database path. In LIVE mode, creates the parent directory under <code>%APPDATA%</code> if it does not already exist.</li>
+<li>In TEST mode, validates that the target test directory exists. If invalid, aborts immediately with a fatal error to prevent any accidental fallback to the LIVE database.</li>
+<li>Opens the database connection using <code>new Database(dbPath)</code>.</li>
+<li>Executes essential SQLite performance and integrity pragmas:</li>
+</ol>
+<pre><code class="language-sql">   PRAGMA journal_mode = WAL;
+   PRAGMA foreign_keys = ON;
+</code></pre>
+<ol>
+<li>Executes <code>initializeSchema(db)</code> to ensure all 5 incremental migrations are applied transactionally.</li>
+<li>Writes a machine-readable status file (<code>init_verification.json</code> or <code>init_verification_test.json</code>) directly into the database's physical parent folder.</li>
+</ol>
+<hr />
+<h2 id="3-relational-schema-specification-11-tables">3. Relational Schema Specification (11 Tables)</h2>
+<pre><code class="language-mermaid">erDiagram
+    CUSTOMERS ||--o{ LOANS : pledges
+    CUSTOMERS ||--o{ PAYMENTS : pays
+    LOANS ||--|{ LOAN_ITEMS : contains
+    LOANS ||--o{ PAYMENTS : settles
+    LOANS ||--o{ LOAN_STATUS_HISTORY : transitions
+    ORNAMENT_MASTER ||--o{ LOAN_ITEMS : categorizes
+    
+    CUSTOMERS {
+        int id PK
+        string customer_code UK
+        string name
+        string phone
+        string alternate_phone
+        string address
+        string city
+        string id_proof_type
+        string id_proof_number
+        int is_active
+        datetime created_at
+        datetime updated_at
+    }
+
+    LOANS {
+        int id PK
+        string loan_number UK
+        int customer_id FK
+        int principal_amount_paise
+        decimal monthly_interest_rate_pct
+        string interest_type
+        int interest_duration
+        string loan_type
+        date pledge_date
+        date maturity_date
+        string status
+        text notes
+        datetime closed_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    LOAN_ITEMS {
+        int id PK
+        int loan_id FK
+        string ornament_type
+        string description
+        int item_count
+        int gross_weight_mg
+        int stone_weight_mg
+        int net_weight_mg
+        string purity
+        int estimated_value_paise
+        datetime created_at
+    }
+
+    PAYMENTS {
+        int id PK
+        string receipt_number UK
+        int loan_id FK
+        date payment_date
+        int total_amount_paise
+        int principal_component_paise
+        int interest_component_paise
+        int penalty_component_paise
+        string payment_type
+        string payment_mode
+        string reference_txn_id
+        text notes
+        datetime created_at
+    }
+</code></pre>
+<hr />
+<h3 id="table-1-schema-meta">Table 1: <code>_schema_meta</code></h3>
+<p><strong>Purpose:</strong> Internal version tracking table ensuring idempotent migration execution.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>key</code></td><td><code>TEXT</code></td><td><code>PRIMARY KEY</code></td><td>Metadata key identifier (e.g., <code>'schema_version'</code>).</td></tr>
+<tr><td><code>value</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>Value (e.g., <code>'5'</code>).</td></tr>
+<tr><td><code>updated_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Timestamp of last version migration.</td></tr>
+</tbody></table></div>
+<hr />
+<h3 id="table-2-sequences">Table 2: <code>sequences</code></h3>
+<p><strong>Purpose:</strong> Atomic, gap-free document numbering generator for customers, loans, and receipts.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>name</code></td><td><code>TEXT</code></td><td><code>PRIMARY KEY</code></td><td>Sequence identifier: <code>'customer'</code>, <code>'loan'</code>, <code>'receipt'</code>.</td></tr>
+<tr><td><code>prefix</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>Document prefix: <code>'CUST-'</code>, <code>'L-'</code>, <code>'RCP-'</code>.</td></tr>
+<tr><td><code>current_value</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 0</code></td><td>Current counter integer.</td></tr>
+<tr><td><code>padding</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 4</code></td><td>Minimum digit padding width (e.g. 4 gives <code>0001</code>).</td></tr>
+<tr><td><code>updated_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Last updated timestamp.</td></tr>
+</tbody></table></div>
+<hr />
+<h3 id="table-3-customers">Table 3: <code>customers</code></h3>
+<p><strong>Purpose:</strong> Central customer directory and Know Your Customer (KYC) identity records.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>id</code></td><td><code>INTEGER</code></td><td><code>PRIMARY KEY AUTOINCREMENT</code></td><td>Internal synthetic surrogate key.</td></tr>
+<tr><td><code>customer_code</code></td><td><code>TEXT</code></td><td><code>NOT NULL UNIQUE</code></td><td>Human-readable ID (e.g., <code>'CUST-0001'</code>).</td></tr>
+<tr><td><code>name</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>Full customer name (supports Unicode / Tamil).</td></tr>
+<tr><td><code>phone</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>10-digit primary mobile number.</td></tr>
+<tr><td><code>alternate_phone</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>Optional secondary contact phone number.</td></tr>
+<tr><td><code>address</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>Street address.</td></tr>
+<tr><td><code>city</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>City / Town / Village.</td></tr>
+<tr><td><code>pincode</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>6-digit postal code.</td></tr>
+<tr><td><code>id_proof_type</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>Proof type: <code>'AADHAAR'</code>, <code>'PAN'</code>, <code>'VOTER_ID'</code>, <code>'DRIVING_LICENSE'</code>.</td></tr>
+<tr><td><code>id_proof_number</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>Official identification card number.</td></tr>
+<tr><td><code>photo_path</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>Local path to customer photo image.</td></tr>
+<tr><td><code>is_active</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 1</code></td><td>Active status flag (1=Active, 0=Inactive/Deleted).</td></tr>
+<tr><td><code>created_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Record creation timestamp.</td></tr>
+<tr><td><code>updated_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Record last updated timestamp.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Indexes & Constraints:</strong></li>
+<li>Unique constraint on <code>customer_code</code>.</li>
+<li>Index on <code>phone</code> and <code>name</code> for fast partial substring search.</li>
+</ul>
+<hr />
+<h3 id="table-4-loans">Table 4: <code>loans</code></h3>
+<p><strong>Purpose:</strong> Gold pawn pledge contracts, terms, valuations, and status tracking.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>id</code></td><td><code>INTEGER</code></td><td><code>PRIMARY KEY AUTOINCREMENT</code></td><td>Internal surrogate loan ID.</td></tr>
+<tr><td><code>loan_number</code></td><td><code>TEXT</code></td><td><code>NOT NULL UNIQUE</code></td><td>Human-readable loan number (e.g., <code>'L-0001'</code>).</td></tr>
+<tr><td><code>customer_id</code></td><td><code>INTEGER</code></td><td><code>NOT NULL REFERENCES customers(id) ON DELETE RESTRICT</code></td><td>Customer foreign key. Deletion blocked if active loans exist.</td></tr>
+<tr><td><code>principal_amount_paise</code></td><td><code>INTEGER</code></td><td><code>NOT NULL CHECK (principal_amount_paise > 0)</code></td><td>Disbursed principal in integer paise (₹1.00 = 100 paise).</td></tr>
+<tr><td><code>monthly_interest_rate_pct</code></td><td><code>DECIMAL(5,2)</code></td><td><code>NOT NULL CHECK (monthly_interest_rate_pct >= 0)</code></td><td>Monthly interest rate percentage (e.g. 1.50 = 1.5%).</td></tr>
+<tr><td><code>interest_type</code></td><td><code>TEXT</code></td><td><code>NOT NULL DEFAULT 'MONTHLY'</code></td><td>Frequency: <code>'MONTHLY'</code> or <code>'WEEKLY'</code>.</td></tr>
+<tr><td><code>interest_duration</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 12</code></td><td>Agreed term duration (months or weeks).</td></tr>
+<tr><td><code>loan_type</code></td><td><code>TEXT</code></td><td><code>NOT NULL DEFAULT 'FIXED'</code></td><td>Loan classification: <code>'FIXED'</code> or <code>'OPEN'</code>.</td></tr>
+<tr><td><code>pledge_date</code></td><td><code>DATE</code></td><td><code>NOT NULL</code></td><td>Date ornaments were pledged (YYYY-MM-DD).</td></tr>
+<tr><td><code>maturity_date</code></td><td><code>DATE</code></td><td><code>NULL</code></td><td>Statutory due date (mandatory for FIXED, nullable for OPEN).</td></tr>
+<tr><td><code>status</code></td><td><code>TEXT</code></td><td><code>NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'CLOSED'))</code></td><td>Current lifecycle state.</td></tr>
+<tr><td><code>notes</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>Internal notes or remarks.</td></tr>
+<tr><td><code>closed_at</code></td><td><code>DATETIME</code></td><td><code>NULL</code></td><td>Timestamp when loan was fully settled and closed.</td></tr>
+<tr><td><code>created_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Creation timestamp.</td></tr>
+<tr><td><code>updated_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Update timestamp.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Constraints:</strong></li>
+<li><code>chk_fixed_due_date</code>: Enforces that <code>maturity_date</code> must not be null when <code>loan_type = 'FIXED'</code>.</li>
+<li><code>chk_maturity_after_pledge</code>: Enforces that <code>maturity_date >= pledge_date</code> when provided.</li>
+</ul>
+<hr />
+<h3 id="table-5-loan-items">Table 5: <code>loan_items</code></h3>
+<p><strong>Purpose:</strong> Itemized gold jewelry and articles pledged under a specific pawn contract.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>id</code></td><td><code>INTEGER</code></td><td><code>PRIMARY KEY AUTOINCREMENT</code></td><td>Internal item ID.</td></tr>
+<tr><td><code>loan_id</code></td><td><code>INTEGER</code></td><td><code>NOT NULL REFERENCES loans(id) ON DELETE CASCADE</code></td><td>Associated loan ID. Deleted automatically if loan is purged.</td></tr>
+<tr><td><code>ornament_type</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>Article type (e.g., <code>'Ring'</code>, <code>'Chain'</code>, <code>'Bangle'</code>).</td></tr>
+<tr><td><code>description</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>Specific description (e.g. <code>'Hallmark 916 Solitaire'</code>).</td></tr>
+<tr><td><code>item_count</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 1 CHECK (item_count > 0)</code></td><td>Number of identical pieces.</td></tr>
+<tr><td><code>gross_weight_mg</code></td><td><code>INTEGER</code></td><td><code>NOT NULL CHECK (gross_weight_mg > 0)</code></td><td>Total weight including stones in <strong>integer milligrams</strong> (1g = 1000mg).</td></tr>
+<tr><td><code>stone_weight_mg</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 0 CHECK (stone_weight_mg >= 0)</code></td><td>Weight of stones/enamel in <strong>integer milligrams</strong>.</td></tr>
+<tr><td><code>net_weight_mg</code></td><td><code>INTEGER</code></td><td><code>NOT NULL CHECK (net_weight_mg > 0)</code></td><td>Pure gold weight in milligrams ($\text{Gross} - \text{Stone}$).</td></tr>
+<tr><td><code>purity</code></td><td><code>TEXT</code></td><td><code>NOT NULL DEFAULT '22K'</code></td><td>Carat purity: <code>'24K'</code>, <code>'22K'</code>, <code>'20K'</code>, <code>'18K'</code>, <code>'OTHER'</code>.</td></tr>
+<tr><td><code>estimated_value_paise</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 0</code></td><td>Shop valuation in integer paise.</td></tr>
+<tr><td><code>created_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Creation timestamp.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Constraints:</strong></li>
+<li><code>chk_weights</code>: Enforces <code>gross_weight_mg > stone_weight_mg</code>.</li>
+<li><code>chk_net_weight</code>: Enforces <code>net_weight_mg = gross_weight_mg - stone_weight_mg</code>.</li>
+</ul>
+<hr />
+<h3 id="table-6-payments">Table 6: <code>payments</code></h3>
+<p><strong>Purpose:</strong> Transaction ledger recording partial interest, principal repayments, and full settlements.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>id</code></td><td><code>INTEGER</code></td><td><code>PRIMARY KEY AUTOINCREMENT</code></td><td>Internal payment ID.</td></tr>
+<tr><td><code>receipt_number</code></td><td><code>TEXT</code></td><td><code>NOT NULL UNIQUE</code></td><td>Receipt sequence number (e.g., <code>'RCP-0001'</code>).</td></tr>
+<tr><td><code>loan_id</code></td><td><code>INTEGER</code></td><td><code>NOT NULL REFERENCES loans(id) ON DELETE RESTRICT</code></td><td>Pledged loan ID.</td></tr>
+<tr><td><code>payment_date</code></td><td><code>DATE</code></td><td><code>NOT NULL</code></td><td>Date payment was received (YYYY-MM-DD).</td></tr>
+<tr><td><code>total_amount_paise</code></td><td><code>INTEGER</code></td><td><code>NOT NULL CHECK (total_amount_paise > 0)</code></td><td>Total collected cash/digital amount in integer paise.</td></tr>
+<tr><td><code>principal_component_paise</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 0 CHECK (principal_component_paise >= 0)</code></td><td>Allocation toward loan principal balance.</td></tr>
+<tr><td><code>interest_component_paise</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 0 CHECK (interest_component_paise >= 0)</code></td><td>Allocation toward accrued interest.</td></tr>
+<tr><td><code>penalty_component_paise</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 0 CHECK (penalty_component_paise >= 0)</code></td><td>Allocation toward late/overdue penalty fees.</td></tr>
+<tr><td><code>payment_type</code></td><td><code>TEXT</code></td><td><code>NOT NULL CHECK (payment_type IN ('INTEREST', 'PRINCIPAL', 'SETTLEMENT'))</code></td><td>Financial classification.</td></tr>
+<tr><td><code>payment_mode</code></td><td><code>TEXT</code></td><td><code>NOT NULL DEFAULT 'CASH'</code></td><td>Method: <code>'CASH'</code>, <code>'UPI'</code>, <code>'BANK_TRANSFER'</code>, <code>'CHEQUE'</code>.</td></tr>
+<tr><td><code>reference_txn_id</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>UPI reference number or bank transaction UTR.</td></tr>
+<tr><td><code>notes</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>Payment notes or concession remarks.</td></tr>
+<tr><td><code>created_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Record timestamp.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Constraints:</strong></li>
+<li><code>chk_total_components</code>: Enforces that <code>total_amount_paise = principal_component_paise + interest_component_paise + penalty_component_paise</code>.</li>
+</ul>
+<hr />
+<h3 id="table-7-ornament-master">Table 7: <code>ornament_master</code></h3>
+<p><strong>Purpose:</strong> Pre-seeded and customizable catalog of recognized gold articles.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>id</code></td><td><code>INTEGER</code></td><td><code>PRIMARY KEY AUTOINCREMENT</code></td><td>Item master ID.</td></tr>
+<tr><td><code>name</code></td><td><code>TEXT</code></td><td><code>NOT NULL UNIQUE COLLATE NOCASE</code></td><td>Article name (case-insensitive unique).</td></tr>
+<tr><td><code>default_purity</code></td><td><code>TEXT</code></td><td><code>NOT NULL DEFAULT '22K'</code></td><td>Standard purity assigned upon selection.</td></tr>
+<tr><td><code>is_active</code></td><td><code>INTEGER</code></td><td><code>NOT NULL DEFAULT 1</code></td><td>Active flag.</td></tr>
+<tr><td><code>created_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Creation timestamp.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Default Seed Records (10):</strong></li>
+</ul>
+<p><code>Ring</code>, <code>Chain</code>, <code>Bangle</code>, <code>Necklace</code>, <code>Earring</code>, <code>Stud</code>, <code>Pendant</code>, <code>Anklet</code>, <code>Bracelet</code>, <code>Gold Coin</code>.</p>
+<hr />
+<h3 id="table-8-app-settings">Table 8: <code>app_settings</code></h3>
+<p><strong>Purpose:</strong> Key-value configuration storage for shop branding, default rates, and invoice text.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>key</code></td><td><code>TEXT</code></td><td><code>PRIMARY KEY</code></td><td>Configuration key name.</td></tr>
+<tr><td><code>value</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>Configuration value.</td></tr>
+<tr><td><code>updated_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Last updated timestamp.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Standard Default Keys:</strong></li>
+<li><code>shop_name</code>: <code>'Sri Gold Pawn Shop'</code></li>
+<li><code>shop_tagline</code>: <code>'Trusted Gold Loan & Pawn Services'</code></li>
+<li><code>shop_phone</code>: <code>'9840123456'</code></li>
+<li><code>shop_address</code>: <code>'124, Main Road, Tirunelveli, Tamil Nadu - 627001'</code></li>
+<li><code>default_monthly_interest_pct</code>: <code>'1.5'</code></li>
+<li><code>default_weekly_interest_pct</code>: <code>'0.5'</code></li>
+<li><code>receipt_footer_notes</code>: <code>'Pledged ornaments can be redeemed upon full repayment of principal and accrued interest.'</code></li>
+</ul>
+<hr />
+<h3 id="table-9-backup-history">Table 9: <code>backup_history</code></h3>
+<p><strong>Purpose:</strong> Audit log of all online SQLite backups created through the application.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>id</code></td><td><code>INTEGER</code></td><td><code>PRIMARY KEY AUTOINCREMENT</code></td><td>Backup event ID.</td></tr>
+<tr><td><code>filename</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>Backup file name.</td></tr>
+<tr><td><code>filepath</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>Absolute disk path to the backup file.</td></tr>
+<tr><td><code>size_bytes</code></td><td><code>INTEGER</code></td><td><code>NOT NULL</code></td><td>File size in bytes.</td></tr>
+<tr><td><code>status</code></td><td><code>TEXT</code></td><td><code>NOT NULL DEFAULT 'SUCCESS'</code></td><td>Outcome: <code>'SUCCESS'</code> or <code>'FAILED'</code>.</td></tr>
+<tr><td><code>created_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Backup timestamp.</td></tr>
+</tbody></table></div>
+<hr />
+<h3 id="table-10-loan-status-history">Table 10: <code>loan_status_history</code></h3>
+<p><strong>Purpose:</strong> State machine transition log auditing loan closures and status changes.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>id</code></td><td><code>INTEGER</code></td><td><code>PRIMARY KEY AUTOINCREMENT</code></td><td>History ID.</td></tr>
+<tr><td><code>loan_id</code></td><td><code>INTEGER</code></td><td><code>NOT NULL REFERENCES loans(id) ON DELETE CASCADE</code></td><td>Associated loan.</td></tr>
+<tr><td><code>previous_status</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>Status prior to transition (e.g. <code>'ACTIVE'</code>).</td></tr>
+<tr><td><code>new_status</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>New status (e.g. <code>'CLOSED'</code>).</td></tr>
+<tr><td><code>reason</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>Reason or concession documentation.</td></tr>
+<tr><td><code>changed_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Transition timestamp.</td></tr>
+</tbody></table></div>
+<hr />
+<h3 id="table-11-audit-logs">Table 11: <code>audit_logs</code></h3>
+<p><strong>Purpose:</strong> High-level administrative security audit trail tracking CRUD operations.</p>
+<div class="table-container"><table><thead>
+<tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr>
+</thead><tbody>
+<tr><td><code>id</code></td><td><code>INTEGER</code></td><td><code>PRIMARY KEY AUTOINCREMENT</code></td><td>Audit log entry ID.</td></tr>
+<tr><td><code>entity_type</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>Target entity: <code>'customer'</code>, <code>'loan'</code>, <code>'payment'</code>, <code>'backup'</code>.</td></tr>
+<tr><td><code>entity_id</code></td><td><code>INTEGER</code></td><td><code>NOT NULL</code></td><td>ID of the affected entity.</td></tr>
+<tr><td><code>action</code></td><td><code>TEXT</code></td><td><code>NOT NULL</code></td><td>Action: <code>'CREATE'</code>, <code>'UPDATE'</code>, <code>'DELETE'</code>.</td></tr>
+<tr><td><code>details_json</code></td><td><code>TEXT</code></td><td><code>NULL</code></td><td>JSON string containing changes or contextual details.</td></tr>
+<tr><td><code>created_at</code></td><td><code>DATETIME</code></td><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>Timestamp of event.</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="4-migration-history-versioning-v1-rightarrow-v5">4. Migration History & Versioning (v1 $\rightarrow$ v5)</h2>
+<p>All migrations are located in <code>electron/database/migrations/</code> and run sequentially within atomic transactions:</p>
+<ul>
+<li><strong>Baseline (Version 1):</strong> Initial core table creation (<code>customers</code>, <code>loans</code>, <code>payments</code>, <code>sequences</code>).</li>
+<li><strong>Migration 002 (<code>002_business_schema.js</code> $\rightarrow$ Version 2):</strong></li>
+<li>Added <code>loan_items</code> table with gross/stone/net weights.</li>
+<li>Added <code>ornament_master</code> table with default seed items.</li>
+<li>Added <code>audit_logs</code> table.</li>
+<li><strong>Migration 003 (<code>003_enhanced_loans.js</code> $\rightarrow$ Version 3):</strong></li>
+<li>Added <code>loan_status_history</code> table.</li>
+<li>Migrated ornament weights from grams to <strong>integer milligrams</strong> for precision.</li>
+<li><strong>Migration 004 (<code>004_settings_and_backups.js</code> $\rightarrow$ Version 4):</strong></li>
+<li>Added <code>app_settings</code> key-value table and populated defaults.</li>
+<li>Added <code>backup_history</code> table for tracking online database snapshots.</li>
+<li><strong>Migration 005 (<code>005_loan_types_and_payments.js</code> $\rightarrow$ Version 5):</strong></li>
+<li>Added <code>loan_type</code> (<code>FIXED</code> vs <code>OPEN</code>) and <code>interest_type</code> (<code>MONTHLY</code> vs <code>WEEKLY</code>) columns to <code>loans</code>.</li>
+<li>Added <code>chk_fixed_due_date</code> constraint allowing <code>NULL</code> maturity dates on OPEN loans.</li>
+<li>Added <code>penalty_component_paise</code> and payment classification columns to <code>payments</code>.</li>
+</ul>
+<hr />
+<h2 id="5-backup-integrity-recovery-architecture">5. Backup, Integrity & Recovery Architecture</h2>
+<ol>
+<li><strong>Consistent Online WAL Backup:</strong></li>
+</ol>
+<p>Backups are performed using <code>await db.backup(backupPath)</code>. Unlike raw file copies, <code>db.backup()</code> utilizes SQLite's native backup API, ensuring active Write-Ahead Log pages are locked, flushed, and written into a self-contained, crash-consistent destination database file without interrupting active users.</p>
+<ol>
+<li><strong>Pre-Restore Safety Verification:</strong></li>
+</ol>
+<p>Before any backup file can be restored:</p>
+<ul>
+<li>Confirms explicit authorization flag (<code>confirmed: true</code>).</li>
+<li>Validates file existence and positive file size.</li>
+<li>Opens the backup file in read-only mode and executes:</li>
+</ul>
+<pre><code class="language-sql">     PRAGMA integrity_check;
+     PRAGMA foreign_key_check;
+</code></pre>
+<ul>
+<li>If the backup is corrupted or invalid, the operation is rejected before touching the active database.</li>
+</ul>
+<div class="page-break"></div>
+<hr />
+<h1 id="application-module-documentation-workflow-reference">Application Module Documentation & Workflow Reference</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Document Type:</strong> Functional Module & Operational Workflow Specification</p>
+<hr />
+<h2 id="1-dashboard-module">1. Dashboard Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>The Dashboard provides the shop owner with a single-screen real-time command center displaying high-level gold loan portfolios, overdue loan alerts, daily repayment collections, directory counts, quick actions, and recent activity logs.</p>
+<ul>
+<li><strong>Primary UI View:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/pages/Dashboard.jsx"><code>src/pages/Dashboard.jsx</code></a></li>
+<li><strong>Backend IPC Channel:</strong> <code>reports:get-dashboard-metrics</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/reportHandler.js"><code>electron/ipc/reportHandler.js</code></a></li>
+<li><strong>Frontend Service:</strong> <code>reportService.getDashboardMetrics()</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/services/reportService.js"><code>src/services/reportService.js</code></a></li>
+<li><strong>Database Tables Involved:</strong> <code>loans</code>, <code>payments</code>, <code>customers</code></li>
+</ul>
+<h3 id="key-functional-elements">Key Functional Elements</h3>
+<ol>
+<li><strong>Portfolio Metric Cards:</strong></li>
+</ol>
+<ul>
+<li><strong>Active Loans:</strong> Count of loans currently with <code>status = 'ACTIVE'</code>.</li>
+<li><strong>Overdue Loans:</strong> Dynamic count of active loans where <code>maturity_date < CURRENT_DATE</code>. Highlighted with red visual indicator.</li>
+<li><strong>Outstanding Principal:</strong> Calculated as $\sum(\text{Active Original Principal}) - \sum(\text{Principal Repaid on Active Loans})$.</li>
+<li><strong>Today's Collections:</strong> Sum of total received amounts (<code>total_amount_paise</code>) for payments with <code>payment_date = CURRENT_DATE</code>.</li>
+<li><strong>Customers:</strong> Total count of registered customers in <code>customers</code> table.</li>
+</ul>
+<ol>
+<li><strong>Quick Action Shortcuts:</strong> Fast 1-click modal launchers for:</li>
+</ol>
+<ul>
+<li><code>+ New Gold Loan (Pledge)</code> $\rightarrow$ Navigates to <code>/loans</code> with creation modal open.</li>
+<li><code>💳 Record Payment</code> $\rightarrow$ Navigates to <code>/payments</code>.</li>
+<li><code>👤 Register Customer</code> $\rightarrow$ Navigates to <code>/customers</code>.</li>
+<li><code>📈 View Reports</code> $\rightarrow$ Navigates to <code>/reports</code>.</li>
+<li><code>⚠️ Tasks</code> $\rightarrow$ Navigates to <code>/tasks</code>.</li>
+</ul>
+<ol>
+<li><strong>Recent Pledges & Collections Tables:</strong> Displays the 5 most recent active pawn contracts and the 5 most recent payment receipts.</li>
+<li><strong>System Health & Offline Banner:</strong> Real-time badge verifying SQLite WAL status (<code>● SQLite Connected (WAL Mode)</code>), active language toggle, and shop address.</li>
+</ol>
+<hr />
+<h2 id="2-customer-management-module">2. Customer Management Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>Handles customer registration, KYC verification, identity search, contact updating, and customer loan history tracking.</p>
+<ul>
+<li><strong>Primary UI View:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/pages/Customers.jsx"><code>src/pages/Customers.jsx</code></a></li>
+<li><strong>Backend IPC Channels:</strong> <code>customers:search</code>, <code>customers:get-by-id</code>, <code>customers:create</code>, <code>customers:update</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/customerHandler.js"><code>electron/ipc/customerHandler.js</code></a></li>
+<li><strong>Frontend Service:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/services/customerService.js"><code>src/services/customerService.js</code></a></li>
+<li><strong>Database Tables Involved:</strong> <code>customers</code>, <code>loans</code>, <code>audit_logs</code>, <code>sequences</code></li>
+</ul>
+<h3 id="workflows-validations">Workflows & Validations</h3>
+<ul>
+<li><strong>Customer Code Generation:</strong> Monotonically generated via <code>getNextSequence(db, 'customer')</code>, formatting as <code>CUST-0001</code>, <code>CUST-0002</code>.</li>
+<li><strong>Validation Rules:</strong></li>
+<li>Name: Required, minimum 2 characters. Supports Unicode / Tamil characters natively.</li>
+<li>Primary Phone: Exactly 10 numeric digits. Duplicate active phone numbers are rejected.</li>
+<li>Alternate Phone: Optional; if provided, must be exactly 10 digits.</li>
+<li>ID Proof: Supports <code>'AADHAAR'</code>, <code>'PAN'</code>, <code>'VOTER_ID'</code>, <code>'DRIVING_LICENSE'</code>.</li>
+<li><strong>Customer Deletion Safety:</strong> Customer deletion is blocked if the customer has existing loans (enforced by SQLite <code>ON DELETE RESTRICT</code> constraint).</li>
+<li><strong>Search Performance:</strong> Indexed substring matching across customer name, phone number, and customer code with a <code>LIMIT 50</code> query guard.</li>
+</ul>
+<hr />
+<h2 id="3-ornament-master-module">3. Ornament Master Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>Maintains the catalog of recognized gold jewelry types, purities, and standard definitions.</p>
+<ul>
+<li><strong>Primary UI View:</strong> Integrated modal in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/pages/Loans.jsx"><code>src/pages/Loans.jsx</code></a></li>
+<li><strong>Backend IPC Channels:</strong> <code>ornaments:get-master</code>, <code>ornaments:add-custom</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/loanHandler.js"><code>electron/ipc/loanHandler.js</code></a></li>
+<li><strong>Frontend Service:</strong> <code>loanService.getOrnamentsMaster()</code>, <code>loanService.addCustomOrnament()</code></li>
+<li><strong>Database Tables Involved:</strong> <code>ornament_master</code></li>
+</ul>
+<h3 id="default-catalog-dynamic-additions">Default Catalog & Dynamic Additions</h3>
+<ul>
+<li><strong>Default Seed Records (10):</strong> Ring, Chain, Bangle, Necklace, Earring, Stud, Pendant, Anklet, Bracelet, Gold Coin. Default purity: <code>22K</code> (or <code>24K</code> for Coins, <code>OTHER</code> for Anklets).</li>
+<li><strong>Custom Ornament Creation:</strong> When a pawn broker accepts a unique jewelry piece (e.g., <em>Kasumalai</em>, <em>Vanki</em>, <em>Oddiyanam</em>), they can select <code>+ Add Custom Ornament...</code> directly from the ornament dropdown.</li>
+<li><strong>Validation:</strong> Case-insensitive duplicate check prevents creating duplicate entries for the same ornament name.</li>
+</ul>
+<hr />
+<h2 id="4-new-loan-pledge-module">4. New Loan Pledge Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>The core pledge origination workflow where jewelry articles are weighed, valued, pledged, and contractually formalized into a pawn loan.</p>
+<ul>
+<li><strong>Primary UI View:</strong> New Loan Modal in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/pages/Loans.jsx"><code>src/pages/Loans.jsx</code></a></li>
+<li><strong>Backend IPC Channel:</strong> <code>loans:create</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/loanHandler.js"><code>electron/ipc/loanHandler.js</code></a></li>
+<li><strong>Frontend Service:</strong> <code>loanService.create()</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/services/loanService.js"><code>src/services/loanService.js</code></a></li>
+<li><strong>Database Tables Involved:</strong> <code>loans</code>, <code>loan_items</code>, <code>customers</code>, <code>sequences</code>, <code>audit_logs</code></li>
+</ul>
+<h3 id="multi-item-weight-calculation-storage">Multi-Item Weight Calculation & Storage</h3>
+<p>Pawn brokers can add multiple jewelry pieces to a single pawn loan. For each item:</p>
+<p>$$\text{Net Weight (mg)} = \text{Gross Weight (mg)} - \text{Stone Weight (mg)}$$</p>
+<ul>
+<li>Inputs are entered in decimal grams in the UI (e.g. <code>8.500</code> g gross, <code>0.500</code> g stone) and immediately converted to integer milligrams (<code>8500</code> mg gross, <code>500</code> mg stone, <code>8000</code> mg net) before database storage.</li>
+<li><strong>Validation Guard:</strong> $\text{Stone Weight} < \text{Gross Weight}$ is strictly enforced. $\text{Gross Weight} > 0$ is mandatory.</li>
+</ul>
+<h3 id="loan-classification">Loan Classification</h3>
+<ol>
+<li><strong>FIXED Loans:</strong> Mandatory maturity/due date. The database enforces <code>chk_fixed_due_date</code> (<code>maturity_date IS NOT NULL</code>). Rejects pledges where <code>due_date < pledge_date</code>.</li>
+<li><strong>OPEN Loans:</strong> Open-ended pledge without a fixed maturity deadline. <code>due_date = NULL</code> is permitted.</li>
+</ol>
+<hr />
+<h2 id="5-loan-directory-details-module">5. Loan Directory & Details Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>Provides comprehensive filtering, inspection, and lifecycle tracking of all gold loans.</p>
+<ul>
+<li><strong>Primary UI View:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/pages/Loans.jsx"><code>src/pages/Loans.jsx</code></a></li>
+<li><strong>Backend IPC Channels:</strong> <code>loans:list</code>, <code>loans:get-by-id</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/loanHandler.js"><code>electron/ipc/loanHandler.js</code></a></li>
+<li><strong>Frontend Service:</strong> <code>loanService.list()</code>, <code>loanService.getById()</code></li>
+<li><strong>Database Tables Involved:</strong> <code>loans</code>, <code>loan_items</code>, <code>customers</code>, <code>payments</code></li>
+</ul>
+<h3 id="status-filtering-tabs">Status Filtering Tabs</h3>
+<ul>
+<li><strong>All Statuses:</strong> Lists all recorded loans.</li>
+<li><strong>● Active Only:</strong> Displays loans currently active with pledged ornaments in shop custody.</li>
+<li><strong>⚠️ Overdue Only:</strong> Filters active loans where <code>maturity_date < CURRENT_DATE</code>.</li>
+<li><strong>✔ Closed Only:</strong> Displays settled loans where principal and interest have been cleared and ornaments released.</li>
+</ul>
+<hr />
+<h2 id="6-financial-interest-calculation-engine">6. Financial Interest Calculation Engine</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>A high-precision financial engine implementing agreed pawn broker interest rules.</p>
+<ul>
+<li><strong>Implementation:</strong> <code>calculateLoanInterestSummary()</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/paymentHandler.js"><code>electron/ipc/paymentHandler.js</code></a></li>
+<li><strong>Backend IPC Channel:</strong> <code>payments:get-loan-summary</code></li>
+<li><strong>Frontend Service:</strong> <code>paymentService.getLoanSummary(loanId)</code></li>
+</ul>
+<h3 id="core-mathematical-rules">Core Mathematical Rules</h3>
+<ul>
+<li><strong>Agreed Monthly Interest Rule:</strong></li>
+</ul>
+<p>$$\text{Daily Interest Rate} = \frac{\text{Monthly Rate} / 100}{30}$$</p>
+<p>$$\text{Daily Accrual (Paise)} = \text{Remaining Principal} \times \text{Daily Interest Rate} \times \text{Elapsed Days}$$</p>
+<ul>
+<li><strong>Dated Segmented Intervals:</strong></li>
+</ul>
+<p>When a borrower makes partial principal repayments on different dates, the engine divides the loan lifecycle into distinct dated segments:</p>
+<p>$$\text{Total Gross Accrued Interest} = \sum_{i=1}^{n} \left(\text{Principal}_i \times \text{Daily Rate} \times \text{Days}_i\right)$$</p>
+<ul>
+<li><strong>Rounding:</strong> Cumulative gross accrued interest is rounded to the nearest integer paise using <code>Math.round()</code>.</li>
+<li><strong>Outstanding Interest Calculation:</strong></li>
+</ul>
+<p>$$\text{Outstanding Interest} = \max\left(0, \text{Total Accrued Interest} - \text{Total Previously Paid Interest}\right)$$</p>
+<hr />
+<h2 id="7-payments-repayments-module">7. Payments & Repayments Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>Records repayments, splits payments between interest and principal, prevents overpayments, and issues sequential payment receipts.</p>
+<ul>
+<li><strong>Primary UI View:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/pages/Payments.jsx"><code>src/pages/Payments.jsx</code></a></li>
+<li><strong>Backend IPC Channels:</strong> <code>payments:record</code>, <code>payments:list</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/paymentHandler.js"><code>electron/ipc/paymentHandler.js</code></a></li>
+<li><strong>Frontend Service:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/services/paymentService.js"><code>src/services/paymentService.js</code></a></li>
+<li><strong>Database Tables Involved:</strong> <code>payments</code>, <code>loans</code>, <code>sequences</code>, <code>audit_logs</code></li>
+</ul>
+<h3 id="payment-classification">Payment Classification</h3>
+<ul>
+<li><strong><code>INTEREST</code>:</strong> Covers accrued monthly or weekly interest. Does not reduce loan principal.</li>
+<li><strong><code>PRINCIPAL</code>:</strong> Reduces outstanding loan principal. Recomputes future daily interest accrual on the lowered balance.</li>
+<li><strong><code>SETTLEMENT</code>:</strong> Clears all remaining principal and outstanding interest simultaneously, closing the loan contract.</li>
+<li><strong>Validation Guard:</strong> $\text{Total Amount} = \text{Principal} + \text{Interest} + \text{Penalty}$. Payments with total amount $\le 0$ or mismatched component sums are rejected.</li>
+</ul>
+<hr />
+<h2 id="8-loan-settlement-closure-module">8. Loan Settlement & Closure Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>Manages the final redemption and release of pledged gold ornaments upon complete loan balance clearance.</p>
+<h3 id="settlement-safety-guardrails">Settlement Safety Guardrails</h3>
+<ol>
+<li><strong>Principal Clearance:</strong> Principal payment component must exactly equal remaining principal balance.</li>
+<li><strong>Interest Clearance:</strong> $\text{Interest Component} + \text{Authorized Concession} \ge \text{Outstanding Accrued Interest}$.</li>
+<li><strong>Concession / Waiver Rule:</strong> If an interest concession or discount is applied, <code>concession_reason</code> must be provided (minimum 3 characters) and is recorded in the audit trail.</li>
+<li><strong>Atomic Closure:</strong> When settlement conditions are verified within a transaction:</li>
+</ol>
+<ul>
+<li>Sets <code>loans.status = 'CLOSED'</code> and populates <code>loans.closed_at = CURRENT_TIMESTAMP</code>.</li>
+<li>Inserts transition record into <code>loan_status_history</code>.</li>
+<li>Any further payment attempts against the closed loan are permanently rejected.</li>
+</ul>
+<hr />
+<h2 id="9-bilingual-receipt-invoice-generation-module">9. Bilingual Receipt & Invoice Generation Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>Generates legal pawn tickets (upon pledge creation) and repayment receipts (upon payment) conforming to Tamil Nadu statutory pawn broker formats.</p>
+<ul>
+<li><strong>Component:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/components/InvoiceModal.jsx"><code>src/components/InvoiceModal.jsx</code></a></li>
+<li><strong>Dependencies:</strong> <code>jspdf</code> v4.2.1, <code>html2canvas</code> v1.4.1</li>
+<li><strong>Modes:</strong></li>
+<li><code>LOAN</code> (Pawn Ticket / அடகு ரசீது): Pledged ornament specifications, weights, valuation, loan amount, monthly rate, and terms.</li>
+<li><code>PAYMENT</code> (Repayment Receipt / பற்று ரசீது): Principal/interest breakdown, remaining balance, and receipt number.</li>
+<li><strong>Output Capabilities:</strong> Native OS printing dialog (<code>window.print()</code>) and client-side high-resolution PDF download.</li>
+</ul>
+<hr />
+<h2 id="10-reports-analytics-module">10. Reports & Analytics Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>Generates compliance registers, cash collection summaries, customer ledgers, and secure CSV data exports.</p>
+<ul>
+<li><strong>Primary UI View:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/pages/Reports.jsx"><code>src/pages/Reports.jsx</code></a></li>
+<li><strong>Backend IPC Channels:</strong> <code>reports:get-loan-register</code>, <code>reports:get-collection-report</code>, <code>reports:get-customer-ledger</code></li>
+<li><strong>Frontend Service:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/services/reportService.js"><code>src/services/reportService.js</code></a></li>
+<li><strong>Security:</strong> Neutralizes CSV formula injection starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code>.</li>
+</ul>
+<hr />
+<h2 id="11-settings-shop-configuration-module">11. Settings & Shop Configuration Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>Stores shop identity, default rates, PRAGMA database health checks, and database backup management.</p>
+<ul>
+<li><strong>Primary UI View:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/pages/Settings.jsx"><code>src/pages/Settings.jsx</code></a></li>
+<li><strong>Backend IPC Channels:</strong> <code>settings:get-all</code>, <code>settings:save</code>, <code>settings:create-backup</code>, <code>settings:list-backups</code>, <code>settings:verify-integrity</code>, <code>settings:restore-backup</code></li>
+<li><strong>Frontend Service:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/services/settingService.js"><code>src/services/settingService.js</code></a></li>
+</ul>
+<hr />
+<h2 id="12-tasks-reminders-module">12. Tasks & Reminders Module</h2>
+<h3 id="overview-capabilities">Overview & Capabilities</h3>
+<p>Tracks operational deadlines and overdue pawn loans requiring follow-up notices.</p>
+<ul>
+<li><strong>Primary UI View:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/pages/Tasks.jsx"><code>src/pages/Tasks.jsx</code></a></li>
+<li><strong>Core Views:</strong></li>
+<li><strong>Overdue Follow-up List:</strong> Active loans past their maturity date.</li>
+<li><strong>Upcoming Maturity Alerts:</strong> Active loans maturing within the next 15 days.</li>
+</ul>
+<hr />
+<h2 id="13-bilingual-tamil-english-language-module">13. Bilingual Tamil/English Language Module</h2>
+<ul>
+<li><strong>Implementation:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/context/LanguageContext.jsx"><code>src/context/LanguageContext.jsx</code></a> & <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/i18n/translations.js"><code>src/i18n/translations.js</code></a></li>
+<li><strong>Features:</strong> 100% dictionary coverage across all navigation labels, table headers, form inputs, status badges, and legal receipt terms. Persisted in <code>localStorage</code>.</li>
+</ul>
+<hr />
+<h2 id="14-light-dark-fintech-theme-system">14. Light / Dark Fintech Theme System</h2>
+<ul>
+<li><strong>Implementation:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/context/ThemeContext.jsx"><code>src/context/ThemeContext.jsx</code></a> & <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/styles/index.css"><code>src/styles/index.css</code></a></li>
+<li><strong>Palettes:</strong></li>
+<li><strong>Light Theme:</strong> Banking slate and warm amber accents.</li>
+<li><strong>Dark Theme:</strong> Midnight Obsidian (<code>#0b0f19</code>, <code>#141c2e</code>) with Luxury Gold branding (<code>#f59e0b</code>, <code>#fbbf24</code>). High-contrast typography ensures zero invisible text in search dropdowns and tables.</li>
+</ul>
+<div class="page-break"></div>
+<hr />
+<h1 id="implemented-financial-business-logic-rules">Implemented Financial & Business Logic Rules</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Document Type:</strong> Business Rules & Financial Mathematical Engine Specification</p>
+<hr />
+<h2 id="1-mathematical-formulas-financial-engine-implemented-in-code">1. Mathematical Formulas & Financial Engine (Implemented in Code)</h2>
+<p>The financial calculation logic is implemented in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/paymentHandler.js"><code>electron/ipc/paymentHandler.js</code></a> in the pure function <code>calculateLoanInterestSummary(loan, payments, calculationDateStr)</code>.</p>
+<h3 id="1-1-agreed-monthly-interest-rule-daily-pro-rata">1.1 Agreed Monthly Interest Rule (Daily Pro-Rata)</h3>
+<p>Interest accrues on a daily basis using an agreed 30-day commercial month basis:</p>
+<p>$$\text{Daily Interest Rate} = \frac{\text{Monthly Rate (\%)} / 100}{30}$$</p>
+<p>$$\text{Daily Interest (Paise)} = \text{Outstanding Principal (Paise)} \times \left(\frac{\text{Monthly Rate} / 100}{30}\right)$$</p>
+<p>$$\text{Gross Interest (Paise)} = \text{Daily Interest} \times \text{Elapsed Days}$$</p>
+<h4 id="concrete-example">Concrete Example:</h4>
+<ul>
+<li>Principal: ₹50,000.00 (<code>5000000</code> paise)</li>
+<li>Monthly Rate: 1.5%</li>
+<li>Daily Rate: $\frac{0.015}{30} = 0.0005$ (0.05% per day)</li>
+<li>Daily Accrual: $5,000,000 \times 0.0005 = 2,500\text{ paise} = ₹25.00\text{ / day}$</li>
+<li>At 10 Days: $2,500 \times 10 = 25,000\text{ paise} = ₹250.00$</li>
+<li>At 30 Days: $2,500 \times 30 = 75,000\text{ paise} = ₹750.00$</li>
+<li>At 33 Days: $2,500 \times 33 = 82,500\text{ paise} = ₹825.00$</li>
+</ul>
+<hr />
+<h3 id="1-2-dated-segmented-intervals-for-partial-principal-repayments">1.2 Dated Segmented Intervals for Partial Principal Repayments</h3>
+<p>When a borrower makes partial principal repayments on dates between the pledge date and the settlement date, interest is calculated across distinct dated intervals.</p>
+<p>Let the pledge date be $D_0$ with initial principal $P_0$. Let there be $k$ partial principal repayment events at dates $D_1 < D_2 < \dots < D_k \le D_{\text{calc}}$ with repayments $R_1, R_2, \dots, R_k$:</p>
+<ol>
+<li><strong>Segment 1 ($D_0 \rightarrow D_1$):</strong> Duration $\Delta t_1 = D_1 - D_0$. Principal $P_0$.</li>
+</ol>
+<p>$$\text{Interest}_1 = P_0 \times \text{Daily Rate} \times \Delta t_1$$</p>
+<p>$$\text{Principal}_1 = P_0 - R_1$$</p>
+<ol>
+<li><strong>Segment $i$ ($D_{i-1} \rightarrow D_i$):</strong> Duration $\Delta t_i = D_i - D_{i-1}$. Principal $P_{i-1}$.</li>
+</ol>
+<p>$$\text{Interest}_i = P_{i-1} \times \text{Daily Rate} \times \Delta t_i$$</p>
+<p>$$\text{Principal}_i = P_{i-1} - R_i$$</p>
+<ol>
+<li><strong>Final Segment ($D_k \rightarrow D_{\text{calc}}$):</strong> Duration $\Delta t_{\text{final}} = D_{\text{calc}} - D_k$. Current balance $P_k$.</li>
+</ol>
+<p>$$\text{Interest}_{\text{final}} = P_k \times \text{Daily Rate} \times \Delta t_{\text{final}}$$</p>
+<ol>
+<li><strong>Gross Accrued Interest:</strong></li>
+</ol>
+<p>$$\text{Gross Accrued Interest} = \text{round}\left(\sum_{i=1}^{k} \text{Interest}_i + \text{Interest}_{\text{final}}\right)$$</p>
+<ol>
+<li><strong>Outstanding Accrued Interest:</strong></li>
+</ol>
+<p>$$\text{Outstanding Interest} = \max\left(0, \text{Gross Accrued Interest} - \sum \text{Previously Paid Interest}\right)$$</p>
+<hr />
+<h3 id="1-3-weekly-interest-calculation-rule">1.3 Weekly Interest Calculation Rule</h3>
+<p>For short-term or weekly pledge loans (<code>interest_type = 'WEEKLY'</code>):</p>
+<ul>
+<li>Elapsed days are converted into elapsed weeks:</li>
+</ul>
+<p>$$\text{Elapsed Weeks} = \begin{cases} 0 & \text{if } \text{Elapsed Days} = 0 \\ \max\left(1, \lceil\text{Elapsed Days} / 7\rceil\right) & \text{if } \text{Elapsed Days} > 0 \end{cases}$$</p>
+<ul>
+<li>Accrued interest is computed as:</li>
+</ul>
+<p>$$\text{Weekly Accrued Interest (Paise)} = \text{round}\left(\text{Remaining Principal} \times \left(\frac{\text{Weekly Rate (\%)}}{100}\right) \times \text{Elapsed Weeks}\right)$$</p>
+<hr />
+<h3 id="1-4-leap-year-calendar-day-count-logic">1.4 Leap Year & Calendar Day Count Logic</h3>
+<ul>
+<li>Day counts are calculated using standard ISO UTC date arithmetic:</li>
+</ul>
+<p>$$\text{Elapsed Days} = \lfloor(T_{\text{calc}} - T_{\text{pledge}}) / (1000 \times 60 \times 60 \times 24)\rfloor$$</p>
+<ul>
+<li><strong>Leap Years:</strong> Exact calendar days are honored:</li>
+<li>February 1, 2024 to March 1, 2024 = <strong>29 elapsed days</strong> (Leap Year).</li>
+<li>February 1, 2025 to March 1, 2025 = <strong>28 elapsed days</strong> (Standard Year).</li>
+</ul>
+<hr />
+<h3 id="1-5-rounding-financial-precision">1.5 Rounding & Financial Precision</h3>
+<ol>
+<li><strong>Paise Rounding:</strong> All fractional interest paise generated by floating-point multipliers are rounded to the nearest integer paise using standard rounding: <code>Math.round(grossAccrued)</code>.</li>
+<li><strong>Component Equality:</strong></li>
+</ol>
+<p>$$\text{total\_amount\_paise} = \text{principal\_component\_paise} + \text{interest\_component\_paise} + \text{penalty\_component\_paise}$$</p>
+<p>Any payment transaction where the total does not match the sum of its parts is rejected by the database constraint <code>chk_total_components</code>.</p>
+<hr />
+<h3 id="1-6-gold-jewelry-weight-arithmetic">1.6 Gold Jewelry Weight Arithmetic</h3>
+<ol>
+<li><strong>Integer Milligrams:</strong> All weights are converted from decimal grams to integer milligrams upon entry:</li>
+</ol>
+<p>$$\text{Weight in mg} = \text{round}(\text{Weight in Grams} \times 1000)$$</p>
+<ol>
+<li><strong>Net Weight Calculation:</strong></li>
+</ol>
+<p>$$\text{Net Weight (mg)} = \text{Gross Weight (mg)} - \text{Stone Weight (mg)}$$</p>
+<ol>
+<li><strong>Weight Validation Constraint:</strong></li>
+</ol>
+<p>$$\text{Gross Weight} > \text{Stone Weight} \ge 0$$</p>
+<p>$$\text{Net Weight} > 0$$</p>
+<hr />
+<h2 id="2-section-a-rules-confirmed-in-source-code">2. Section A: Rules Confirmed in Source Code</h2>
+<p>The following business rules are verified to be fully implemented, constrained by SQLite checks, and tested across all suites:</p>
+<div class="table-container"><table><thead>
+<tr><th>Rule Code</th><th>Rule Description</th><th>Enforcing File</th></tr>
+</thead><tbody>
+<tr><td><strong>BR-01</strong></td><td>Primary mobile number must contain exactly 10 digits.</td><td><code>customerHandler.js</code></td></tr>
+<tr><td><strong>BR-02</strong></td><td>Duplicate active phone numbers for different customers are prohibited.</td><td><code>customerHandler.js</code></td></tr>
+<tr><td><strong>BR-03</strong></td><td>Customer deletion is blocked if the customer has any pledge loans (<code>RESTRICT</code>).</td><td><code>loans</code> table FK</td></tr>
+<tr><td><strong>BR-04</strong></td><td>A FIXED loan must have a non-null maturity date.</td><td><code>chk_fixed_due_date</code></td></tr>
+<tr><td><strong>BR-05</strong></td><td>An OPEN loan may have a <code>NULL</code> maturity date.</td><td><code>loans</code> table schema</td></tr>
+<tr><td><strong>BR-06</strong></td><td>Loan maturity date must be equal to or greater than pledge date.</td><td><code>chk_maturity_after_pledge</code></td></tr>
+<tr><td><strong>BR-07</strong></td><td>Pledged ornaments must have $\text{Gross Weight} > \text{Stone Weight}$.</td><td><code>chk_weights</code></td></tr>
+<tr><td><strong>BR-08</strong></td><td>Principal repayments cannot exceed remaining outstanding principal balance.</td><td><code>paymentHandler.js</code></td></tr>
+<tr><td><strong>BR-09</strong></td><td>Interest-only payments reduce accrued interest but leave principal unchanged.</td><td><code>paymentHandler.js</code></td></tr>
+<tr><td><strong>BR-10</strong></td><td>A loan cannot close while unpaid principal balance remains ($>0$).</td><td><code>paymentHandler.js</code></td></tr>
+<tr><td><strong>BR-11</strong></td><td>A loan cannot close while unpaid accrued interest remains without an authorized concession.</td><td><code>paymentHandler.js</code></td></tr>
+<tr><td><strong>BR-12</strong></td><td>Interest concessions/waivers require a mandatory text reason ($\ge 3$ characters).</td><td><code>paymentHandler.js</code></td></tr>
+<tr><td><strong>BR-13</strong></td><td>Once a loan is <code>CLOSED</code>, all subsequent payments against it are rejected.</td><td><code>paymentHandler.js</code></td></tr>
+<tr><td><strong>BR-14</strong></td><td>Overdue loans are defined as active loans where <code>maturity_date < CURRENT_DATE</code>.</td><td><code>reportHandler.js</code></td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="3-section-b-business-decisions-recommended-for-shop-owner-alignment">3. Section B: Business Decisions Recommended for Shop Owner Alignment</h2>
+<p>The following aspects are configurable or follow standard assumptions, but should be confirmed with the shop owner:</p>
+<ol>
+<li><strong>Default Interest Rates:</strong> Current defaults in <code>app_settings</code> are <code>1.5%</code> per month for monthly loans and <code>0.5%</code> per week for weekly loans. <em>Confirm if the shop owner uses different standard rates.</em></li>
+<li><strong>Grace Period for Overdue Loans:</strong> The system currently marks a loan overdue immediately on the day after the maturity date. <em>Confirm if a 7-day or 15-day grace period is customarily allowed before formal notice generation.</em></li>
+<li><strong>Overdue Penalty Interest Rate:</strong> The database includes a <code>penalty_component_paise</code> field, but does not auto-assess an automated penalty percentage. Penalties are currently entered manually during repayment. <em>Confirm if an automated penalty rule (e.g. additional 0.5% per month) should be applied.</em></li>
+<li><strong>Standard Loan Tenor:</strong> Default duration is currently 12 months for monthly loans and 12 weeks for weekly loans. <em>Confirm if different standard terms are preferred.</em></li>
+</ol>
+<hr />
+<h2 id="4-section-c-unimplemented-out-of-scope-business-rules">4. Section C: Unimplemented / Out-of-Scope Business Rules</h2>
+<p>The following features were identified as not currently implemented in the codebase:</p>
+<ol>
+<li><strong>Partial Ornament Release:</strong> Releasing 1 out of 3 pledged items upon partial principal reduction is not currently supported; all items remain pledged until full settlement.</li>
+<li><strong>Statutory Auction Workflow:</strong> Formal public auction recording, bidder logging, auction notice printing, and surplus remittance under the Tamil Nadu Pawn Brokers Act are not currently automated.</li>
+<li><strong>Compound Interest / Capitalization:</strong> The system strictly uses simple interest with segmented daily accrual; accrued interest is never capitalized into principal.</li>
+</ol>
+<div class="page-break"></div>
+<hr />
+<h1 id="api-ipc-interface-documentation">API & IPC Interface Documentation</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Document Type:</strong> IPC Bridge Contract & Channel Specification</p>
+<hr />
+<h2 id="1-ipc-bridge-architecture-envelope-format">1. IPC Bridge Architecture & Envelope Format</h2>
+<p>Communication between the React renderer and the Electron main process is routed through allowlisted asynchronous IPC channels using <code>ipcRenderer.invoke()</code> and <code>ipcMain.handle()</code>.</p>
+<h3 id="standard-response-envelope">Standard Response Envelope</h3>
+<p>All IPC handlers return a standardized envelope object:</p>
+<pre><code class="language-typescript">interface IpcResponse&lt;T = any&gt; {
+  success: boolean;       // true if operation succeeded, false on error
+  data?: T;               // payload returned on success
+  error?: string;         // human-readable error message on failure
+  message?: string;       // optional confirmation or notification message
+}
+</code></pre>
+<hr />
+<h2 id="2-complete-ipc-channel-reference-18-channels">2. Complete IPC Channel Reference (18 Channels)</h2>
+<h3 id="2-1-database-health-domain">2.1 Database Health Domain</h3>
+<h4 id="db-get-status"><code>db:get-status</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.database.getStatus()</code></li>
+<li><strong>Service:</strong> <code>databaseService.getStatus()</code></li>
+<li><strong>Handler:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/databaseHandler.js"><code>electron/ipc/databaseHandler.js</code></a></li>
+<li><strong>Payload:</strong> None.</li>
+<li><strong>Response Data:</strong></li>
+</ul>
+<pre><code class="language-json">  {
+    "connected": true,
+    "mode": "TEST",
+    "path": "C:\\Users\\Kishore\\OneDrive\\Desktop\\sri_gold_pawn_shop_testing.sqlite",
+    "schemaVersion": 5,
+    "error": null
+  }
+</code></pre>
+<hr />
+<h3 id="2-2-customer-domain">2.2 Customer Domain</h3>
+<h4 id="customers-search"><code>customers:search</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.customers.search(query)</code></li>
+<li><strong>Service:</strong> <code>customerService.search(query)</code></li>
+<li><strong>Handler:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/customerHandler.js"><code>electron/ipc/customerHandler.js</code></a></li>
+<li><strong>Payload:</strong> <code>query</code> (string) — matches name, phone, or <code>customer_code</code>.</li>
+<li><strong>Response Data:</strong> Array of customer objects (<code>LIMIT 50</code>).</li>
+</ul>
+<h4 id="customers-get-by-id"><code>customers:get-by-id</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.customers.getById(id)</code></li>
+<li><strong>Service:</strong> <code>customerService.getById(id)</code></li>
+<li><strong>Handler:</strong> <code>customerHandler.js</code></li>
+<li><strong>Payload:</strong> <code>id</code> (integer)</li>
+<li><strong>Response Data:</strong> Full customer record with nested <code>loans</code> array.</li>
+</ul>
+<h4 id="customers-create"><code>customers:create</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.customers.create(payload)</code></li>
+<li><strong>Service:</strong> <code>customerService.create(payload)</code></li>
+<li><strong>Handler:</strong> <code>customerHandler.js</code></li>
+<li><strong>Payload Schema:</strong></li>
+</ul>
+<pre><code class="language-json">  {
+    "name": "Ramesh Kumar",
+    "phone": "9876543210",
+    "alternate_phone": "9840123456",
+    "address": "42 Bazaar Street",
+    "city": "Tirunelveli",
+    "pincode": "627001",
+    "id_proof_type": "AADHAAR",
+    "id_proof_number": "123456789012"
+  }
+</code></pre>
+<ul>
+<li><strong>Response Data:</strong> Created customer object with auto-generated <code>customer_code</code> (e.g. <code>'CUST-0001'</code>).</li>
+</ul>
+<h4 id="customers-update"><code>customers:update</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.customers.update(payload)</code></li>
+<li><strong>Service:</strong> <code>customerService.update(payload)</code></li>
+<li><strong>Handler:</strong> <code>customerHandler.js</code></li>
+<li><strong>Payload Schema:</strong> Customer object containing <code>id</code> and updated fields.</li>
+</ul>
+<hr />
+<h3 id="2-3-loan-ornament-domain">2.3 Loan & Ornament Domain</h3>
+<h4 id="loans-list"><code>loans:list</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.loans.list(filters)</code></li>
+<li><strong>Service:</strong> <code>loanService.list(filters)</code></li>
+<li><strong>Handler:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/loanHandler.js"><code>electron/ipc/loanHandler.js</code></a></li>
+<li><strong>Payload Schema:</strong></li>
+</ul>
+<pre><code class="language-json">  {
+    "status": "ACTIVE",      // "ALL" | "ACTIVE" | "OVERDUE" | "CLOSED"
+    "search": "L-0001"       // optional substring filter
+  }
+</code></pre>
+<ul>
+<li><strong>Response Data:</strong> Array of loan objects decorated with <code>customer_name</code>, <code>customer_phone</code>, and total weights.</li>
+</ul>
+<h4 id="loans-get-by-id"><code>loans:get-by-id</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.loans.getById(id)</code></li>
+<li><strong>Service:</strong> <code>loanService.getById(id)</code></li>
+<li><strong>Handler:</strong> <code>loanHandler.js</code></li>
+<li><strong>Payload:</strong> <code>id</code> (integer)</li>
+<li><strong>Response Data:</strong> Loan contract record with itemized <code>items</code> array and customer details.</li>
+</ul>
+<h4 id="loans-create"><code>loans:create</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.loans.create(payload)</code></li>
+<li><strong>Service:</strong> <code>loanService.create(payload)</code></li>
+<li><strong>Handler:</strong> <code>loanHandler.js</code></li>
+<li><strong>Payload Schema:</strong></li>
+</ul>
+<pre><code class="language-json">  {
+    "customer_id": 1,
+    "principal_amount_paise": 5000000,
+    "monthly_interest_rate_pct": 1.5,
+    "interest_type": "MONTHLY",
+    "interest_duration": 12,
+    "loan_type": "FIXED",
+    "pledge_date": "2026-11-17",
+    "due_date": "2027-11-17",
+    "notes": "Pledged 2 gold ornaments",
+    "items": [
+      {
+        "ornament_type": "Ring",
+        "description": "22K Solitaire",
+        "purity": "22K",
+        "item_count": 1,
+        "gross_weight_mg": 8500,
+        "stone_weight_mg": 500,
+        "net_weight_mg": 8000,
+        "estimated_value_paise": 4800000
+      }
+    ]
+  }
+</code></pre>
+<ul>
+<li><strong>Response Data:</strong> Newly created loan record with auto-generated <code>loan_number</code> (e.g. <code>'L-0001'</code>).</li>
+</ul>
+<h4 id="ornaments-get-master"><code>ornaments:get-master</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.ornaments.getMaster()</code></li>
+<li><strong>Service:</strong> <code>loanService.getOrnamentsMaster()</code></li>
+<li><strong>Handler:</strong> <code>loanHandler.js</code></li>
+<li><strong>Payload:</strong> None.</li>
+<li><strong>Response Data:</strong> Array of active ornament types from <code>ornament_master</code>.</li>
+</ul>
+<h4 id="ornaments-add-custom"><code>ornaments:add-custom</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.ornaments.addCustom(payload)</code></li>
+<li><strong>Service:</strong> <code>loanService.addCustomOrnament(payload)</code></li>
+<li><strong>Handler:</strong> <code>loanHandler.js</code></li>
+<li><strong>Payload Schema:</strong> <code>{ "name": "Vanki", "default_purity": "22K" }</code></li>
+</ul>
+<hr />
+<h3 id="2-4-payment-interest-domain">2.4 Payment & Interest Domain</h3>
+<h4 id="payments-get-loan-summary"><code>payments:get-loan-summary</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.payments.getLoanSummary(loanId)</code></li>
+<li><strong>Service:</strong> <code>paymentService.getLoanSummary(loanId)</code></li>
+<li><strong>Handler:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/paymentHandler.js"><code>electron/ipc/paymentHandler.js</code></a></li>
+<li><strong>Payload:</strong> <code>loanId</code> (integer)</li>
+<li><strong>Response Data:</strong></li>
+</ul>
+<pre><code class="language-json">  {
+    "loan": { ... },
+    "payments": [ ... ],
+    "totalPaidPrincipalPaise": 2000000,
+    "totalPaidInterestPaise": 75000,
+    "totalPaidPenaltyPaise": 0,
+    "remainingPrincipalPaise": 3000000,
+    "elapsedDays": 30,
+    "accruedInterestPaise": 75000,
+    "outstandingInterestPaise": 0,
+    "totalOutstandingPaise": 3000000,
+    "segmentBreakdown": [ ... ],
+    "isClosed": false
+  }
+</code></pre>
+<h4 id="payments-record"><code>payments:record</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.payments.record(payload)</code></li>
+<li><strong>Service:</strong> <code>paymentService.record(payload)</code></li>
+<li><strong>Handler:</strong> <code>paymentHandler.js</code></li>
+<li><strong>Payload Schema:</strong></li>
+</ul>
+<pre><code class="language-json">  {
+    "loan_id": 1,
+    "payment_type": "INTEREST",
+    "payment_date": "2026-11-17",
+    "total_amount_paise": 75000,
+    "principal_component_paise": 0,
+    "interest_component_paise": 75000,
+    "penalty_component_paise": 0,
+    "payment_mode": "CASH",
+    "reference_txn_id": null,
+    "notes": "Monthly interest payment",
+    "is_settlement": false,
+    "interest_concession_paise": 0,
+    "concession_reason": ""
+  }
+</code></pre>
+<ul>
+<li><strong>Response Data:</strong> Created payment record with auto-generated <code>receipt_number</code> (e.g. <code>'RCP-0001'</code>) and <code>is_closed</code> boolean.</li>
+</ul>
+<h4 id="payments-list"><code>payments:list</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.payments.list(filters)</code></li>
+<li><strong>Service:</strong> <code>paymentService.list(filters)</code></li>
+<li><strong>Handler:</strong> <code>paymentHandler.js</code></li>
+<li><strong>Payload Schema:</strong> <code>{ "start_date": "2026-11-01", "end_date": "2026-11-17", "search": "" }</code></li>
+</ul>
+<hr />
+<h3 id="2-5-reports-dashboard-domain">2.5 Reports & Dashboard Domain</h3>
+<h4 id="reports-get-dashboard-metrics"><code>reports:get-dashboard-metrics</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.reports.getDashboardMetrics()</code></li>
+<li><strong>Service:</strong> <code>reportService.getDashboardMetrics()</code></li>
+<li><strong>Handler:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/reportHandler.js"><code>electron/ipc/reportHandler.js</code></a></li>
+<li><strong>Response Data:</strong> Aggregated counts (<code>totalCustomers</code>, <code>totalActiveLoans</code>, <code>totalClosedLoans</code>, <code>totalOverdueLoans</code>, <code>totalPrincipalOutstandingPaise</code>, <code>todayCollections</code>, <code>recentLoans</code>, <code>recentPayments</code>).</li>
+</ul>
+<h4 id="reports-get-loan-register"><code>reports:get-loan-register</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.reports.getLoanRegister(filters)</code></li>
+<li><strong>Service:</strong> <code>reportService.getLoanRegister(filters)</code></li>
+<li><strong>Handler:</strong> <code>reportHandler.js</code></li>
+<li><strong>Payload Schema:</strong> <code>{ "status": "ACTIVE", "start_date": "", "end_date": "", "interest_type": "ALL", "search": "" }</code></li>
+<li><strong>Response Data:</strong> <code>{ "items": [ ... ], "totals": { "count": 10, "sumPrincipalPaise": 50000000, ... } }</code></li>
+</ul>
+<h4 id="reports-get-collection-report"><code>reports:get-collection-report</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.reports.getCollectionReport(filters)</code></li>
+<li><strong>Service:</strong> <code>reportService.getCollectionReport(filters)</code></li>
+<li><strong>Handler:</strong> <code>reportHandler.js</code></li>
+<li><strong>Payload Schema:</strong> <code>{ "start_date": "2026-11-01", "end_date": "2026-11-17", "payment_mode": "ALL", "search": "" }</code></li>
+</ul>
+<h4 id="reports-get-customer-ledger"><code>reports:get-customer-ledger</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.reports.getCustomerLedger(customerId)</code></li>
+<li><strong>Service:</strong> <code>reportService.getCustomerLedger(customerId)</code></li>
+<li><strong>Handler:</strong> <code>reportHandler.js</code></li>
+<li><strong>Payload:</strong> <code>customerId</code> (integer)</li>
+<li><strong>Response Data:</strong> <code>{ "customer": { ... }, "loans": [ ... ], "payments": [ ... ] }</code></li>
+</ul>
+<hr />
+<h3 id="2-6-settings-backup-domain">2.6 Settings & Backup Domain</h3>
+<h4 id="settings-get-all"><code>settings:get-all</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.settings.getAll()</code></li>
+<li><strong>Service:</strong> <code>settingService.getAll()</code></li>
+<li><strong>Handler:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/settingHandler.js"><code>electron/ipc/settingHandler.js</code></a></li>
+<li><strong>Response Data:</strong> Key-value dictionary of all rows from <code>app_settings</code>.</li>
+</ul>
+<h4 id="settings-save"><code>settings:save</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.settings.save(settingsObj)</code></li>
+<li><strong>Service:</strong> <code>settingService.save(settingsObj)</code></li>
+<li><strong>Handler:</strong> <code>settingHandler.js</code></li>
+<li><strong>Payload Schema:</strong> Key-value object of settings to update/insert.</li>
+</ul>
+<h4 id="settings-create-backup"><code>settings:create-backup</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.settings.createBackup()</code></li>
+<li><strong>Service:</strong> <code>settingService.createBackup()</code></li>
+<li><strong>Handler:</strong> <code>settingHandler.js</code></li>
+<li><strong>Response Data:</strong> <code>{ "filename": "sri_gold_backup_...", "filepath": "...", "size_bytes": 163840 }</code></li>
+</ul>
+<h4 id="settings-list-backups"><code>settings:list-backups</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.settings.listBackups()</code></li>
+<li><strong>Service:</strong> <code>settingService.listBackups()</code></li>
+<li><strong>Handler:</strong> <code>settingHandler.js</code></li>
+<li><strong>Response Data:</strong> Recent 50 backup history records from <code>backup_history</code>.</li>
+</ul>
+<h4 id="settings-verify-integrity"><code>settings:verify-integrity</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.settings.verifyIntegrity()</code></li>
+<li><strong>Service:</strong> <code>settingService.verifyIntegrity()</code></li>
+<li><strong>Handler:</strong> <code>settingHandler.js</code></li>
+<li><strong>Response Data:</strong> <code>{ "integrity": "OK", "foreign_keys": "OK", "healthy": true }</code></li>
+</ul>
+<h4 id="settings-restore-backup"><code>settings:restore-backup</code></h4>
+<ul>
+<li><strong>Preload API:</strong> <code>window.api.settings.restoreBackup(payload)</code></li>
+<li><strong>Service:</strong> <code>settingService.restoreBackup(payload)</code></li>
+<li><strong>Handler:</strong> <code>settingHandler.js</code></li>
+<li><strong>Payload Schema:</strong> <code>{ "filepath": "C:\\path\\to\\backup.sqlite", "confirmed": true }</code></li>
+</ul>
+<div class="page-break"></div>
+<hr />
+<h1 id="testing-quality-assurance-documentation">Testing & Quality Assurance Documentation</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Document Type:</strong> Test Strategy, Automated Suites & Quality Audit Reference</p>
+<hr />
+<h2 id="1-testing-philosophy-verification-strategy">1. Testing Philosophy & Verification Strategy</h2>
+<p>The application employs a layered verification strategy to guarantee financial correctness, data isolation, and crash resilience:</p>
+<pre><code class="language-mermaid">graph TD
+    A["Layer 1: Unit &amp; Calculation Engine Tests\n(Pure math, daily interest, leap years, paise rounding)"] --&gt; B["Layer 2: Database Schema &amp; Migration Tests\n(Fresh DB v1-&gt;v5, FK checks, atomic sequences)"]
+    B --&gt; C["Layer 3: IPC Boundary &amp; Validation Tests\n(Input guards, SQL injection, overpayment blocks)"]
+    C --&gt; D["Layer 4: Packaging &amp; ASAR Simulation Tests\n(Path resolution, read-only ASAR compliance, direct ASAR audit)"]
+    D --&gt; E["Layer 5: Local Manual UI Testing\n(npm run dev:test on isolated Desktop database)"]
+</code></pre>
+<hr />
+<h2 id="2-automated-test-suite-inventory">2. Automated Test Suite Inventory</h2>
+<p>All canonical verification harnesses are maintained in the <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/scratch"><code>scratch/</code></a> directory and run via Electron:</p>
+<div class="table-container"><table><thead>
+<tr><th>Test Harness File</th><th>Test Count</th><th>Execution Time</th><th>Purpose & Scope</th><th>Latest Result</th></tr>
+</thead><tbody>
+<tr><td><a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/scratch/test_master_comprehensive_audit.js"><code>test_master_comprehensive_audit.js</code></a></td><td><strong>89</strong></td><td>~1.2s</td><td>End-to-end regression audit covering fresh DB init, migrations 1 $\rightarrow$ 5, Unicode Tamil strings, foreign key enforcement, leap years, interest math, partial payments, settlement guardrails, CSV formula injection, and 500-record benchmarks.</td><td><strong>89 / 89 PASSED (100%)</strong></td></tr>
+<tr><td><a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/scratch/test_all_possibilities_deep.js"><code>test_all_possibilities_deep.js</code></a></td><td><strong>67</strong></td><td>~2.8s</td><td>Exhaustive boundary suite testing customer validations (bad phones, bad names), custom ornaments, FIXED/OPEN loan constraints, weight checks ($\text{gross} > \text{stone}$), principal overpayments, settlement closures, reports, settings, online WAL backups, and restart persistence.</td><td><strong>67 / 67 PASSED (100%)</strong></td></tr>
+<tr><td><a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/scratch/audit_asar_direct.js"><code>audit_asar_direct.js</code></a></td><td><strong>6</strong></td><td>~0.5s</td><td>Low-level archive inspector directly auditing <code>release/win-unpacked/resources/app.asar</code>. Confirms zero scratch files, zero <code>.sqlite</code> files, zero test files, presence of <code>dist/index.html</code>, and absence of <code>fs.mkdirSync(scratchDir)</code>.</td><td><strong>6 / 6 PASSED (100%)</strong></td></tr>
+<tr><td><a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/scratch/test_disposable_validation.js"><code>test_disposable_validation.js</code></a></td><td><strong>7</strong></td><td>~0.8s</td><td>Tests database initialization inside an isolated disposable directory path, ensuring full lifecycle operations succeed without writing to <code>__dirname</code>.</td><td><strong>7 / 7 PASSED (100%)</strong></td></tr>
+<tr><td><a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/scratch/test_packaged_init_simulation.js"><code>test_packaged_init_simulation.js</code></a></td><td><strong>4</strong></td><td>~0.6s</td><td>Simulates packaged execution (<code>app.isPackaged = true</code>) to verify clean SQLite initialization and log generation in the physical database folder.</td><td><strong>4 / 4 PASSED (100%)</strong></td></tr>
+<tr><td><a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/scratch/verify_live_clean.js"><code>verify_live_clean.js</code></a></td><td><strong>1</strong></td><td>~0.4s</td><td>Read-only auditor verifying the production LIVE database (<code>%APPDATA%</code>) remains exactly at 163,840 bytes with 1 customer, 0 loans, and 0 payments.</td><td><strong>VERIFIED CLEAN</strong></td></tr>
+<tr><td><a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/scratch/verify_packaged_asar.js"><code>verify_packaged_asar.js</code></a></td><td><strong>3</strong></td><td>~0.5s</td><td>Inspects unpacked resources and directory listings in packaged releases.</td><td><strong>VERIFIED CLEAN</strong></td></tr>
+</tbody></table></div>
+<p><strong>Total Automated Test Coverage:</strong> <strong>156 Core Tests — 100% Passing</strong>.</p>
+<hr />
+<h2 id="3-how-to-execute-test-suites">3. How to Execute Test Suites</h2>
+<h3 id="3-1-running-the-master-quality-audit-89-tests">3.1 Running the Master Quality Audit (89 Tests)</h3>
+<pre><code class="language-cmd">cmd.exe /c "set ELECTRON_RUN_AS_NODE=&amp; node_modules\electron\dist\electron.exe scratch\test_master_comprehensive_audit.js"
+</code></pre>
+<h3 id="3-2-running-the-all-possibilities-deep-suite-67-tests">3.2 Running the All-Possibilities Deep Suite (67 Tests)</h3>
+<pre><code class="language-cmd">cmd.exe /c "set ELECTRON_RUN_AS_NODE=&amp; node_modules\electron\dist\electron.exe scratch\test_all_possibilities_deep.js"
+</code></pre>
+<h3 id="3-3-running-the-direct-asar-archive-audit">3.3 Running the Direct ASAR Archive Audit</h3>
+<pre><code class="language-cmd">cmd.exe /c "node scratch\audit_asar_direct.js"
+</code></pre>
+<h3 id="3-4-running-the-live-database-cleanliness-check">3.4 Running the LIVE Database Cleanliness Check</h3>
+<pre><code class="language-cmd">cmd.exe /c "set ELECTRON_RUN_AS_NODE=1&amp; node_modules\electron\dist\electron.exe scratch\verify_live_clean.js"
+</code></pre>
+<hr />
+<h2 id="4-manual-ui-verification-checklist">4. Manual UI Verification Checklist</h2>
+<p>Before releasing a production build or deploying to the shop owner's laptop, execute this manual testing checklist using <code>run_test.bat</code> (local TEST mode):</p>
+<h3 id="checklist-items">Checklist Items</h3>
+<ul>
+<li>[ ] <strong>Launch & Mode Banner:</strong></li>
+<li>Launch application using <code>run_test.bat</code>.</li>
+<li>Verify window title displays: <code>Sri Gold Pawn Shop Billing [TEST DATABASE]</code>.</li>
+<li>Verify top header shows <code>● SQLite Connected (WAL Mode)</code> in green.</li>
+<li>[ ] <strong>Bilingual Language Switch:</strong></li>
+<li>Click <code>IN தமிழ்</code> in the header; verify all page headings, navigation tabs, and buttons switch to Tamil.</li>
+<li>Click <code>GB English</code>; verify instant reversion to English.</li>
+<li>[ ] <strong>Dark Mode Contrast Check (Recent Fix Verification):</strong></li>
+<li>Switch to <code>🌙 Dark</code> theme.</li>
+<li>Open <strong>Loans</strong> $\rightarrow$ Click <code>+ New Gold Loan (Pledge)</code>.</li>
+<li>Type a name into "Search Existing Customer". Verify the dropdown list appears on a dark card (<code>var(--bg-card)</code>) with crisp, readable text (confirming no disappearing white-on-white text).</li>
+<li>Verify the Net Gold Weight column text is bright and readable (<code>var(--text-dark)</code>).</li>
+<li>[ ] <strong>Pawn Loan Pledge Creation:</strong></li>
+<li>Register a new customer or select an existing test customer.</li>
+<li>Enter Principal Amount (e.g. ₹40,000).</li>
+<li>Add two jewelry items (e.g. Ring gross 8.5g stone 0.5g; Chain gross 15.0g stone 0.0g).</li>
+<li>Verify computed net gold weight equals 23.000g.</li>
+<li>Submit loan; verify receipt preview modal opens with <code>L-XXXX</code> loan number.</li>
+<li>[ ] <strong>Repayment & Settlement:</strong></li>
+<li>Navigate to <strong>Payments</strong> $\rightarrow$ Record an interest payment (₹600.00). Verify remaining principal remains unchanged.</li>
+<li>Record a partial principal repayment (₹10,000.00). Verify remaining principal decreases to ₹30,000.00.</li>
+<li>Click "Full Settlement"; verify loan closes and status changes to <code>CLOSED</code>.</li>
+<li>[ ] <strong>Receipt Print & PDF Export:</strong></li>
+<li>In the invoice preview modal, click <code>Print Receipt</code>. Verify print dialog opens with clean margins.</li>
+<li>Click <code>Download PDF</code>. Verify a <code>.pdf</code> file downloads containing the bilingual pledge ticket.</li>
+<li>[ ] <strong>Online Database Backup:</strong></li>
+<li>Navigate to <strong>Settings</strong> $\rightarrow$ Click <code>Create Database Backup Now</code>.</li>
+<li>Verify a new backup entry appears in the list with positive file size (~163 KB).</li>
+</ul>
+<hr />
+<h2 id="5-untested-workflows-known-testing-limitations">5. Untested Workflows & Known Testing Limitations</h2>
+<ol>
+<li><strong>Physical Thermal Printer Hardware:</strong> While browser printing (<code>window.print()</code>) and standard A4/A5 PDF generation are fully tested, physical testing on dedicated 80mm ESC/POS thermal receipt printers must be verified on-site with the shop's specific hardware.</li>
+<li><strong>Multi-User Network Concurrency:</strong> The application is architected strictly as a standalone single-machine offline desktop app. Simultaneous multi-workstation network sharing over SMB is out of scope and untested.</li>
+</ol>
+<div class="page-break"></div>
+<hr />
+<h1 id="deployment-administration-guide">Deployment & Administration Guide</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Target Platform:</strong> Windows 10 / Windows 11 (64-bit)</p>
+<p><strong>Document Type:</strong> Production Deployment, Setup & Disaster Recovery Manual</p>
+<hr />
+<h2 id="1-system-requirements-prerequisites">1. System Requirements & Prerequisites</h2>
+<h3 id="minimum-hardware-specifications-shop-computer">Minimum Hardware Specifications (Shop Computer)</h3>
+<ul>
+<li><strong>Processor:</strong> Intel Core i3 / AMD Ryzen 3 (Dual-Core 2.0 GHz or higher).</li>
+<li><strong>RAM:</strong> 4 GB minimum (8 GB recommended for heavy reporting).</li>
+<li><strong>Storage:</strong> 500 MB free disk space for application files + 5 GB free for database backups.</li>
+<li><strong>Display:</strong> $1280 \times 800$ resolution or higher (1080p recommended).</li>
+<li><strong>Peripherals:</strong> USB Laser/Inkjet or Thermal Printer for receipts.</li>
+</ul>
+<h3 id="software-prerequisites">Software Prerequisites</h3>
+<ul>
+<li><strong>Operating System:</strong> Windows 10 (Build 19041+) or Windows 11 64-bit.</li>
+<li><strong>Development Environment (For Building):</strong></li>
+<li>Node.js v20.x LTS (64-bit).</li>
+<li>Git for Windows.</li>
+</ul>
+<hr />
+<h2 id="2-setting-up-the-development-machine">2. Setting Up the Development Machine</h2>
+<ol>
+<li><strong>Clone the Repository:</strong></li>
+</ol>
+<pre><code class="language-cmd">   git clone &lt;repository-url&gt; "C:\Users\Kishore\OneDrive\Desktop\siva"
+   cd "C:\Users\Kishore\OneDrive\Desktop\siva"
+</code></pre>
+<ol>
+<li><strong>Install Dependencies:</strong></li>
+</ol>
+<pre><code class="language-cmd">   npm install
+</code></pre>
+<p><em>Note: Do NOT run <code>npm rebuild</code> or <code>electron-rebuild</code>.</em> The repository bundles the pre-compiled <code>better-sqlite3</code> native binary for Electron 34.5.8.</p>
+<ol>
+<li><strong>Launch Local TEST Mode:</strong></li>
+</ol>
+<p>Double-click <code>run_test.bat</code> or run:</p>
+<pre><code class="language-cmd">   npm run dev:test
+</code></pre>
+<ol>
+<li><strong>Verify TEST Mode Isolation:</strong></li>
+</ol>
+<ul>
+<li>Verify window title reads: <code>Sri Gold Pawn Shop Billing [TEST DATABASE]</code>.</li>
+<li>Verify active database file on Desktop:</li>
+</ul>
+<p><code>C:\Users\Kishore\OneDrive\Desktop\sri_gold_pawn_shop_testing.sqlite</code></p>
+<hr />
+<h2 id="3-building-the-windows-production-installer-instructions-only">3. Building the Windows Production Installer (Instructions Only)</h2>
+<blockquote>[!IMPORTANT]</blockquote>
+<blockquote><strong>Strict Policy Reminder:</strong> Do not build the installer without prior explicit authorization from the project owner. Perform all testing locally first.</blockquote>
+<p>When authorized to generate the production installer:</p>
+<ol>
+<li><strong>Compile the React Production Bundle:</strong></li>
+</ol>
+<pre><code class="language-cmd">   cmd.exe /c "npm run build:react"
+</code></pre>
+<p><em>Verify that Vite exits with code 0 and generates <code>dist/index.html</code>.</em></p>
+<ol>
+<li><strong>Generate the Standalone NSIS Installer:</strong></li>
+</ol>
+<pre><code class="language-cmd">   cmd.exe /c "npx electron-builder --win nsis --x64"
+</code></pre>
+<p><em>Output generated in:</em> <code>release\Sri Gold Pawn Shop Billing Setup 1.0.0.exe</code> (~92 MB).</p>
+<ol>
+<li><strong>Verify the Built ASAR Package:</strong></li>
+</ol>
+<pre><code class="language-cmd">   cmd.exe /c "node scratch\audit_asar_direct.js"
+</code></pre>
+<p><em>Ensure all 6 checks report PASS (zero scratch files, zero <code>.sqlite</code> files, safe logging enabled).</em></p>
+<hr />
+<h2 id="4-production-installation-on-the-shop-owner-laptop">4. Production Installation on the Shop Owner Laptop</h2>
+<ol>
+<li><strong>Transfer the Installer:</strong></li>
+</ol>
+<p>Copy <code>Sri Gold Pawn Shop Billing Setup 1.0.0.exe</code> to the shop owner's laptop via a secure USB drive.</p>
+<ol>
+<li><strong>Execute Installation:</strong></li>
+</ol>
+<ul>
+<li>Double-click <code>Sri Gold Pawn Shop Billing Setup 1.0.0.exe</code>.</li>
+<li>Choose installation directory (Default: <code>C:\Users\<User>\AppData\Local\Programs\sri-gold-pawn-shop-billing</code>).</li>
+<li>Check "Create Desktop Shortcut".</li>
+<li>Click <strong>Install</strong>.</li>
+</ul>
+<ol>
+<li><strong>First-Time Launch (Production LIVE Mode):</strong></li>
+</ol>
+<ul>
+<li>Launch from the desktop shortcut: <strong>Sri Gold Pawn Shop</strong>.</li>
+<li>The application automatically initializes the production database at:</li>
+</ul>
+<pre><code class="language-text">     %APPDATA%\sri-gold-pawn-shop-billing\sri_gold_pawn_shop.sqlite
+</code></pre>
+<ul>
+<li>The dashboard will display: <code>● SQLite Connected (WAL Mode)</code>.</li>
+</ul>
+<hr />
+<h2 id="5-initial-shop-configuration">5. Initial Shop Configuration</h2>
+<p>Upon initial launch on the production laptop:</p>
+<ol>
+<li>Navigate to <strong>Settings</strong> (<code>⚙️ Settings</code> in sidebar).</li>
+<li>Configure <strong>Shop Identity:</strong></li>
+</ol>
+<ul>
+<li><strong>Shop Name:</strong> e.g., <code>Sri Gold Pawn Shop & Jewellers</code></li>
+<li><strong>Shop Tagline:</strong> e.g., <code>Licensed Pawn Broker & Gold Loan Services</code></li>
+<li><strong>Shop Phone:</strong> e.g., <code>9840123456</code></li>
+<li><strong>Shop Address:</strong> Full physical address with Pincode.</li>
+</ul>
+<ol>
+<li>Configure <strong>Default Interest Rates:</strong></li>
+</ol>
+<ul>
+<li>Default Monthly Rate: <code>1.5</code>%</li>
+<li>Default Weekly Rate: <code>0.5</code>%</li>
+</ul>
+<ol>
+<li>Configure <strong>Receipt Legal Disclaimer:</strong></li>
+</ol>
+<ul>
+<li>Customize terms regarding redemption timeframes and notice periods under the Tamil Nadu Pawn Brokers Act.</li>
+</ul>
+<ol>
+<li>Click <strong>Save Settings</strong>.</li>
+</ol>
+<hr />
+<h2 id="6-daily-backup-strategy-procedures">6. Daily Backup Strategy & Procedures</h2>
+<h3 id="automated-online-backup-recommended-daily-at-shop-closing">Automated Online Backup (Recommended Daily at Shop Closing)</h3>
+<ol>
+<li>In the application, navigate to <strong>Settings</strong> $\rightarrow$ Click <strong>Create Database Backup Now</strong>.</li>
+<li>The system executes <code>db.backup()</code>, capturing all committed WAL data consistently into:</li>
+</ol>
+<pre><code class="language-text">   %APPDATA%\sri-gold-pawn-shop-billing\backups\sri_gold_backup_YYYY-MM-DD-HH-mm-ss.sqlite
+</code></pre>
+<ol>
+<li>A confirmation notification will display the backup filename and exact size.</li>
+</ol>
+<h3 id="off-site-backup-procedure-weekly-monthly">Off-Site Backup Procedure (Weekly / Monthly)</h3>
+<p>To protect against laptop hardware failure or physical loss:</p>
+<ol>
+<li>Insert an external USB flash drive.</li>
+<li>Copy the entire <code>%APPDATA%\sri-gold-pawn-shop-billing\backups\</code> folder to the external drive.</li>
+<li>Store the flash drive safely off-site.</li>
+</ol>
+<hr />
+<h2 id="7-disaster-recovery-emergency-database-restore">7. Disaster Recovery & Emergency Database Restore</h2>
+<p>In the event of accidental data corruption, OS reinstallation, or laptop replacement:</p>
+<h3 id="scenario-a-in-app-validated-restore">Scenario A: In-App Validated Restore</h3>
+<ol>
+<li>Launch application $\rightarrow$ Navigate to <strong>Settings</strong>.</li>
+<li>Under "Recent Backup Snapshots", locate the desired backup file.</li>
+<li>Click <strong>Restore</strong>.</li>
+<li>Read the warning prompt and check: <code>[x] I understand this will replace newer records</code>.</li>
+<li>Click <strong>Confirm Restore</strong>.</li>
+<li>The system verifies PRAGMA integrity, creates an automatic safety pre-backup, replaces the database, and reboots SQLite cleanly.</li>
+</ol>
+<h3 id="scenario-b-manual-file-level-cold-recovery">Scenario B: Manual File-Level Cold Recovery</h3>
+<p>If the application cannot open:</p>
+<ol>
+<li>Ensure the application process is completely closed (check Task Manager for <code>Sri Gold Pawn Shop Billing.exe</code>).</li>
+<li>Navigate to: <code>%APPDATA%\sri-gold-pawn-shop-billing\</code></li>
+<li>If temporary WAL files exist (<code>sri_gold_pawn_shop.sqlite-wal</code>, <code>-shm</code>), delete them.</li>
+<li>Rename <code>sri_gold_pawn_shop.sqlite</code> to <code>sri_gold_pawn_shop_corrupt.sqlite.bak</code>.</li>
+<li>Copy the most recent verified backup from the <code>backups\</code> folder into <code>%APPDATA%\sri-gold-pawn-shop-billing\</code>.</li>
+<li>Rename the copied file to <code>sri_gold_pawn_shop.sqlite</code>.</li>
+<li>Launch the application from the desktop shortcut.</li>
+</ol>
+<hr />
+<h2 id="8-safe-application-update-procedure-zero-data-loss">8. Safe Application Update Procedure (Zero Data Loss)</h2>
+<p>When deploying a new application release:</p>
+<ol>
+<li><strong>Never delete the user's <code>%APPDATA%</code> directory.</strong></li>
+<li>Close the running application.</li>
+<li>Run the new installer: <code>Sri Gold Pawn Shop Billing Setup <new-version>.exe</code>.</li>
+<li>The installer updates only the application binaries inside <code>%LOCALAPPDATA%\Programs\...</code>.</li>
+<li>All database records, customer data, loan pledges, and past backups in <code>%APPDATA%</code> remain untouched.</li>
+<li>When the new version boots, <code>initializeSchema()</code> checks <code>_schema_meta</code> and transactionally applies any new incremental migrations (e.g. v5 $\rightarrow$ v6) automatically.</li>
+</ol>
+<div class="page-break"></div>
+<hr />
+<h1 id="current-project-status-technical-audit">Current Project Status & Technical Audit</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Audit Date:</strong> November 17, 2026</p>
+<p><strong>Document Type:</strong> Project Health, Risk & Release Readiness Assessment</p>
+<hr />
+<h2 id="1-feature-completion-matrix">1. Feature Completion Matrix</h2>
+<div class="table-container"><table><thead>
+<tr><th>Module / Capability</th><th>Status</th><th>Evidence / Verification</th><th>Readiness</th></tr>
+</thead><tbody>
+<tr><td><strong>1. Core Runtime Architecture</strong></td><td><strong>Completed</strong></td><td>Electron 34.5.8 + React 18.3.1 + Vite 6.4.3 clean build.</td><td>Production Ready</td></tr>
+<tr><td><strong>2. Database & Schema Migrations</strong></td><td><strong>Completed</strong></td><td>Schema version 5, 11 tables, WAL mode, PRAGMA integrity OK, 0 FK errors.</td><td>Production Ready</td></tr>
+<tr><td><strong>3. Customer Directory & KYC</strong></td><td><strong>Completed</strong></td><td>16/16 boundary tests passed, phone uniqueness, Unicode Tamil support.</td><td>Production Ready</td></tr>
+<tr><td><strong>4. Gold Ornament Master</strong></td><td><strong>Completed</strong></td><td>10 default items seeded, dynamic custom ornament modal verified.</td><td>Production Ready</td></tr>
+<tr><td><strong>5. New Loan Pledge Workflow</strong></td><td><strong>Completed</strong></td><td>Multi-item atomic pledges, mg integer arithmetic, FIXED/OPEN loans.</td><td>Production Ready</td></tr>
+<tr><td><strong>6. Agreed Daily Interest Engine</strong></td><td><strong>Completed</strong></td><td>Exact daily calculation ($\text{Rate}/100/30$), segmented dated accrual.</td><td>Production Ready</td></tr>
+<tr><td><strong>7. Repayments & Collections</strong></td><td><strong>Completed</strong></td><td>Interest vs Principal split, overpayment protection, receipts generated.</td><td>Production Ready</td></tr>
+<tr><td><strong>8. Loan Settlement & Closure</strong></td><td><strong>Completed</strong></td><td>Full balance guardrails, concessions with justification, atomic closure.</td><td>Production Ready</td></tr>
+<tr><td><strong>9. Bilingual Pawn Ticket & Invoicing</strong></td><td><strong>Completed</strong></td><td>Conforms to Tamil Nadu statutory standards, jsPDF & print preview.</td><td>Production Ready</td></tr>
+<tr><td><strong>10. Reports & Compliance Registers</strong></td><td><strong>Completed</strong></td><td>Loan register, collection report, ledger, formula-injection safe CSV.</td><td>Production Ready</td></tr>
+<tr><td><strong>11. Settings & Online WAL Backups</strong></td><td><strong>Completed</strong></td><td>Key-value settings, <code>db.backup()</code> WAL hot backup, pre-restore check.</td><td>Production Ready</td></tr>
+<tr><td><strong>12. Tasks & Overdue Alerts</strong></td><td><strong>Completed</strong></td><td>Dynamic overdue filtering and 15-day forward maturity horizon alerts.</td><td>Production Ready</td></tr>
+<tr><td><strong>13. Bilingual Language System</strong></td><td><strong>Completed</strong></td><td>100% dictionary coverage in English and Tamil with instant toggle.</td><td>Production Ready</td></tr>
+<tr><td><strong>14. Fintech Theme System</strong></td><td><strong>Completed</strong></td><td>Light and Luxury Obsidian Dark modes; contrast issues resolved.</td><td>Production Ready</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="2-recent-bug-fixes-technical-resolutions">2. Recent Bug Fixes & Technical Resolutions</h2>
+<h3 id="2-1-packaged-sqlite-initialization-failure-resolved">2.1 Packaged SQLite Initialization Failure (Resolved)</h3>
+<ul>
+<li><strong>Observed Symptom:</strong> In the packaged installer, the app launched but displayed <code>DB Offline</code> and <code>Database has not been initialized. Call initDatabase() first.</code></li>
+<li><strong>Root Cause:</strong> <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/database/connection.js"><code>electron/database/connection.js</code></a> unconditionally attempted <code>fs.mkdirSync(scratchDir)</code>. In the packaged build, <code>scratchDir</code> resolved inside the read-only <code>app.asar</code> archive, throwing <code>ENOTDIR</code> and aborting initialization before SQLite could connect.</li>
+<li><strong>Resolution:</strong></li>
+<li>Removed unconditional <code>mkdirSync</code> inside ASAR.</li>
+<li>Added <code>if (!app.isPackaged)</code> to gate scratch directory writes to development mode only.</li>
+<li>Moved diagnostic verification logs to the physical, writable database parent folder under <code>%APPDATA%\sri-gold-pawn-shop-billing\init_verification.json</code>.</li>
+<li>Restructured <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/main.js"><code>electron/main.js</code></a> to initialize database before serving IPC requests.</li>
+<li><strong>Verification:</strong> Confirmed clean via <code>test_disposable_validation.js</code>, <code>test_packaged_init_simulation.js</code>, and direct ASAR audit.</li>
+</ul>
+<h3 id="2-2-dark-mode-text-invisibility-contrast-issues-resolved">2.2 Dark Mode Text Invisibility & Contrast Issues (Resolved)</h3>
+<ul>
+<li><strong>Observed Symptom:</strong> In Dark Mode, letters disappeared inside the customer search dropdown, selected customer banner, and table headers.</li>
+<li><strong>Root Cause:</strong> Hardcoded light background styles (<code>background: '#fff'</code>, <code>background: '#f8fafc'</code>, and <code>color: '#0f172a'</code>) in <code>src/pages/Loans.jsx</code>, <code>Customers.jsx</code>, and <code>Settings.jsx</code> caused white text to render on white backgrounds or dark text on dark backgrounds.</li>
+<li><strong>Resolution:</strong></li>
+<li>Replaced all hardcoded colors with responsive design tokens: <code>var(--bg-card)</code>, <code>var(--bg-subtle)</code>, <code>var(--border-color)</code>, <code>var(--text-dark)</code>, and <code>var(--text-muted)</code>.</li>
+<li>Verified in <code>src/styles/index.css</code> that <code>.btn-secondary</code>, <code>.form-control</code>, <code>.modal-content</code>, and <code>.table-card-header</code> have dedicated dark-mode overrides.</li>
+</ul>
+<hr />
+<h2 id="3-technical-risks-mitigation-strategies">3. Technical Risks & Mitigation Strategies</h2>
+<div class="table-container"><table><thead>
+<tr><th>Risk Item</th><th>Severity</th><th>Mitigation Implemented</th></tr>
+</thead><tbody>
+<tr><td><strong>Accidental Production DB Overwrite</strong></td><td><strong>HIGH</strong></td><td>Strict database isolation in <code>connection.js</code>. <code>isTestMode()</code> prevents fallback to LIVE DB. LIVE DB is located exclusively in <code>%APPDATA%</code>, while TEST DB is on Desktop.</td></tr>
+<tr><td><strong>Database Corruption during Crash</strong></td><td><strong>MEDIUM</strong></td><td>SQLite configured with <code>PRAGMA journal_mode = WAL</code> and <code>PRAGMA synchronous = NORMAL</code>. In-flight writes are protected by WAL log files.</td></tr>
+<tr><td><strong>Native Module ABI Mismatch</strong></td><td><strong>HIGH</strong></td><td>Native <code>better-sqlite3</code> binary SHA256 is pinned and verified (<code>46A6EE...</code> for Electron 34 / ABI 132). <code>npmRebuild: false</code> prevents accidental recompilation.</td></tr>
+<tr><td><strong>CSV Spreadsheet Injection</strong></td><td><strong>LOW</strong></td><td>All exported string cells starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are sanitized with leading single-quote prefix in <code>reportHandler.js</code>.</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="4-current-status-summary-next-actions">4. Current Status Summary & Next Actions</h2>
+<ol>
+<li><strong>Local Development Status:</strong> Clean, stabilized, and passing 100% of automated regression tests (156/156 passed).</li>
+<li><strong>Database Status:</strong></li>
+</ol>
+<ul>
+<li><strong>LIVE DB:</strong> 163,840 bytes, exactly intact with 1 baseline customer, 0 loans, 0 payments.</li>
+<li><strong>TEST DB:</strong> Active on Desktop with test pledge loans and customers for QA testing.</li>
+</ul>
+<ol>
+<li><strong>Installer Status:</strong> An existing installer built on Nov 5 (<code>92.39 MB</code>) exists in <code>release/</code>. A new installer should be built once final visual manual testing is approved.</li>
+<li><strong>Immediate Pending Action:</strong> Shop owner / developer visual manual review using <code>run_test.bat</code> (<code>npm run dev:test</code>).</li>
+</ol>
+<div class="page-break"></div>
+<hr />
+<h1 id="security-architecture-backup-integrity-guide">Security Architecture & Backup Integrity Guide</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Document Type:</strong> Security Posture, Data Protection & Disaster Prevention Manual</p>
+<hr />
+<h2 id="1-local-desktop-security-architecture">1. Local Desktop Security Architecture</h2>
+<p>Unlike cloud applications that are subject to DDoS, credential stuffing, API key exposure, and remote eavesdropping, Sri Gold Pawn Shop Billing operates under an <strong>Air-Gapped / Local-First Desktop Threat Model</strong>:</p>
+<ul>
+<li><strong>Zero Inbound/Outbound Network Ports:</strong> The application binds no public network ports and opens no outbound telemetry or HTTP connections.</li>
+<li><strong>No Remote Cloud Storage:</strong> All customer identity data, pledged gold weights, and cash transaction records reside exclusively on the shop computer's local physical disk.</li>
+<li><strong>Process Boundary Hardening:</strong> The Electron browser window is configured with <code>contextIsolation: true</code> and <code>nodeIntegration: false</code>. The user interface runs in a sandboxed Chromium renderer with zero access to Node.js <code>process</code>, <code>child_process</code>, or direct filesystem APIs.</li>
+</ul>
+<hr />
+<h2 id="2-threat-vector-analysis-implemented-defenses">2. Threat Vector Analysis & Implemented Defenses</h2>
+<h3 id="2-1-sql-injection-protection">2.1 SQL Injection Protection</h3>
+<ul>
+<li><strong>Threat:</strong> Malicious inputs in search fields, customer names, or notes attempting to terminate SQL strings and execute arbitrary database commands (e.g. <code>' OR '1'='1' --</code>).</li>
+<li><strong>Implementation:</strong> Every database interaction across all 6 IPC handlers uses parameterized prepared statements exclusively:</li>
+</ul>
+<pre><code class="language-javascript">  // SECURE IMPLEMENTATION (electron/ipc/customerHandler.js)
+  const stmt = db.prepare(`
+    SELECT * FROM customers 
+    WHERE is_active = 1 AND (name LIKE ? OR phone LIKE ? OR customer_code LIKE ?)
+  `);
+  stmt.all(`%${query}%`, `%${query}%`, `%${query}%`);
+</code></pre>
+<ul>
+<li><strong>Verification:</strong> Verified by test cases <code>CUST-12</code> and Phase 13 in the master quality audit, confirming SQL injection payloads are stored verbatim as text without executing.</li>
+</ul>
+<h3 id="2-2-csv-formula-injection-spreadsheet-exploitation">2.2 CSV Formula Injection (Spreadsheet Exploitation)</h3>
+<ul>
+<li><strong>Threat:</strong> When generating CSV exports for Excel or Google Sheets, a customer name or loan note starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> could trigger dynamic command execution (DDE) when opened by an accountant.</li>
+<li><strong>Implementation:</strong> In <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/ipc/reportHandler.js"><code>electron/ipc/reportHandler.js</code></a>, all exported values are passed through a sanitization filter:</li>
+</ul>
+<pre><code class="language-javascript">  function sanitizeCsvValue(val) {
+    if (typeof val === 'string' &amp;&amp; /^[=+\-@]/.test(val)) {
+      return `'${val}`; // Prepend single quote to force Excel to treat as raw text
+    }
+    return val;
+  }
+</code></pre>
+<ul>
+<li><strong>Verification:</strong> Verified by test case <code>Phase 10</code> in <code>test_master_comprehensive_audit.js</code>.</li>
+</ul>
+<h3 id="2-3-cross-site-scripting-xss-prevention">2.3 Cross-Site Scripting (XSS) Prevention</h3>
+<ul>
+<li><strong>Threat:</strong> Customer names containing HTML tags or <code><script></code> payloads attempting to execute code within the React DOM.</li>
+<li><strong>Implementation:</strong> React's JSX syntax automatically escapes all interpolated variables by default. Direct DOM injection methods like <code>dangerouslySetInnerHTML</code> are completely avoided across the application.</li>
+</ul>
+<hr />
+<h2 id="3-database-backup-disaster-recovery-architecture">3. Database Backup & Disaster Recovery Architecture</h2>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant User as Shop Operator
+    participant UI as React Settings Page
+    participant IPC as Electron Main (settingHandler.js)
+    participant SQLite as SQLite WAL Engine (better-sqlite3)
+    participant Disk as Physical Storage (%APPDATA%/backups/)
+
+    User-&gt;&gt;UI: Clicks "Create Database Backup Now"
+    UI-&gt;&gt;IPC: invoke('settings:create-backup')
+    IPC-&gt;&gt;SQLite: db.backup(destinationPath)
+    Note over SQLite,Disk: Native SQLite Online Backup Locks &amp; Flushes Active WAL Pages Consistently
+    SQLite-&gt;&gt;Disk: Writes self-contained *.sqlite backup file
+    IPC-&gt;&gt;SQLite: Logs entry into backup_history &amp; audit_logs
+    IPC--&gt;&gt;UI: Returns { success: true, filename, size_bytes }
+    UI--&gt;&gt;User: Displays success notification with backup size
+</code></pre>
+<h3 id="3-1-online-wal-hot-backup-implementation">3.1 Online WAL Hot Backup Implementation</h3>
+<ul>
+<li>Standard operating system file copies (<code>fs.copyFileSync</code>) are unsafe for SQLite databases running in WAL mode, as in-flight transactions in the <code>-wal</code> file can produce corrupted, unreadable snapshots.</li>
+<li>The system utilizes <code>await db.backup(backupPath)</code>. This native SQLite C-level API creates a transactionally consistent, checkpointed, standalone destination <code>.sqlite</code> file without disconnecting active users or locking out the shop UI.</li>
+</ul>
+<h3 id="3-2-pre-restore-safety-guardrails">3.2 Pre-Restore Safety Guardrails</h3>
+<p>Restoring a database replaces active shop records. To prevent accidental data loss:</p>
+<ol>
+<li><strong>Explicit Confirmation Guard:</strong> The restore IPC channel (<code>settings:restore-backup</code>) strictly requires <code>{ confirmed: true }</code>. Unconfirmed requests are aborted immediately.</li>
+<li><strong>Path & Size Validation:</strong> The target backup file must exist and possess a positive file size ($>0$ bytes).</li>
+<li><strong>Pre-Restore Integrity Check:</strong> The application opens the candidate backup file in read-only mode and executes:</li>
+</ol>
+<pre><code class="language-sql">   PRAGMA integrity_check;
+   PRAGMA foreign_key_check;
+</code></pre>
+<p>If the backup file is truncated, damaged, or exhibits foreign key violations, the restore operation is aborted before touching the live database.</p>
+<ol>
+<li><strong>Safety Pre-Backup:</strong> Immediately before replacing the database, the system takes an automated snapshot of the current state (<code>pre_restore_safety_backup.sqlite</code>), ensuring instant rollback capability.</li>
+</ol>
+<div class="page-break"></div>
+<hr />
+<h1 id="project-changelog-evolution-history">Project Changelog & Evolution History</h1>
+<p><strong>Project:</strong> Sri Gold Pawn Shop Billing & Gold Loan Management System</p>
+<p><strong>Current Release Candidate:</strong> Version 1.0.0</p>
+<p><strong>Document Type:</strong> Chronological Technical Changelog & Audit Log</p>
+<hr />
+<h2 id="1-0-0-november-2026">[1.0.0] - November 2026</h2>
+<h3 id="major-fixes-enhancements">Major Fixes & Enhancements</h3>
+<h4 id="1-packaged-sqlite-initialization-resolution-phase-6-fix">1. Packaged SQLite Initialization Resolution (Phase 6 Fix)</h4>
+<ul>
+<li><strong>Problem:</strong> Packaged NSIS installer built with electron-builder failed to initialize the SQLite database on startup, presenting <code>DB Offline</code> and <code>Database has not been initialized. Call initDatabase() first.</code></li>
+<li><strong>Root Cause:</strong> In <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/database/connection.js"><code>electron/database/connection.js</code></a>, <code>initDatabase()</code> unconditionally executed <code>fs.mkdirSync(scratchDir)</code>. In the packaged build, <code>scratchDir</code> resolved inside the virtual, read-only <code>app.asar</code> archive, throwing <code>ENOTDIR</code> and aborting database startup.</li>
+<li><strong>Fix Applied:</strong></li>
+<li>Removed unconditional <code>mkdirSync</code> from production code.</li>
+<li>Added <code>if (!app.isPackaged)</code> to gate scratch directory writing to development only.</li>
+<li>Moved startup verification and diagnostic logs to the physical database parent directory under <code>%APPDATA%\sri-gold-pawn-shop-billing\init_verification.json</code>.</li>
+<li>Added structured startup error logging to <code>%APPDATA%\sri-gold-pawn-shop-billing\startup.log</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/electron/main.js"><code>electron/main.js</code></a>.</li>
+<li>Guaranteed that <code>initDatabase()</code> completes before window creation and before IPC requests are served.</li>
+</ul>
+<h4 id="2-dark-mode-contrast-ui-visibility-improvements">2. Dark Mode Contrast & UI Visibility Improvements</h4>
+<ul>
+<li><strong>Problem:</strong> In Dark Mode, customer search results in the New Loan modal, selected customer details, and net gold weight column text were rendered with invisible or white-on-white text.</li>
+<li><strong>Root Cause:</strong> Hardcoded light background styles (<code>background: '#fff'</code>, <code>background: '#f8fafc'</code>, and <code>color: '#0f172a'</code>) in <code>src/pages/Loans.jsx</code>, <code>Customers.jsx</code>, and <code>Settings.jsx</code>.</li>
+<li><strong>Fix Applied:</strong></li>
+<li>Converted hardcoded light background colors and borders to responsive design tokens: <code>var(--bg-card)</code>, <code>var(--bg-subtle)</code>, <code>var(--border-color)</code>, <code>var(--text-dark)</code>, and <code>var(--text-muted)</code>.</li>
+<li>Updated <code>.btn-secondary</code>, <code>.form-control</code>, <code>.modal-content</code>, and <code>.table-card-header</code> in <a href="file:///c:/Users/Kishore/OneDrive/Desktop/siva/src/styles/index.css"><code>src/styles/index.css</code></a> to support seamless dark theme transitions.</li>
+</ul>
+<h4 id="3-financial-engine-settlement-guardrails">3. Financial Engine & Settlement Guardrails</h4>
+<ul>
+<li><strong>Agreed Daily Interest Rule:</strong> Implemented $\text{Daily} = \frac{\text{Principal} \times \text{Rate} / 100}{30}$ across dated segmented intervals defined by historical partial repayments.</li>
+<li><strong>Paise & Milligram Rounding:</strong> Cumulative gross interest rounded to integer paise; ornament weights tracked in integer milligrams.</li>
+<li><strong>Settlement Guardrails:</strong> Enforced that a loan cannot close while unpaid principal or interest remains. Supported explicit interest concessions requiring mandatory justification and audit logging.</li>
+</ul>
+<h4 id="4-automated-testing-suite-expansion">4. Automated Testing Suite Expansion</h4>
+<ul>
+<li><strong>Master Comprehensive Quality Audit (<code>test_master_comprehensive_audit.js</code>):</strong> Implemented 89 automated tests covering migrations v1 $\rightarrow$ v5, foreign keys, transaction rollbacks, Tamil Unicode, leap years, interest calculations, CSV formula injection, and 500-record query benchmarks.</li>
+<li><strong>All Possibilities Deep Verification (<code>test_all_possibilities_deep.js</code>):</strong> Implemented 67 boundary and edge-case tests across all 8 modules.</li>
+<li><strong>Current Automated Test Status:</strong> 156 / 156 Tests Passing (100%).</li>
+</ul>
+<h4 id="5-codebase-cleanup-redundancy-removal">5. Codebase Cleanup & Redundancy Removal</h4>
+<ul>
+<li><strong>Removed:</strong> 77 confirmed redundant files (stale log files, temporary debugging PowerShell scripts, superseded early test runners from October 2026, and an outdated backup binary).</li>
+<li><strong>Cleaned:</strong> 19 ephemeral test sandbox folders (<code>test_sandbox_*</code>, <code>disposable_restore_sandbox</code>, <code>test_tmp</code>, <code>test_exports</code>) reclaiming ~11.94 MB of disk space.</li>
+<li><strong>Preserved:</strong> Zero changes to working application files, business logic, or LIVE database baseline (163,840 bytes).</li>
+</ul>
+<hr />
+<h2 id="0-5-0-october-2026">[0.5.0] - October 2026</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li>Migration 005 (<code>005_loan_types_and_payments.js</code>):</li>
+<li>Added <code>loan_type</code> (<code>FIXED</code> vs <code>OPEN</code>) and <code>interest_type</code> (<code>MONTHLY</code> vs <code>WEEKLY</code>).</li>
+<li>Added <code>chk_fixed_due_date</code> constraint allowing <code>NULL</code> maturity dates on OPEN loans.</li>
+<li>Added penalty paise and payment classification to <code>payments</code>.</li>
+<li>Migration 004 (<code>004_settings_and_backups.js</code>):</li>
+<li>Added <code>app_settings</code> key-value store with default shop branding.</li>
+<li>Added <code>backup_history</code> audit table.</li>
+<li>Online SQLite WAL hot backup implementation via <code>db.backup()</code>.</li>
+</ul>
+<hr />
+<h2 id="0-3-0-october-2026">[0.3.0] - October 2026</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li>Migration 003 (<code>003_enhanced_loans.js</code>):</li>
+<li>Added <code>loan_status_history</code> state machine audit table.</li>
+<li>Migrated ornament weights from grams to integer milligrams.</li>
+<li>Migration 002 (<code>002_business_schema.js</code>):</li>
+<li>Added itemized multi-ornament <code>loan_items</code> table.</li>
+<li>Added <code>ornament_master</code> catalog with 10 seed gold jewelry items.</li>
+<li>Added <code>audit_logs</code> administrative table.</li>
+<li>Atomic sequence generator <code>getNextSequence(db, name)</code> for <code>CUST-XXXX</code>, <code>L-XXXX</code>, and <code>RCP-XXXX</code>.</li>
+</ul>
+<hr />
+<h2 id="0-1-0-september-2026">[0.1.0] - September 2026</h2>
+<h3 id="initial-prototype-scaffolding">Initial Prototype Scaffolding</h3>
+<ul>
+<li>Initialized Electron desktop application with Vite and React 18.</li>
+<li>Connected <code>better-sqlite3</code> native database engine with initial baseline schema (Version 1).</li>
+<li>Created basic Customer and Loan management forms.</li>
+</ul>
+
+  </div>
+</body>
+</html>

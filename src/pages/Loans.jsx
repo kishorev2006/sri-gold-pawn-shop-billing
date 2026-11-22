@@ -582,20 +582,20 @@ export function Loans() {
                       />
                       {customerResults.length > 0 && (
                         <div style={{
-                          border: '1px solid #cbd5e1',
+                          border: '1px solid var(--border-color)',
                           borderRadius: '6px',
                           marginTop: '4px',
                           maxHeight: '140px',
                           overflowY: 'auto',
-                          background: '#fff',
-                          boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)'
+                          background: 'var(--bg-card)',
+                          boxShadow: 'var(--shadow-card)'
                         }}>
                           {customerResults.map((c) => (
                             <div
                               key={c.id}
                               style={{
                                 padding: '8px 12px',
-                                borderBottom: '1px solid #f1f5f9',
+                                borderBottom: '1px solid var(--border-color)',
                                 cursor: 'pointer',
                                 display: 'flex',
                                 justifyContent: 'space-between'
@@ -608,17 +608,17 @@ export function Loans() {
                           ))}
                         </div>
                       )}
-                      {searchingCustomer && <p style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('searching')}</p>}
+                      {searchingCustomer && <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('searching')}</p>}
                     </div>
                   ) : (
                     <div style={{
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      background: '#f8fafc',
+                      background: 'var(--bg-subtle)',
                       padding: '10px 14px',
                       borderRadius: '6px',
-                      border: '1px solid #e2e8f0'
+                      border: '1px solid var(--border-color)'
                     }}>
                       <div>
                         <strong>{selectedCustomer.name}</strong> ({selectedCustomer.customer_code})
@@ -650,7 +650,7 @@ export function Loans() {
 
                   <table style={{ width: '100%', fontSize: '0.875rem', borderCollapse: 'collapse' }}>
                     <thead>
-                      <tr style={{ background: '#f1f5f9', textAlign: 'left', borderBottom: '1px solid #cbd5e1' }}>
+                      <tr style={{ background: 'var(--bg-subtle)', textAlign: 'left', borderBottom: '1px solid var(--border-color)' }}>
                         <th style={{ padding: '8px 10px', width: '180px' }}>{t('item_type')}</th>
                         <th style={{ padding: '8px 10px' }}>{t('item_description')}</th>
                         <th style={{ padding: '8px 10px', width: '70px' }}>{t('item_count')}</th>
@@ -668,7 +668,7 @@ export function Loans() {
                         const netG = Math.max(0, g - s).toFixed(3);
 
                         return (
-                          <tr key={idx} style={{ borderBottom: '1px solid #e2e8f0' }}>
+                          <tr key={idx} style={{ borderBottom: '1px solid var(--border-color)' }}>
                             <td style={{ padding: '6px' }}>
                               <select
                                 className="form-control"
@@ -728,7 +728,7 @@ export function Loans() {
                                 onChange={(e) => updateItemField(idx, 'stone_weight_grams', e.target.value)}
                               />
                             </td>
-                            <td style={{ padding: '6px', fontWeight: '600', color: '#0f172a' }}>
+                            <td style={{ padding: '6px', fontWeight: '600', color: 'var(--text-dark)' }}>
                               {netG} g
                             </td>
                             <td style={{ padding: '6px' }}>
@@ -767,9 +767,10 @@ export function Loans() {
                     display: 'flex',
                     justifyContent: 'flex-end',
                     gap: '1.5rem',
-                    background: '#f8fafc',
+                    background: 'var(--bg-subtle)',
+                    border: '1px solid var(--border-color)',
                     padding: '8px 14px',
-                    borderRadius: '4px',
+                    borderRadius: '6px',
                     marginTop: '8px',
                     fontSize: '0.9rem'
                   }}>

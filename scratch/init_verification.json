@@ -1,6 +1,7 @@
 {
   "connected": true,
-  "path": "C:\\Users\\priya\\AppData\\Roaming\\sri-gold-pawn-shop-billing\\sri_gold_pawn_shop.sqlite",
+  "mode": "LIVE",
+  "path": "C:\\Users\\Kishore\\AppData\\Roaming\\sri-gold-pawn-shop-billing\\sri_gold_pawn_shop.sqlite",
   "schemaVersion": 5,
   "error": null
 }

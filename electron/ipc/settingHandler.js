@@ -7,7 +7,7 @@
 const { ipcMain, app } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { getDb } = require('../database/connection');
+const { getDb, getDatabasePath, isTestMode } = require('../database/connection');
 
 function registerSettingIpcHandlers() {
   /**
@@ -71,15 +71,24 @@ function registerSettingIpcHandlers() {
   ipcMain.handle('settings:create-backup', async () => {
     try {
       const db = getDb();
-      const userDataDir = app ? app.getPath('userData') : process.cwd();
-      const backupDir = path.join(userDataDir, 'backups');
+      const activeDbPath = getDatabasePath();
+      const isTest = isTestMode();
+
+      let backupDir;
+      if (isTest) {
+        backupDir = path.join(path.dirname(activeDbPath), 'sri_gold_testing_backups');
+      } else {
+        const userDataDir = app ? app.getPath('userData') : path.dirname(activeDbPath);
+        backupDir = path.join(userDataDir, 'backups');
+      }
 
       if (!fs.existsSync(backupDir)) {
         fs.mkdirSync(backupDir, { recursive: true });
       }
 
       const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const filename = `sri_gold_backup_${timestamp}.sqlite`;
+      const prefix = isTest ? 'sri_gold_test_backup_' : 'sri_gold_backup_';
+      const filename = `${prefix}${timestamp}.sqlite`;
       const backupPath = path.join(backupDir, filename);
 
       // Perform online SQLite backup (captures WAL completely and consistently)
@@ -227,24 +236,32 @@ async function performBackupRestore(backupPath, options = {}) {
     }
   }
 
-  // 2. Create safety pre-restore backup of the current live database
-  const liveDb = getDb();
-  const liveDbPath = getDatabasePath();
-  const userDataDir = app ? app.getPath('userData') : path.dirname(liveDbPath);
-  const backupDir = path.join(userDataDir, 'backups');
+  // 2. Create safety pre-restore backup of the current active database
+  const activeDb = getDb();
+  const activeDbPath = getDatabasePath();
+  const isTest = isTestMode();
+
+  let backupDir;
+  if (isTest) {
+    backupDir = path.join(path.dirname(activeDbPath), 'sri_gold_testing_backups');
+  } else {
+    const userDataDir = app ? app.getPath('userData') : path.dirname(activeDbPath);
+    backupDir = path.join(userDataDir, 'backups');
+  }
   if (!fs.existsSync(backupDir)) {
     fs.mkdirSync(backupDir, { recursive: true });
   }
 
   const timestamp = Date.now();
-  const safetyBackupPath = path.join(backupDir, `safety_prerestore_${timestamp}.sqlite`);
+  const safetyPrefix = isTest ? 'safety_prerestore_test_' : 'safety_prerestore_';
+  const safetyBackupPath = path.join(backupDir, `${safetyPrefix}${timestamp}.sqlite`);
 
-  // WAL-safe backup of live database
-  await liveDb.backup(safetyBackupPath);
+  // WAL-safe backup of active database
+  await activeDb.backup(safetyBackupPath);
 
-  // Checkpoint live DB before closing
+  // Checkpoint active DB before closing
   try {
-    liveDb.pragma('wal_checkpoint(TRUNCATE)');
+    activeDb.pragma('wal_checkpoint(TRUNCATE)');
   } catch (e) {
     console.warn('WAL checkpoint warning during restore prep:', e);
   }
@@ -252,10 +269,10 @@ async function performBackupRestore(backupPath, options = {}) {
   // 3. Close database connection
   closeDatabase();
 
-  const walPath = `${liveDbPath}-wal`;
-  const shmPath = `${liveDbPath}-shm`;
+  const walPath = `${activeDbPath}-wal`;
+  const shmPath = `${activeDbPath}-shm`;
 
-  // Remove live WAL / SHM files
+  // Remove active WAL / SHM files
   if (fs.existsSync(walPath)) {
     try { fs.unlinkSync(walPath); } catch (e) { console.warn('Failed unlinking wal:', e); }
   }
@@ -263,14 +280,14 @@ async function performBackupRestore(backupPath, options = {}) {
     try { fs.unlinkSync(shmPath); } catch (e) { console.warn('Failed unlinking shm:', e); }
   }
 
-  // 4. Overwrite live DB with backup
+  // 4. Overwrite active DB with backup
   try {
-    fs.copyFileSync(backupPath, liveDbPath);
+    fs.copyFileSync(backupPath, activeDbPath);
   } catch (copyErr) {
     // Attempt emergency rollback
     console.error('File copy failed during restore. Rolling back to safety backup...', copyErr);
     try {
-      fs.copyFileSync(safetyBackupPath, liveDbPath);
+      fs.copyFileSync(safetyBackupPath, activeDbPath);
       initDatabase();
     } catch (rbErr) {
       console.error('Catastrophic rollback failure:', rbErr);
@@ -288,7 +305,7 @@ async function performBackupRestore(backupPath, options = {}) {
     closeDatabase();
     if (fs.existsSync(walPath)) { try { fs.unlinkSync(walPath); } catch (_) {} }
     if (fs.existsSync(shmPath)) { try { fs.unlinkSync(shmPath); } catch (_) {} }
-    fs.copyFileSync(safetyBackupPath, liveDbPath);
+    fs.copyFileSync(safetyBackupPath, activeDbPath);
     initDatabase();
     throw new Error(`Failed to initialize restored database: ${initErr.message}. Successfully rolled back.`);
   }
@@ -308,7 +325,7 @@ async function performBackupRestore(backupPath, options = {}) {
     closeDatabase();
     if (fs.existsSync(walPath)) { try { fs.unlinkSync(walPath); } catch (_) {} }
     if (fs.existsSync(shmPath)) { try { fs.unlinkSync(shmPath); } catch (_) {} }
-    fs.copyFileSync(safetyBackupPath, liveDbPath);
+    fs.copyFileSync(safetyBackupPath, activeDbPath);
     initDatabase();
     throw new Error(`Restored database failed integrity check (${JSON.stringify(reopenedIntegrity)}) or FK check (${JSON.stringify(reopenedFk)}). Successfully rolled back to pre-restore state.`);
   }

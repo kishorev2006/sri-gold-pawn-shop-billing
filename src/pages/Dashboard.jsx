@@ -160,7 +160,7 @@ export function Dashboard() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(480px, 1fr))', gap: '1.75rem', marginBottom: '1.75rem' }}>
         {/* Recent Loans */}
         <div className="table-card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.15rem 1.35rem', borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+          <div className="table-card-header">
             <h3 className="card-title" style={{ margin: 0, fontSize: '1.05rem' }}>
               <span>📜</span> {t('recent_gold_pledges')}
             </h3>
@@ -210,7 +210,7 @@ export function Dashboard() {
 
         {/* Recent Collections */}
         <div className="table-card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.15rem 1.35rem', borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+          <div className="table-card-header">
             <h3 className="card-title" style={{ margin: 0, fontSize: '1.05rem' }}>
               <span>🧾</span> {t('today_payment_receipts')}
             </h3>

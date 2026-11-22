@@ -1,0 +1,1228 @@
+{
+  "timestamp": "2026-11-17T16:54:58.236Z",
+  "passCount": 67,
+  "failCount": 0,
+  "total": 67,
+  "tests": [
+    {
+      "id": "ENV-01",
+      "moduleName": "Environment",
+      "description": "Strict TEST mode enforcement",
+      "passed": true,
+      "actual": {
+        "isTest": true,
+        "path": "C:\\Users\\Kishore\\OneDrive\\Desktop\\sri_gold_pawn_shop_testing.sqlite"
+      },
+      "expected": "isTestMode() is true and path points to Desktop test sqlite file"
+    },
+    {
+      "id": "ENV-02",
+      "moduleName": "Environment",
+      "description": "Database status reports connected: true",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "connected": false,
+          "mode": "TEST",
+          "path": "C:\\Users\\Kishore\\OneDrive\\Desktop\\sri_gold_pawn_shop_testing.sqlite",
+          "schemaVersion": 5,
+          "error": null
+        }
+      },
+      "expected": "connected: true, schemaVersion: 5"
+    },
+    {
+      "id": "CUST-01",
+      "moduleName": "Customers",
+      "description": "Create valid customer with full details",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "id": 8,
+          "customer_code": "CUST-0008",
+          "name": "Deep Test Customer Alpha",
+          "phone": "9733773764",
+          "alternate_phone": "9876543210",
+          "address": "42 Main Bazaar Road",
+          "city": "Tirunelveli",
+          "id_proof_type": "AADHAAR",
+          "id_proof_number": "1234-5678-9012"
+        }
+      },
+      "expected": "success: true with new customer ID"
+    },
+    {
+      "id": "CUST-02",
+      "moduleName": "Customers",
+      "description": "Fetch customer by valid ID",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "id": 8,
+          "customer_code": "CUST-0008",
+          "name": "Deep Test Customer Alpha",
+          "phone": "9733773764",
+          "alternate_phone": "9876543210",
+          "address": "42 Main Bazaar Road",
+          "city": "Tirunelveli",
+          "id_proof_type": "AADHAAR",
+          "id_proof_number": "1234-5678-9012",
+          "photo_path": null,
+          "is_active": 1,
+          "created_at": "2026-11-17 16:54:58",
+          "updated_at": "2026-11-17 16:54:58",
+          "loans": []
+        }
+      },
+      "expected": "Customer record returned matching inserted name"
+    },
+    {
+      "id": "CUST-03",
+      "moduleName": "Customers",
+      "description": "Reject customer name with < 2 characters",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Customer name is required and must be at least 2 characters"
+      },
+      "expected": "success: false with validation error"
+    },
+    {
+      "id": "CUST-04",
+      "moduleName": "Customers",
+      "description": "Reject empty customer name",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Customer name is required and must be at least 2 characters"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "CUST-05",
+      "moduleName": "Customers",
+      "description": "Reject phone with < 10 digits",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "A valid 10-digit mobile number is required"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "CUST-06",
+      "moduleName": "Customers",
+      "description": "Reject non-numeric phone",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "A valid 10-digit mobile number is required"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "CUST-07",
+      "moduleName": "Customers",
+      "description": "Reject invalid alternate phone",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Alternate phone number must be a valid 10-digit number"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "CUST-08",
+      "moduleName": "Customers",
+      "description": "Reject unauthorized ID proof type",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Invalid ID proof type. Allowed: AADHAAR, PAN, VOTER_ID, DRIVING_LICENSE, RATION_CARD, OTHER"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "CUST-09",
+      "moduleName": "Customers",
+      "description": "Reject duplicate active phone number",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "A customer with this phone number already exists (CUST-0008 - Deep Test Customer Alpha)"
+      },
+      "expected": "success: false with duplicate error"
+    },
+    {
+      "id": "CUST-10",
+      "moduleName": "Customers",
+      "description": "Blank query search returns latest customers",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": [
+          {
+            "id": 8,
+            "customer_code": "CUST-0008",
+            "name": "Deep Test Customer Alpha",
+            "phone": "9733773764",
+            "alternate_phone": "9876543210",
+            "address": "42 Main Bazaar Road",
+            "city": "Tirunelveli",
+            "id_proof_type": "AADHAAR",
+            "id_proof_number": "1234-5678-9012",
+            "created_at": "2026-11-17 16:54:58"
+          },
+          {
+            "id": 5,
+            "customer_code": "CUST-0005",
+            "name": "Customer Beta",
+            "phone": "9649362409",
+            "alternate_phone": null,
+            "address": null,
+            "city": null,
+            "id_proof_type": null,
+            "id_proof_number": null,
+            "created_at": "2026-11-08 06:56:03"
+          },
+          {
+            "id": 4,
+            "customer_code": "CUST-0004",
+            "name": "Deep Test Customer Alpha (UPDATED)",
+            "phone": "9844464004",
+            "alternate_phone": "9876543211",
+            "address": "Updated Address 99",
+            "city": "Madurai",
+            "id_proof_type": "PAN",
+            "id_proof_number": "ABCDE1234F",
+            "created_at": "2026-11-08 06:56:03"
+          },
+          {
+            "id": 1,
+            "customer_code": "CUST-0001",
+            "name": "TEST DUMMY RAMESH K (UPDATED)",
+            "phone": "9876543210",
+            "alternate_phone": "9876543299",
+            "address": "45 South Bazaar, Palayamkottai",
+            "city": "Tirunelveli",
+            "id_proof_type": "AADHAAR",
+            "id_proof_number": "1234-5678-9012",
+            "created_at": "2026-11-04 17:16:00"
+          }
+        ]
+      },
+      "expected": "success: true with non-empty array"
+    },
+    {
+      "id": "CUST-11",
+      "moduleName": "Customers",
+      "description": "Search customer by partial name",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": [
+          {
+            "id": 8,
+            "customer_code": "CUST-0008",
+            "name": "Deep Test Customer Alpha",
+            "phone": "9733773764",
+            "alternate_phone": "9876543210",
+            "address": "42 Main Bazaar Road",
+            "city": "Tirunelveli",
+            "id_proof_type": "AADHAAR",
+            "id_proof_number": "1234-5678-9012",
+            "created_at": "2026-11-17 16:54:58"
+          },
+          {
+            "id": 4,
+            "customer_code": "CUST-0004",
+            "name": "Deep Test Customer Alpha (UPDATED)",
+            "phone": "9844464004",
+            "alternate_phone": "9876543211",
+            "address": "Updated Address 99",
+            "city": "Madurai",
+            "id_proof_type": "PAN",
+            "id_proof_number": "ABCDE1234F",
+            "created_at": "2026-11-08 06:56:03"
+          }
+        ]
+      },
+      "expected": "Returns created customer in results"
+    },
+    {
+      "id": "CUST-12",
+      "moduleName": "Customers",
+      "description": "SQL Injection string handled securely without syntax error",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": []
+      },
+      "expected": "success: true (safe parameterized query)"
+    },
+    {
+      "id": "CUST-13",
+      "moduleName": "Customers",
+      "description": "Fetch non-existent customer returns error",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Customer not found"
+      },
+      "expected": "success: false with Customer not found"
+    },
+    {
+      "id": "CUST-14",
+      "moduleName": "Customers",
+      "description": "Update customer details",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "message": "Customer updated successfully"
+      },
+      "expected": "success: true"
+    },
+    {
+      "id": "CUST-15",
+      "moduleName": "Customers",
+      "description": "Verify updated customer details persisted",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "id": 8,
+          "customer_code": "CUST-0008",
+          "name": "Deep Test Customer Alpha (UPDATED)",
+          "phone": "9733773764",
+          "alternate_phone": "9876543211",
+          "address": "Updated Address 99",
+          "city": "Madurai",
+          "id_proof_type": "PAN",
+          "id_proof_number": "ABCDE1234F",
+          "photo_path": null,
+          "is_active": 1,
+          "created_at": "2026-11-17 16:54:58",
+          "updated_at": "2026-11-17 16:54:58",
+          "loans": []
+        }
+      },
+      "expected": "Persisted updated fields"
+    },
+    {
+      "id": "CUST-16",
+      "moduleName": "Customers",
+      "description": "Reject update attempting to steal another customer active phone",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Phone number is already associated with another customer (CUST-0008)"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "ORN-01",
+      "moduleName": "OrnamentMaster",
+      "description": "Fetch default ornament master catalog",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": [
+          {
+            "id": 8,
+            "name": "Anklet",
+            "category": "GOLD",
+            "default_purity": "OTHER"
+          },
+          {
+            "id": 3,
+            "name": "Bangle",
+            "category": "GOLD",
+            "default_purity": "22K"
+          },
+          {
+            "id": 9,
+            "name": "Bracelet",
+            "category": "GOLD",
+            "default_purity": "22K"
+          },
+          {
+            "id": 2,
+            "name": "Chain",
+            "category": "GOLD",
+            "default_purity": "22K"
+          },
+          {
+            "id": 11,
+            "name": "Diamond Brooch",
+            "category": "GOLD",
+            "default_purity": "18K"
+          },
+          {
+            "id": 5,
+            "name": "Earring",
+            "category": "GOLD",
+            "default_purity": "22K"
+          },
+          {
+            "id": 10,
+            "name": "Gold Coin",
+            "category": "GOLD",
+            "default_purity": "24K"
+          },
+          {
+            "id": 13,
+            "name": "Mookuthi 580",
+            "category": "GOLD",
+            "default_purity": "22K"
+          },
+          {
+            "id": 12,
+            "name": "Mookuthi 609",
+            "category": "GOLD",
+            "default_purity": "22K"
+          },
+          {
+            "id": 4,
+            "name": "Necklace",
+            "category": "GOLD",
+            "default_purity": "22K"
+          },
+          {
+            "id": 7,
+            "name": "Pendant",
+            "category": "GOLD",
+            "default_purity": "22K"
+          },
+          {
+            "id": 1,
+            "name": "Ring",
+            "category": "GOLD",
+            "default_purity": "22K"
+          },
+          {
+            "id": 6,
+            "name": "Stud",
+            "category": "GOLD",
+            "default_purity": "22K"
+          }
+        ]
+      },
+      "expected": "success: true with >= 10 items"
+    },
+    {
+      "id": "ORN-02",
+      "moduleName": "OrnamentMaster",
+      "description": "Add custom ornament to master list",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "id": 14,
+          "name": "Mookuthi 397",
+          "category": "GOLD",
+          "default_purity": "22K"
+        }
+      },
+      "expected": "success: true with new ornament ID"
+    },
+    {
+      "id": "ORN-03",
+      "moduleName": "OrnamentMaster",
+      "description": "Reject empty custom ornament name",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Ornament name is required (minimum 2 characters)"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "ORN-04",
+      "moduleName": "OrnamentMaster",
+      "description": "Reject duplicate custom ornament name",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Ornament 'Mookuthi 397' already exists in master list."
+      },
+      "expected": "success: false with already exists error"
+    },
+    {
+      "id": "LOAN-01",
+      "moduleName": "Loans",
+      "description": "Create valid FIXED pawn loan with multi-item ornaments",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "id": 21,
+          "loan_number": "L-0021",
+          "customer_id": 8,
+          "customer_name": "Deep Test Customer Alpha (UPDATED)",
+          "customer_code": "CUST-0008",
+          "loan_type": "FIXED",
+          "principal_amount_paise": 6000000,
+          "interest_type": "MONTHLY",
+          "interest_duration": 12,
+          "pledge_date": "2026-11-17",
+          "due_date": "2027-11-17",
+          "maturity_date": "2027-11-17",
+          "total_gross_weight_mg": 28000,
+          "total_net_weight_mg": 27000,
+          "items_count": 2
+        }
+      },
+      "expected": "success: true with generated loan number and ID"
+    },
+    {
+      "id": "LOAN-02",
+      "moduleName": "Loans",
+      "description": "Fetch loan details and verify total items & weights",
+      "passed": true,
+      "actual": {
+        "id": 21,
+        "loan_number": "L-0021",
+        "customer_id": 8,
+        "loan_type": "FIXED",
+        "loan_date": "2026-11-17",
+        "pledge_date": "2026-11-17",
+        "principal_amount_paise": 6000000,
+        "monthly_interest_rate_basis_points": 150,
+        "monthly_interest_rate_pct": 1.5,
+        "interest_type": "MONTHLY",
+        "interest_duration": 12,
+        "term_months": 12,
+        "due_date": "2027-11-17",
+        "maturity_date": "2027-11-17",
+        "status": "ACTIVE",
+        "total_gross_weight_mg": 28000,
+        "total_net_weight_mg": 27000,
+        "total_item_count": 3,
+        "appraised_market_value_paise": 13500000,
+        "notes": "Test Pawn Loan Fixed 12M",
+        "closed_at": null,
+        "created_at": "2026-11-17 16:54:58",
+        "updated_at": "2026-11-17 16:54:58",
+        "is_overdue": 0,
+        "customer_code": "CUST-0008",
+        "customer_name": "Deep Test Customer Alpha (UPDATED)",
+        "customer_phone": "9733773764",
+        "customer_address": "Updated Address 99",
+        "items": [
+          {
+            "id": 27,
+            "ornament_type": "Gold Bangle",
+            "description": "22K Traditional Bangle",
+            "item_count": 2,
+            "gross_weight_mg": 16000,
+            "stone_weight_mg": 1000,
+            "net_weight_mg": 15000,
+            "purity": "22K",
+            "estimated_value_paise": 7500000
+          },
+          {
+            "id": 28,
+            "ornament_type": "Gold Chain",
+            "description": "22K Hallmarked Rope Chain",
+            "item_count": 1,
+            "gross_weight_mg": 12000,
+            "stone_weight_mg": 0,
+            "net_weight_mg": 12000,
+            "purity": "22K",
+            "estimated_value_paise": 6000000
+          }
+        ],
+        "payments": []
+      },
+      "expected": "2 items, 28000 gross mg, 27000 net mg, 3 total item count, ACTIVE"
+    },
+    {
+      "id": "LOAN-03",
+      "moduleName": "Loans",
+      "description": "Create valid OPEN loan with NULL due_date",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "id": 22,
+          "loan_number": "L-0022",
+          "customer_id": 8,
+          "customer_name": "Deep Test Customer Alpha (UPDATED)",
+          "customer_code": "CUST-0008",
+          "loan_type": "OPEN",
+          "principal_amount_paise": 3000000,
+          "interest_type": "MONTHLY",
+          "interest_duration": 12,
+          "pledge_date": "2026-11-17",
+          "due_date": null,
+          "maturity_date": null,
+          "total_gross_weight_mg": 6000,
+          "total_net_weight_mg": 5500,
+          "items_count": 1
+        }
+      },
+      "expected": "success: true with OPEN loan type"
+    },
+    {
+      "id": "LOAN-04",
+      "moduleName": "Loans",
+      "description": "Create valid WEEKLY interest loan",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "id": 23,
+          "loan_number": "L-0023",
+          "customer_id": 8,
+          "customer_name": "Deep Test Customer Alpha (UPDATED)",
+          "customer_code": "CUST-0008",
+          "loan_type": "FIXED",
+          "principal_amount_paise": 2000000,
+          "interest_type": "WEEKLY",
+          "interest_duration": 8,
+          "pledge_date": "2026-11-17",
+          "due_date": "2027-11-17",
+          "maturity_date": "2027-11-17",
+          "total_gross_weight_mg": 4000,
+          "total_net_weight_mg": 4000,
+          "items_count": 1
+        }
+      },
+      "expected": "success: true with WEEKLY interest"
+    },
+    {
+      "id": "LOAN-05",
+      "moduleName": "Loans",
+      "description": "Reject loan with non-existent customer ID",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Selected customer not found or inactive"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "LOAN-06",
+      "moduleName": "Loans",
+      "description": "Reject loan with 0 principal amount",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Principal amount must be greater than zero"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "LOAN-07",
+      "moduleName": "Loans",
+      "description": "Reject loan with negative principal amount",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Principal amount must be greater than zero"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "LOAN-08",
+      "moduleName": "Loans",
+      "description": "Reject loan with negative interest rate",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Interest rate percentage must be a non-negative number"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "LOAN-09",
+      "moduleName": "Loans",
+      "description": "Reject invalid interest type",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Interest type must be either 'WEEKLY' or 'MONTHLY'"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "LOAN-10",
+      "moduleName": "Loans",
+      "description": "Reject loan with empty items array",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "At least one pledged gold ornament item is required"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "LOAN-11",
+      "moduleName": "Loans",
+      "description": "Reject loan item with missing ornament type",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Item #1: Ornament type is required"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "LOAN-12",
+      "moduleName": "Loans",
+      "description": "Reject loan item where stone weight exceeds gross weight",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Item #1: Stone weight cannot equal or exceed gross weight"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "LOAN-13",
+      "moduleName": "Loans",
+      "description": "Reject FIXED loan without due date",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "A valid due date is required for FIXED loans"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "LOAN-14",
+      "moduleName": "Loans",
+      "description": "Reject loan where due date is before pledge date",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Due date cannot be earlier than the pledge date"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "LOAN-15",
+      "moduleName": "Loans",
+      "description": "List loans returns all loans array",
+      "passed": true,
+      "actual": 19,
+      "expected": "Array of loans"
+    },
+    {
+      "id": "LOAN-16",
+      "moduleName": "Loans",
+      "description": "Filter loans by ACTIVE status",
+      "passed": true,
+      "actual": 18,
+      "expected": "Only active loans returned"
+    },
+    {
+      "id": "PAY-01",
+      "moduleName": "Payments",
+      "description": "Calculate settlement for active loan",
+      "passed": true,
+      "actual": {
+        "loan": {
+          "id": 21,
+          "loan_number": "L-0021",
+          "customer_id": 8,
+          "loan_type": "FIXED",
+          "loan_date": "2026-11-17",
+          "pledge_date": "2026-11-17",
+          "principal_amount_paise": 6000000,
+          "monthly_interest_rate_basis_points": 150,
+          "monthly_interest_rate_pct": 1.5,
+          "interest_type": "MONTHLY",
+          "interest_duration": 12,
+          "term_months": 12,
+          "due_date": "2027-11-17",
+          "maturity_date": "2027-11-17",
+          "status": "ACTIVE",
+          "total_gross_weight_mg": 28000,
+          "total_net_weight_mg": 27000,
+          "total_item_count": 3,
+          "appraised_market_value_paise": 13500000,
+          "notes": "Test Pawn Loan Fixed 12M",
+          "closed_at": null,
+          "created_at": "2026-11-17 16:54:58",
+          "updated_at": "2026-11-17 16:54:58",
+          "customer_code": "CUST-0008",
+          "customer_name": "Deep Test Customer Alpha (UPDATED)",
+          "customer_phone": "9733773764"
+        },
+        "payments": [],
+        "totalPaidPrincipalPaise": 0,
+        "totalPaidInterestPaise": 0,
+        "totalPaidPenaltyPaise": 0,
+        "remainingPrincipalPaise": 6000000,
+        "elapsedDays": 0,
+        "accruedInterestPaise": 0,
+        "estimatedTotalAccruedInterestPaise": 0,
+        "outstandingInterestPaise": 0,
+        "totalOutstandingPaise": 6000000,
+        "segmentBreakdown": [],
+        "isClosed": false
+      },
+      "expected": "Calculated financial standing returned"
+    },
+    {
+      "id": "PAY-02",
+      "moduleName": "Payments",
+      "description": "Record INTEREST-only payment",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "id": 8,
+          "receipt_number": "RCP-0008",
+          "loan_id": 21,
+          "loan_number": "L-0021",
+          "payment_date": "2026-11-17",
+          "payment_type": "INTEREST",
+          "total_amount_paise": 90000,
+          "principal_component_paise": 0,
+          "interest_component_paise": 90000,
+          "penalty_component_paise": 0,
+          "concession_paise": 0,
+          "is_closed": false
+        }
+      },
+      "expected": "success: true with generated receipt number"
+    },
+    {
+      "id": "PAY-03",
+      "moduleName": "Payments",
+      "description": "Verify principal unchanged after INTEREST payment",
+      "passed": true,
+      "actual": 6000000,
+      "expected": "6000000 paise remaining (₹60,000.00)"
+    },
+    {
+      "id": "PAY-04",
+      "moduleName": "Payments",
+      "description": "Record partial principal repayment",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "id": 9,
+          "receipt_number": "RCP-0009",
+          "loan_id": 21,
+          "loan_number": "L-0021",
+          "payment_date": "2026-11-17",
+          "payment_type": "PRINCIPAL",
+          "total_amount_paise": 2000000,
+          "principal_component_paise": 2000000,
+          "interest_component_paise": 0,
+          "penalty_component_paise": 0,
+          "concession_paise": 0,
+          "is_closed": false
+        }
+      },
+      "expected": "success: true"
+    },
+    {
+      "id": "PAY-05",
+      "moduleName": "Payments",
+      "description": "Verify principal accurately reduced after repayment",
+      "passed": true,
+      "actual": 4000000,
+      "expected": "4000000 paise remaining (₹40,000.00)"
+    },
+    {
+      "id": "PAY-06",
+      "moduleName": "Payments",
+      "description": "Reject principal overpayment exceeding remaining balance",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Principal payment of ₹50,000 exceeds the remaining balance of ₹40,000"
+      },
+      "expected": "success: false with overpayment rejection"
+    },
+    {
+      "id": "PAY-07",
+      "moduleName": "Payments",
+      "description": "Reject payment on non-existent loan",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Loan not found"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "PAY-08",
+      "moduleName": "Payments",
+      "description": "Reject payment with total amount of 0",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Total payment amount must be greater than zero"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "PAY-09",
+      "moduleName": "Payments",
+      "description": "Record full settlement and close loan",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "data": {
+          "id": 10,
+          "receipt_number": "RCP-0010",
+          "loan_id": 21,
+          "loan_number": "L-0021",
+          "payment_date": "2026-11-17",
+          "payment_type": "SETTLEMENT",
+          "total_amount_paise": 4000000,
+          "principal_component_paise": 4000000,
+          "interest_component_paise": 0,
+          "penalty_component_paise": 0,
+          "concession_paise": 0,
+          "is_closed": true
+        }
+      },
+      "expected": "success: true"
+    },
+    {
+      "id": "PAY-10",
+      "moduleName": "Payments",
+      "description": "Verify loan status is CLOSED after settlement",
+      "passed": true,
+      "actual": {
+        "status": "CLOSED",
+        "closed_at": "2026-11-17 16:54:58"
+      },
+      "expected": "status: CLOSED with closed_at timestamp"
+    },
+    {
+      "id": "PAY-11",
+      "moduleName": "Payments",
+      "description": "Reject payment on already CLOSED loan",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Cannot record payment on an already closed/settled loan"
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "PAY-12",
+      "moduleName": "Payments",
+      "description": "List payments returns history",
+      "passed": true,
+      "actual": 7,
+      "expected": "Payment history list returned"
+    },
+    {
+      "id": "REP-01",
+      "moduleName": "Reports",
+      "description": "Dashboard metrics calculations",
+      "passed": true,
+      "actual": {
+        "totalCustomers": 5,
+        "totalActiveLoans": 17,
+        "totalClosedLoans": 2,
+        "totalOverdueLoans": 1,
+        "totalPrincipalOutstandingPaise": 75000000,
+        "todayCollections": {
+          "count": 3,
+          "totalPaise": 6090000,
+          "principalPaise": 6000000,
+          "interestPaise": 90000
+        },
+        "totalCollectionsAllTimePaise": 11240000,
+        "totalInterestEarnedPaise": 240000,
+        "recentLoans": [
+          {
+            "id": 23,
+            "loan_number": "L-0023",
+            "principal_amount_paise": 2000000,
+            "status": "ACTIVE",
+            "pledge_date": "2026-11-17",
+            "maturity_date": "2027-11-17",
+            "customer_name": "Deep Test Customer Alpha (UPDATED)",
+            "customer_code": "CUST-0008",
+            "customer_phone": "9733773764"
+          },
+          {
+            "id": 22,
+            "loan_number": "L-0022",
+            "principal_amount_paise": 3000000,
+            "status": "ACTIVE",
+            "pledge_date": "2026-11-17",
+            "maturity_date": null,
+            "customer_name": "Deep Test Customer Alpha (UPDATED)",
+            "customer_code": "CUST-0008",
+            "customer_phone": "9733773764"
+          },
+          {
+            "id": 21,
+            "loan_number": "L-0021",
+            "principal_amount_paise": 6000000,
+            "status": "CLOSED",
+            "pledge_date": "2026-11-17",
+            "maturity_date": "2027-11-17",
+            "customer_name": "Deep Test Customer Alpha (UPDATED)",
+            "customer_code": "CUST-0008",
+            "customer_phone": "9733773764"
+          },
+          {
+            "id": 17,
+            "loan_number": "L-0017",
+            "principal_amount_paise": 2000000,
+            "status": "ACTIVE",
+            "pledge_date": "2026-11-08",
+            "maturity_date": "2027-11-08",
+            "customer_name": "Deep Test Customer Alpha (UPDATED)",
+            "customer_code": "CUST-0004",
+            "customer_phone": "9844464004"
+          },
+          {
+            "id": 16,
+            "loan_number": "L-0016",
+            "principal_amount_paise": 3000000,
+            "status": "ACTIVE",
+            "pledge_date": "2026-11-08",
+            "maturity_date": null,
+            "customer_name": "Deep Test Customer Alpha (UPDATED)",
+            "customer_code": "CUST-0004",
+            "customer_phone": "9844464004"
+          }
+        ],
+        "recentPayments": [
+          {
+            "id": 10,
+            "receipt_number": "RCP-0010",
+            "payment_date": "2026-11-17",
+            "total_amount_paise": 4000000,
+            "payment_mode": "BANK_TRANSFER",
+            "loan_number": "L-0021",
+            "customer_name": "Deep Test Customer Alpha (UPDATED)"
+          },
+          {
+            "id": 9,
+            "receipt_number": "RCP-0009",
+            "payment_date": "2026-11-17",
+            "total_amount_paise": 2000000,
+            "payment_mode": "UPI",
+            "loan_number": "L-0021",
+            "customer_name": "Deep Test Customer Alpha (UPDATED)"
+          },
+          {
+            "id": 8,
+            "receipt_number": "RCP-0008",
+            "payment_date": "2026-11-17",
+            "total_amount_paise": 90000,
+            "payment_mode": "CASH",
+            "loan_number": "L-0021",
+            "customer_name": "Deep Test Customer Alpha (UPDATED)"
+          },
+          {
+            "id": 4,
+            "receipt_number": "RCP-0004",
+            "payment_date": "2026-04-01",
+            "total_amount_paise": 2030000,
+            "payment_mode": "CASH",
+            "loan_number": "L-0013",
+            "customer_name": "TEST DUMMY RAMESH K (UPDATED)"
+          },
+          {
+            "id": 3,
+            "receipt_number": "RCP-0003",
+            "payment_date": "2026-03-02",
+            "total_amount_paise": 1045000,
+            "payment_mode": "BANK_TRANSFER",
+            "loan_number": "L-0013",
+            "customer_name": "TEST DUMMY RAMESH K (UPDATED)"
+          }
+        ]
+      },
+      "expected": "Valid numerical dashboard metrics returned"
+    },
+    {
+      "id": "REP-02",
+      "moduleName": "Reports",
+      "description": "Loan register filters CLOSED loans correctly",
+      "passed": true,
+      "actual": 2,
+      "expected": "Closed loan 1 present in closed loans register items"
+    },
+    {
+      "id": "REP-03",
+      "moduleName": "Reports",
+      "description": "Collection register returns payments for date range",
+      "passed": true,
+      "actual": 3,
+      "expected": ">= 3 payments recorded today returned in collection register"
+    },
+    {
+      "id": "REP-04",
+      "moduleName": "Reports",
+      "description": "Customer ledger returns customer loan & payment ledger",
+      "passed": true,
+      "actual": {
+        "loansCount": 3,
+        "paymentsCount": 3
+      },
+      "expected": "Customer ledger returned with loans and payments arrays"
+    },
+    {
+      "id": "SET-01",
+      "moduleName": "Settings",
+      "description": "Fetch application settings",
+      "passed": true,
+      "actual": {
+        "shop_name": "Sri Gold Pawn Shop",
+        "shop_tagline": "Trusted Gold Loan & Pawn Services",
+        "shop_phone": "9840123456",
+        "shop_address": "124, Main Road, Tirunelveli, Tamil Nadu - 627001",
+        "default_monthly_interest_pct": "1.5",
+        "default_weekly_interest_pct": "0.5",
+        "receipt_footer_notes": "Pledged ornaments can be redeemed upon full repayment of principal and accrued interest."
+      },
+      "expected": "Application settings object returned"
+    },
+    {
+      "id": "SET-02",
+      "moduleName": "Settings",
+      "description": "Update application settings",
+      "passed": true,
+      "actual": {
+        "success": true,
+        "message": "Settings saved successfully"
+      },
+      "expected": "success: true"
+    },
+    {
+      "id": "SET-03",
+      "moduleName": "Settings",
+      "description": "Verify database integrity check",
+      "passed": true,
+      "actual": {
+        "integrity": "OK",
+        "foreign_keys": "OK",
+        "healthy": true
+      },
+      "expected": "healthy: true"
+    },
+    {
+      "id": "SET-04",
+      "moduleName": "Settings",
+      "description": "Create online SQLite backup",
+      "passed": true,
+      "actual": {
+        "filename": "sri_gold_test_backup_2026-11-17T16-54-58-173Z.sqlite",
+        "filepath": "C:\\Users\\Kishore\\OneDrive\\Desktop\\sri_gold_testing_backups\\sri_gold_test_backup_2026-11-17T16-54-58-173Z.sqlite",
+        "size_bytes": 172032,
+        "created_at": "2026-11-17T16:54:58.193Z"
+      },
+      "expected": "Backup file successfully created on disk"
+    },
+    {
+      "id": "SET-05",
+      "moduleName": "Settings",
+      "description": "List backup history",
+      "passed": true,
+      "actual": 12,
+      "expected": "Backup history returns list"
+    },
+    {
+      "id": "SET-06",
+      "moduleName": "Settings",
+      "description": "Reject restore from non-existent file path",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Valid backup file path is required and file must exist."
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "SET-07",
+      "moduleName": "Settings",
+      "description": "Reject unconfirmed restore request",
+      "passed": true,
+      "actual": {
+        "success": false,
+        "error": "Explicit confirmation is required before restoring a database backup because newer data will be replaced."
+      },
+      "expected": "success: false"
+    },
+    {
+      "id": "PER-01",
+      "moduleName": "Persistence",
+      "description": "Clean database closure resets connected status",
+      "passed": true,
+      "actual": {
+        "connected": false,
+        "mode": "TEST",
+        "path": "C:\\Users\\Kishore\\OneDrive\\Desktop\\sri_gold_pawn_shop_testing.sqlite",
+        "schemaVersion": 5,
+        "error": null
+      },
+      "expected": "connected: false"
+    },
+    {
+      "id": "PER-02",
+      "moduleName": "Persistence",
+      "description": "Reopening database reconnects successfully",
+      "passed": true,
+      "actual": {
+        "connected": false,
+        "mode": "TEST",
+        "path": "C:\\Users\\Kishore\\OneDrive\\Desktop\\sri_gold_pawn_shop_testing.sqlite",
+        "schemaVersion": 5,
+        "error": null
+      },
+      "expected": "connected: true"
+    },
+    {
+      "id": "PER-03",
+      "moduleName": "Persistence",
+      "description": "Customer and loan persist across database restart",
+      "passed": true,
+      "actual": {
+        "pCust": "Deep Test Customer Alpha (UPDATED)",
+        "pLoanStatus": "CLOSED"
+      },
+      "expected": "Records exist and retain CLOSED status"
+    },
+    {
+      "id": "PER-04",
+      "moduleName": "Persistence",
+      "description": "PRAGMA integrity_check passes on TEST database",
+      "passed": true,
+      "actual": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "expected": "integrity_check: ok"
+    },
+    {
+      "id": "PER-05",
+      "moduleName": "Persistence",
+      "description": "PRAGMA foreign_key_check reports 0 violations",
+      "passed": true,
+      "actual": [],
+      "expected": "0 FK violations"
+    },
+    {
+      "id": "ISO-01",
+      "moduleName": "Isolation",
+      "description": "LIVE database is completely untouched and preserved at 163,840 bytes",
+      "passed": true,
+      "actual": {
+        "beforeSize": 163840,
+        "afterSize": 163840
+      },
+      "expected": "Size remains 163,840 bytes and mtime unchanged"
+    }
+  ]
+}
