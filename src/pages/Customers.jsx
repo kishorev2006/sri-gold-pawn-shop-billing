@@ -411,7 +411,7 @@ export function Customers() {
                     <input
                       type="text"
                       className="form-control"
-                      placeholder="e.g. Tirunelveli, Chennai"
+                      placeholder="e.g. Eral, Siruthondanallur"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     />

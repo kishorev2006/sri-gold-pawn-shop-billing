@@ -28,6 +28,11 @@ contextBridge.exposeInMainWorld('api', {
     record: (payload) => ipcRenderer.invoke('payments:record', payload),
     list: (filters) => ipcRenderer.invoke('payments:list', filters)
   },
+  quickReceipts: {
+    create: (payload) => ipcRenderer.invoke('quick-receipts:create', payload),
+    list: (filters) => ipcRenderer.invoke('quick-receipts:list', filters),
+    getById: (id) => ipcRenderer.invoke('quick-receipts:get-by-id', id)
+  },
   reports: {
     getDashboardMetrics: () => ipcRenderer.invoke('reports:get-dashboard-metrics'),
     getLoanRegister: (filters) => ipcRenderer.invoke('reports:get-loan-register', filters),

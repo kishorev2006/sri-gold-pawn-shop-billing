@@ -12,13 +12,17 @@ export function Settings() {
   const [error, setError] = useState(null);
 
   // Form State
-  const [shopName, setShopName] = useState('Sri Gold Pawn Shop');
-  const [shopTagline, setShopTagline] = useState('Trusted Gold Loan & Pawn Services');
-  const [shopPhone, setShopPhone] = useState('9840123456');
-  const [shopAddress, setShopAddress] = useState('124, Main Road, Tirunelveli, Tamil Nadu - 627001');
+  const [shopName, setShopName] = useState('Jeyam Adagu Viyaparam');
+  const [shopNameTa, setShopNameTa] = useState('ஜெயம் அடகு வியாபாரம்');
+  const [proprietorName, setProprietorName] = useState('திரு. M. ரவிவர்மா');
+  const [shopLicenseNo, setShopLicenseNo] = useState('L.No.2/13');
+  const [shopGstin, setShopGstin] = useState('');
+  const [shopTagline, setShopTagline] = useState('Gold & Silver Pawn Broker Services');
+  const [shopPhone, setShopPhone] = useState('');
+  const [shopAddress, setShopAddress] = useState('3, Savukkai Amman Kovil Street, Eral, Siruthondanallur, Tamil Nadu');
   const [defaultMonthlyRate, setDefaultMonthlyRate] = useState('1.5');
   const [defaultWeeklyRate, setDefaultWeeklyRate] = useState('0.5');
-  const [receiptFooterNotes, setReceiptFooterNotes] = useState('Pledged ornaments can be redeemed upon full repayment of principal and accrued interest.');
+  const [receiptFooterNotes, setReceiptFooterNotes] = useState('மூன்று மாதத்திற்கு ஒருமுறை வட்டி கட்டி புதுப்பிக்க வேண்டும். (Interest must be paid and renewed every 3 months.)');
 
   // Backups, Restore and Integrity
   const [backups, setBackups] = useState([]);
@@ -38,6 +42,10 @@ export function Settings() {
 
       if (settings) {
         if (settings.shop_name) setShopName(settings.shop_name);
+        if (settings.shop_name_ta !== undefined) setShopNameTa(settings.shop_name_ta);
+        if (settings.proprietor_name !== undefined) setProprietorName(settings.proprietor_name);
+        if (settings.shop_license_no !== undefined) setShopLicenseNo(settings.shop_license_no);
+        if (settings.shop_gstin !== undefined) setShopGstin(settings.shop_gstin);
         if (settings.shop_tagline) setShopTagline(settings.shop_tagline);
         if (settings.shop_phone) setShopPhone(settings.shop_phone);
         if (settings.shop_address) setShopAddress(settings.shop_address);
@@ -67,6 +75,10 @@ export function Settings() {
     try {
       await settingService.save({
         shop_name: shopName,
+        shop_name_ta: shopNameTa,
+        proprietor_name: proprietorName,
+        shop_license_no: shopLicenseNo,
+        shop_gstin: shopGstin,
         shop_tagline: shopTagline,
         shop_phone: shopPhone,
         shop_address: shopAddress,
@@ -159,25 +171,72 @@ export function Settings() {
             <span>🏢</span> {t('shop_info_section')}
           </h3>
           <form onSubmit={handleSaveSettings}>
-            <div className="form-group" style={{ marginBottom: '1rem' }}>
-              <label className="form-label">{t('shop_name_label')}</label>
-              <input
-                type="text"
-                className="form-control"
-                value={shopName}
-                onChange={(e) => setShopName(e.target.value)}
-                required
-              />
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+              <div className="form-group">
+                <label className="form-label">{t('shop_name_label')}</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={shopName}
+                  onChange={(e) => setShopName(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">{t('shop_name_ta_label')}</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={shopNameTa}
+                  onChange={(e) => setShopNameTa(e.target.value)}
+                  placeholder="ஜெயம் அடகு வியாபாரம்"
+                />
+              </div>
             </div>
 
-            <div className="form-group" style={{ marginBottom: '1rem' }}>
-              <label className="form-label">Shop Tagline</label>
-              <input
-                type="text"
-                className="form-control"
-                value={shopTagline}
-                onChange={(e) => setShopTagline(e.target.value)}
-              />
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+              <div className="form-group">
+                <label className="form-label">{t('proprietor_name_label')}</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={proprietorName}
+                  onChange={(e) => setProprietorName(e.target.value)}
+                  placeholder="திரு. M. ரவிவர்மா"
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">{t('shop_license_label')}</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={shopLicenseNo}
+                  onChange={(e) => setShopLicenseNo(e.target.value)}
+                  placeholder="L.No.2/13"
+                />
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+              <div className="form-group">
+                <label className="form-label">{t('shop_gstin_label')}</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={shopGstin}
+                  onChange={(e) => setShopGstin(e.target.value)}
+                  placeholder="33ABCDE1234F1Z5"
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Shop Tagline</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={shopTagline}
+                  onChange={(e) => setShopTagline(e.target.value)}
+                />
+              </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>

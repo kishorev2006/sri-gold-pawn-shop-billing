@@ -8,16 +8,22 @@ const migration002 = require('./migrations/002_business_schema');
 const migration003 = require('./migrations/003_enhanced_loans');
 const migration004 = require('./migrations/004_settings_and_backups');
 const migration005 = require('./migrations/005_loan_types_and_payments');
+const migration006 = require('./migrations/006_quick_receipts');
+const migration007 = require('./migrations/007_quick_receipt_manual_fields');
+const migration008 = require('./migrations/008_jeyam_branding_defaults');
 
 const INITIAL_SCHEMA_VERSION = 1;
-const TARGET_SCHEMA_VERSION = 5;
+const TARGET_SCHEMA_VERSION = 8;
 
 // Ordered list of migrations
 const MIGRATIONS = [
   migration002,
   migration003,
   migration004,
-  migration005
+  migration005,
+  migration006,
+  migration007,
+  migration008
 ];
 
 
@@ -88,7 +94,7 @@ function initializeSchema(db) {
  * Atomically increments and returns formatted sequence string (e.g. 'L-0001').
  *
  * @param {import('better-sqlite3').Database} db
- * @param {'customer' | 'loan' | 'receipt'} name
+ * @param {'customer' | 'loan' | 'receipt' | 'quick_receipt'} name
  * @returns {string} Formatted sequence number
  */
 function getNextSequence(db, name) {

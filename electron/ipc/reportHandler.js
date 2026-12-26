@@ -58,7 +58,7 @@ function registerReportIpcHandlers() {
         (activeLoansPrincipalRow.total_original_principal || 0) - (activeLoansRepaidPrincipalRow.total_repaid_principal || 0)
       );
 
-      // 5. Today's collections
+      // 5. Today's collections (loan payments + immediate quick receipts)
       const todayCollectionsRow = db.prepare(`
         SELECT 
           COUNT(*) AS count,
@@ -69,13 +69,31 @@ function registerReportIpcHandlers() {
         WHERE payment_date = ?
       `).get(today);
 
-      // 6. Total collections all time
+      const todayQuickCollectionsRow = db.prepare(`
+        SELECT 
+          COUNT(*) AS count,
+          COALESCE(SUM(total_amount_paise), 0) AS total_paise,
+          COALESCE(SUM(principal_component_paise), 0) AS principal_paise,
+          COALESCE(SUM(interest_component_paise), 0) AS interest_paise
+        FROM quick_receipts
+        WHERE payment_date = ?
+      `).get(today);
+
+      // 6. Total collections all time (loan payments + immediate quick receipts)
       const totalCollectionsRow = db.prepare(`
         SELECT 
           COUNT(*) AS count,
           COALESCE(SUM(total_amount_paise), 0) AS total_paise,
           COALESCE(SUM(interest_component_paise), 0) AS total_interest_paise
         FROM payments
+      `).get();
+
+      const totalQuickCollectionsRow = db.prepare(`
+        SELECT 
+          COUNT(*) AS count,
+          COALESCE(SUM(total_amount_paise), 0) AS total_paise,
+          COALESCE(SUM(interest_component_paise), 0) AS total_interest_paise
+        FROM quick_receipts
       `).get();
 
       // 7. Recent 5 loans
@@ -90,14 +108,22 @@ function registerReportIpcHandlers() {
         LIMIT 5
       `).all();
 
-      // 8. Recent 5 payments
+      // 8. Recent 5 receipts (loan payments + immediate quick receipts)
       const recentPayments = db.prepare(`
-        SELECT p.id, p.receipt_number, p.payment_date, p.total_amount_paise,
-               p.payment_mode, l.loan_number, c.name AS customer_name
-        FROM payments p
-        JOIN loans l ON p.loan_id = l.id
-        JOIN customers c ON l.customer_id = c.id
-        ORDER BY p.id DESC
+        SELECT id, receipt_number, payment_date, total_amount_paise,
+               payment_mode, loan_number, customer_name, is_quick_receipt, created_at
+        FROM (
+          SELECT p.id, p.receipt_number, p.payment_date, p.total_amount_paise,
+                 p.payment_mode, l.loan_number, c.name AS customer_name, 0 AS is_quick_receipt, p.created_at
+          FROM payments p
+          JOIN loans l ON p.loan_id = l.id
+          JOIN customers c ON l.customer_id = c.id
+          UNION ALL
+          SELECT q.id, q.receipt_number, q.payment_date, q.total_amount_paise,
+                 q.payment_mode, COALESCE(q.loan_ref, 'MANUAL') AS loan_number, q.customer_name, 1 AS is_quick_receipt, q.created_at
+          FROM quick_receipts q
+        )
+        ORDER BY created_at DESC, payment_date DESC, id DESC
         LIMIT 5
       `).all();
 
@@ -110,13 +136,13 @@ function registerReportIpcHandlers() {
           totalOverdueLoans,
           totalPrincipalOutstandingPaise,
           todayCollections: {
-            count: todayCollectionsRow.count || 0,
-            totalPaise: todayCollectionsRow.total_paise || 0,
-            principalPaise: todayCollectionsRow.principal_paise || 0,
-            interestPaise: todayCollectionsRow.interest_paise || 0
+            count: (todayCollectionsRow.count || 0) + (todayQuickCollectionsRow.count || 0),
+            totalPaise: (todayCollectionsRow.total_paise || 0) + (todayQuickCollectionsRow.total_paise || 0),
+            principalPaise: (todayCollectionsRow.principal_paise || 0) + (todayQuickCollectionsRow.principal_paise || 0),
+            interestPaise: (todayCollectionsRow.interest_paise || 0) + (todayQuickCollectionsRow.interest_paise || 0)
           },
-          totalCollectionsAllTimePaise: totalCollectionsRow.total_paise || 0,
-          totalInterestEarnedPaise: totalCollectionsRow.total_interest_paise || 0,
+          totalCollectionsAllTimePaise: (totalCollectionsRow.total_paise || 0) + (totalQuickCollectionsRow.total_paise || 0),
+          totalInterestEarnedPaise: (totalCollectionsRow.total_interest_paise || 0) + (totalQuickCollectionsRow.total_interest_paise || 0),
           recentLoans,
           recentPayments
         }

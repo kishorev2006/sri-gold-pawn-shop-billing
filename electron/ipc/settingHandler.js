@@ -228,7 +228,7 @@ async function performBackupRestore(backupPath, options = {}) {
       SELECT count(*) as cnt FROM sqlite_master WHERE type='table' AND name IN ('loans', 'customers', 'payments')
     `).get();
     if (!tableCheck || tableCheck.cnt < 3) {
-      throw new Error('Selected backup is not a valid Sri Gold Pawn Shop database (missing core tables).');
+      throw new Error('Selected backup is not a valid pawn shop database (missing core tables).');
     }
   } finally {
     if (backupDb) {

@@ -44,12 +44,39 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
   if (!isOpen || !data) return null;
 
   const isLoan = type === 'LOAN';
-  const shopNameEn = shopSettings?.shop_name || 'SRI GOLD PAWN BROKERS';
-  const shopNameTa = 'ஸ்ரீ கோல்ட் அடகு கடை';
-  const shopAddress = shopSettings?.shop_address || '123, Bazaar Street, Tirunelveli - 627001';
-  const shopPhone = shopSettings?.shop_phone || '+91 98765 43210';
-  const shopLicense = shopSettings?.shop_license_no || 'TN/TNV/PB-4589/2022';
-  const shopGstin = shopSettings?.shop_gstin || '33ABCDE1234F1Z5';
+  const isQuickReceipt = !isLoan && Boolean(data.is_quick_receipt);
+  const shopNameEn = shopSettings?.shop_name || 'JEYAM ADAGU VIYAPARAM';
+  const shopNameTa = shopSettings?.shop_name_ta || 'ஜெயம் அடகு வியாபாரம்';
+  const proprietorName = shopSettings?.proprietor_name || 'திரு. M. ரவிவர்மா';
+  const shopAddress = shopSettings?.shop_address || '3, Savukkai Amman Kovil Street, Eral, Siruthondanallur, Tamil Nadu';
+  const shopPhone = shopSettings?.shop_phone || '';
+  const shopLicense = shopSettings?.shop_license_no || 'L.No.2/13';
+  const shopGstin = shopSettings?.shop_gstin || '';
+  const footerNotes = shopSettings?.receipt_footer_notes || 'மூன்று மாதத்திற்கு ஒருமுறை வட்டி கட்டி புதுப்பிக்க வேண்டும்.';
+
+  const metalSubtitleTa = data.metal_type === 'SILVER'
+    ? 'வெள்ளி ஈட்டு ரசீது'
+    : data.metal_type === 'OTHER'
+      ? 'அடகு ஈட்டு ரசீது'
+      : 'தங்க நகை ஈட்டு ரசீது';
+  const metalSubtitleEn = data.metal_type === 'SILVER'
+    ? 'SILVER PAWN RECEIPT'
+    : data.metal_type === 'OTHER'
+      ? 'PAWN RECEIPT'
+      : 'GOLD PAWN RECEIPT';
+
+  const hasQuickSlipDetails = isQuickReceipt && Boolean(
+    data.pledge_date ||
+    data.original_principal_paise ||
+    data.ornament_description ||
+    data.gross_weight_mg ||
+    data.net_weight_mg ||
+    data.estimated_value_paise ||
+    data.due_date ||
+    data.surety_name
+  );
+
+  const formatGrams = (mg) => (mg !== null && mg !== undefined ? `${(mg / 1000).toFixed(3)} g` : '—');
 
   const formatRupees = (paise) => {
     if (!paise && paise !== 0) return '₹0.00';
@@ -96,8 +123,8 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
       pdf.addImage(imgData, 'PNG', margin, margin, printableWidth, Math.min(printableHeight, pageHeight - (margin * 2)));
 
       const fileName = isLoan
-        ? `SriGold_PawnTicket_${data.loan_number || 'Loan'}_${language}.pdf`
-        : `SriGold_Receipt_${data.receipt_number || 'Receipt'}_${language}.pdf`;
+        ? `Jeyam_PawnTicket_${data.loan_number || 'Loan'}_${language}.pdf`
+        : `Jeyam_Receipt_${data.receipt_number || 'Receipt'}_${language}.pdf`;
 
       pdf.save(fileName);
       setSuccessToast(t('pdf_saved_success'));
@@ -144,23 +171,27 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
               
               {/* 1. Formal Top Statutory Bar */}
               <div className="invoice-top-bar">
-                <span>LIC NO: {shopLicense}</span>
-                <span className="invoice-invocation">॥ ஸ்ரீ லக்ஷ்மி துணை ॥</span>
-                <span>GSTIN: {shopGstin}</span>
+                <span>{shopLicense ? `L.No: ${shopLicense}` : ''}</span>
+                <span className="invoice-invocation">
+                  {isQuickReceipt ? (language === 'ta' ? metalSubtitleTa : metalSubtitleEn) : '॥ ஸ்ரீ லக்ஷ்மி துணை ॥'}
+                </span>
+                <span>{shopGstin ? `GSTIN: ${shopGstin}` : (proprietorName ? `Prop: ${proprietorName}` : '')}</span>
               </div>
 
               {/* 2. Prestigious Letterhead Masthead */}
               <div className="invoice-header-banner">
+                {shopNameTa && <div className="invoice-brand-ta" style={{ fontSize: '1.35rem', fontWeight: 900 }}>{shopNameTa}</div>}
                 <div className="invoice-brand-en">{shopNameEn}</div>
-                <div className="invoice-brand-ta">{shopNameTa}</div>
                 <div className="invoice-subtitle">
-                  {language === 'ta' ? 'அங்கீகரிக்கப்பட்ட தங்க நகை அடகு & நிதி நிறுவனம்' : 'Licensed Pawn Brokers & Gold Loan Financiers'}
+                  {language === 'ta' ? 'தங்கம் மற்றும் வெள்ளி நகை அடகு & நிதி நிறுவனம்' : 'Licensed Gold & Silver Pawn Brokers'}
                 </div>
                 <div className="invoice-act-subtext">
                   (Under Tamil Nadu Pawn Brokers Act, 1943 & Rules, 1944)
                 </div>
                 <div className="invoice-meta-info">
-                  {shopAddress} &nbsp;|&nbsp; <strong>Ph:</strong> {shopPhone}
+                  {shopAddress}
+                  {shopPhone ? <> &nbsp;|&nbsp; <strong>Ph:</strong> {shopPhone}</> : null}
+                  {proprietorName && shopGstin ? <> &nbsp;|&nbsp; <strong>Prop:</strong> {proprietorName}</> : null}
                 </div>
               </div>
 
@@ -172,10 +203,12 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
                 <span className="invoice-doc-title">
                   {isLoan
                     ? (language === 'ta' ? 'தங்க நகை அடகு பற்றுச்சீட்டு (படிவம் A)' : 'PAWN TICKET & PLEDGE MEMORANDUM (FORM A)')
-                    : (language === 'ta' ? 'அடகு கடன் வரவு ரசீது' : 'OFFICIAL PAYMENT RECEIPT')}
+                    : isQuickReceipt
+                      ? t('invoice_immediate_receipt')
+                      : (language === 'ta' ? 'அடகு கடன் வரவு ரசீது' : 'OFFICIAL PAYMENT RECEIPT')}
                 </span>
                 <span className="invoice-doc-badge">
-                  {isLoan ? 'SEC. 7 / RULE 8' : 'OFFICIAL VOUCHER'}
+                  {isLoan ? 'SEC. 7 / RULE 8' : isQuickReceipt ? t('invoice_immediate_badge') : 'OFFICIAL VOUCHER'}
                 </span>
               </div>
 
@@ -192,12 +225,14 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
                       {data.customer_name}
                     </span>
                   </div>
-                  <div className="invoice-field-row">
-                    <span className="invoice-field-label">{t('mobile_number')}:</span>
-                    <span className="invoice-field-value">
-                      +91 {data.customer_phone} {data.customer_code ? `(${data.customer_code})` : ''}
-                    </span>
-                  </div>
+                  {data.customer_phone && (
+                    <div className="invoice-field-row">
+                      <span className="invoice-field-label">{t('mobile_number')}:</span>
+                      <span className="invoice-field-value">
+                        +91 {data.customer_phone} {data.customer_code ? `(${data.customer_code})` : ''}
+                      </span>
+                    </div>
+                  )}
                   {data.customer_address && (
                     <div className="invoice-field-row">
                       <span className="invoice-field-label">{t('address')}:</span>
@@ -240,7 +275,7 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
                       <div className="invoice-field-row">
                         <span className="invoice-field-label">{t('invoice_loan_no')}:</span>
                         <span className="invoice-field-value">
-                          <strong>{data.loan_number}</strong>
+                          <strong>{isQuickReceipt ? (data.loan_ref || t('invoice_manual_ref')) : data.loan_number}</strong>
                         </span>
                       </div>
                       <div className="invoice-field-row">
@@ -281,6 +316,69 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
               {/* 5A. Payment Receipt: Financial Accounting Ledger Table */}
               {!isLoan && (
                 <>
+                  {/* Manual Pawn Slip Particulars (Rows 2-7 from physical receipt) */}
+                  {hasQuickSlipDetails && (
+                    <table className="invoice-ornament-table" style={{ marginBottom: '0.85rem' }}>
+                      <thead>
+                        <tr>
+                          <th colSpan="2" style={{ textAlign: 'left' }}>
+                            📜 {t('invoice_slip_summary')} ({data.metal_type === 'SILVER' ? t('metal_silver') : data.metal_type === 'OTHER' ? t('metal_other') : t('metal_gold')})
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.pledge_date && (
+                          <tr>
+                            <td style={{ width: '40%', fontWeight: 600 }}>{t('quick_receipt_pledge_date')}</td>
+                            <td>{data.pledge_date}</td>
+                          </tr>
+                        )}
+                        {data.original_principal_paise > 0 && (
+                          <tr>
+                            <td style={{ fontWeight: 600 }}>2. {t('invoice_original_principal')}</td>
+                            <td>
+                              <strong>{formatRupees(data.original_principal_paise)}</strong>
+                              {' '}({numberToIndianWords(data.original_principal_paise / 100)})
+                            </td>
+                          </tr>
+                        )}
+                        {(data.ornament_description || data.gross_weight_mg !== null || data.net_weight_mg !== null) && (
+                          <tr>
+                            <td style={{ fontWeight: 600 }}>3. {t('invoice_metal_ornament')}</td>
+                            <td>
+                              <div><strong>{data.ornament_description || '—'}</strong></div>
+                              {(data.gross_weight_mg !== null || data.net_weight_mg !== null) && (
+                                <div style={{ fontSize: '0.8rem', color: '#475569' }}>
+                                  G.W.: <strong>{formatGrams(data.gross_weight_mg)}</strong>
+                                  {' '}&nbsp;|&nbsp;{' '}
+                                  N.W.: <strong>{formatGrams(data.net_weight_mg)}</strong>
+                                </div>
+                              )}
+                            </td>
+                          </tr>
+                        )}
+                        {data.estimated_value_paise > 0 && (
+                          <tr>
+                            <td style={{ fontWeight: 600 }}>4. {t('invoice_current_value')}</td>
+                            <td><strong>{formatRupees(data.estimated_value_paise)}</strong></td>
+                          </tr>
+                        )}
+                        {data.due_date && (
+                          <tr>
+                            <td style={{ fontWeight: 600 }}>5. {t('invoice_due_renewal_date')}</td>
+                            <td style={{ color: '#b45309', fontWeight: 700 }}>{data.due_date}</td>
+                          </tr>
+                        )}
+                        {data.surety_name && (
+                          <tr>
+                            <td style={{ fontWeight: 600 }}>7. {t('invoice_surety_sign')}</td>
+                            <td>{data.surety_name}</td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  )}
+
                   <table className="invoice-ornament-table">
                     <thead>
                       <tr>
@@ -299,7 +397,7 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
                             {language === 'ta' ? 'அசல் கடன் கழிவு' : 'Principal Loan Credit'}
                           </div>
                         </td>
-                        <td>Against Loan Ref: {data.loan_number}</td>
+                        <td>Against Loan Ref: {isQuickReceipt ? (data.loan_ref || t('invoice_manual_ref')) : data.loan_number}</td>
                         <td className="num-col" style={{ textAlign: 'right', fontWeight: 700 }}>
                           {formatRupees(data.principal_component_paise)}
                         </td>
@@ -351,7 +449,22 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
                     <strong>{getAmountInWords()}</strong>
                   </div>
 
-                  {/* Loan Settlement Badge */}
+                  {/* Remarks / Notes for manual/immediate receipts */}
+                  {isQuickReceipt && data.notes && (
+                    <div style={{
+                      backgroundColor: '#f8fafc',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '4px',
+                      padding: '0.5rem 0.75rem',
+                      fontSize: '0.8rem',
+                      color: '#334155',
+                      marginBottom: '0.9rem'
+                    }}>
+                      <strong>{t('notes_remarks')}:</strong> {data.notes}
+                    </div>
+                  )}
+
+                  {/* Loan Settlement / Redemption Declaration */}
                   {data.is_closed && (
                     <div style={{
                       backgroundColor: '#dcfce7',
@@ -363,9 +476,15 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
                       fontSize: '0.85rem',
                       textAlign: 'center',
                       marginBottom: '1rem',
-                      letterSpacing: '0.5px'
+                      letterSpacing: '0.3px'
                     }}>
-                      ✔ {t('invoice_loan_closed_text')}
+                      {isQuickReceipt ? (
+                        language === 'ta'
+                          ? `✔ இதில் கண்ட அசல் ${formatRupees(data.principal_component_paise)} யும் வட்டித்தொகை ${formatRupees(data.interest_component_paise)} யும் செலுத்தி மேற்கண்ட அடகு நகையை வாபஸ் பெற்றுக்கொண்டேன்.`
+                          : `✔ Received back the above pledged ornament(s) upon paying Principal ${formatRupees(data.principal_component_paise)} and Interest ${formatRupees(data.interest_component_paise)}.`
+                      ) : (
+                        <>✔ {t('invoice_loan_closed_text')}</>
+                      )}
                     </div>
                   )}
                 </>
@@ -472,6 +591,21 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
                     <span className="invoice-words-label">{t('invoice_amount_in_words') || 'Amount in Words'}:</span>
                     <strong>{getAmountInWords()}</strong>
                   </div>
+
+                  {/* Remarks / Notes for manual/immediate receipts */}
+                  {isQuickReceipt && data.notes && (
+                    <div style={{
+                      backgroundColor: '#f8fafc',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '4px',
+                      padding: '0.5rem 0.75rem',
+                      fontSize: '0.8rem',
+                      color: '#334155',
+                      marginBottom: '0.9rem'
+                    }}>
+                      <strong>{t('notes_remarks')}:</strong> {data.notes}
+                    </div>
+                  )}
                 </>
               )}
 
@@ -480,6 +614,7 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
                 <div style={{ fontWeight: 800, marginBottom: '0.25rem', color: '#1e293b', textTransform: 'uppercase', fontSize: '0.75rem' }}>
                   ⚖️ {t('invoice_terms_title')}
                 </div>
+                {footerNotes && <div style={{ fontWeight: 700, marginBottom: '0.2rem' }}>{footerNotes}</div>}
                 <div>{t('invoice_terms_p1')}</div>
                 <div>{t('invoice_terms_p2')}</div>
                 <div>{t('invoice_terms_p3')}</div>
@@ -493,25 +628,32 @@ export function InvoiceModal({ isOpen, onClose, type = 'LOAN', data = null, shop
                   </div>
                 </div>
 
-                <div className="sig-block">
-                  <div className="invoice-official-seal">
-                    <span>★ SRI GOLD ★</span>
-                    <span style={{ fontSize: '0.5rem', color: '#1e293b' }}>PAWN BROKERS</span>
-                    <span style={{ fontSize: '0.5rem', fontWeight: 900 }}>TIRUNELVELI</span>
-                    <span style={{ fontSize: '0.45rem' }}>VERIFIED</span>
+                {isQuickReceipt && data.surety_name ? (
+                  <div className="sig-block">
+                    <div className="sig-line">
+                      {t('invoice_surety_sign')} ({data.surety_name})
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="sig-block">
+                    <div className="invoice-official-seal">
+                      <span>★ {(shopNameEn || 'PAWN SHOP').slice(0, 14).toUpperCase()} ★</span>
+                      <span style={{ fontSize: '0.45rem', color: '#1e293b' }}>{shopLicense || 'LICENSED'}</span>
+                      <span style={{ fontSize: '0.45rem' }}>VERIFIED</span>
+                    </div>
+                  </div>
+                )}
 
                 <div className="sig-block">
                   <div className="sig-line">
-                    {t('invoice_authorized_sign')}
+                    {proprietorName ? `${language === 'ta' ? 'உரிமையாளர்' : 'Proprietor'} (${proprietorName})` : t('invoice_authorized_sign')}
                   </div>
                 </div>
               </div>
 
               {/* 8. Footnote */}
               <div className="invoice-footnote">
-                {t('invoice_computer_generated')} | System Document Ref: SG-PB-{data.loan_number || data.receipt_number}
+                {t('invoice_computer_generated')} | System Document Ref: JAV-{data.loan_number || data.receipt_number}
               </div>
 
             </div>

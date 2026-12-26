@@ -1,15 +1,26 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { paymentService } from '../services/paymentService';
+import { quickReceiptService } from '../services/quickReceiptService';
+import { settingService } from '../services/settingService';
 import { loanService } from '../services/loanService';
 import { useLanguage } from '../context/LanguageContext';
 import { InvoiceModal } from '../components/InvoiceModal';
+import { QuickReceiptModal } from '../components/QuickReceiptModal';
 
 export function Payments() {
   const { t, language } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState('LOAN_PAYMENTS'); // 'LOAN_PAYMENTS' | 'QUICK_RECEIPTS'
   const [payments, setPayments] = useState([]);
+  const [quickReceipts, setQuickReceipts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [successMsg, setSuccessMsg] = useState(null);
+
+  // Quick Receipt Modal
+  const [isQuickModalOpen, setIsQuickModalOpen] = useState(false);
 
   // Filters
   const [searchTerm, setSearchTerm] = useState('');
@@ -39,17 +50,29 @@ export function Payments() {
 
   // Receipt Modal
   const [receiptData, setReceiptData] = useState(null);
+  const [shopSettings, setShopSettings] = useState(null);
+
+  useEffect(() => {
+    settingService.getAll()
+      .then((s) => setShopSettings(s || null))
+      .catch(() => {});
+  }, []);
 
   const fetchPayments = async () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await paymentService.list({
+      const filters = {
         search: searchTerm,
         start_date: startDate,
         end_date: endDate
-      });
-      setPayments(data);
+      };
+      const [loanPayData, quickData] = await Promise.all([
+        paymentService.list(filters),
+        quickReceiptService.list(filters)
+      ]);
+      setPayments(loanPayData);
+      setQuickReceipts(quickData);
     } catch (err) {
       console.error('Failed to fetch payments:', err);
       setError(err.message || 'Failed to fetch payments');
@@ -61,6 +84,14 @@ export function Payments() {
   useEffect(() => {
     fetchPayments();
   }, [searchTerm, startDate, endDate]);
+
+  useEffect(() => {
+    if (location.state?.openQuickReceipt) {
+      setActiveTab('QUICK_RECEIPTS');
+      setIsQuickModalOpen(true);
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location.state]);
 
   const loadActiveLoans = async () => {
     try {
@@ -197,15 +228,48 @@ export function Payments() {
     return '₹' + (paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   };
 
+  const handleQuickReceiptCreated = (created) => {
+    setSuccessMsg(`${t('quick_receipt_created_msg')} Receipt #${created.receipt_number}`);
+    setActiveTab('QUICK_RECEIPTS');
+    fetchPayments();
+    setReceiptData(created);
+  };
+
   return (
     <div className="page-container">
-      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
         <div>
           <h2 className="page-title">{t('payments_title')}</h2>
           <p className="page-subtitle">{t('payments_subtitle')}</p>
         </div>
-        <button className="btn btn-primary" onClick={handleOpenModal}>
-          + {t('record_payment_submit')}
+        <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+          <button
+            className="btn btn-success"
+            onClick={() => setIsQuickModalOpen(true)}
+          >
+            {t('action_immediate_receipt')}
+          </button>
+          <button className="btn btn-primary" onClick={handleOpenModal}>
+            + {t('record_payment_submit')}
+          </button>
+        </div>
+      </div>
+
+      {/* Mode Tabs */}
+      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+        <button
+          type="button"
+          className={`btn ${activeTab === 'LOAN_PAYMENTS' ? 'btn-primary' : 'btn-secondary'}`}
+          onClick={() => setActiveTab('LOAN_PAYMENTS')}
+        >
+          {t('tab_loan_payments')} ({payments.length})
+        </button>
+        <button
+          type="button"
+          className={`btn ${activeTab === 'QUICK_RECEIPTS' ? 'btn-primary' : 'btn-secondary'}`}
+          onClick={() => setActiveTab('QUICK_RECEIPTS')}
+        >
+          {t('tab_quick_receipts')} ({quickReceipts.length})
         </button>
       </div>
 
@@ -263,86 +327,175 @@ export function Payments() {
         </div>
       </div>
 
-      {/* Payments Table */}
-      <div className="table-card">
-        {loading ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-            Loading recorded payments...
-          </div>
-        ) : payments.length === 0 ? (
-          <div style={{ padding: '3.5rem 2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-            <h3 style={{ fontSize: '1.2rem', color: 'var(--text-dark)' }}>No Payments Recorded</h3>
-            <p style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>Click "+ Record Payment / Settlement" to collect interest or principal.</p>
-          </div>
-        ) : (
-          <div className="table-responsive">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>{t('receipt_number')}</th>
-                  <th>{t('date')}</th>
-                  <th>{t('payment_type')}</th>
-                  <th>{t('loan_number')}</th>
-                  <th>{t('customer')}</th>
-                  <th style={{ textAlign: 'right' }}>{t('principal_amount')}</th>
-                  <th style={{ textAlign: 'right' }}>{t('interest_rate')}</th>
-                  <th style={{ textAlign: 'right' }}>{t('total_received')}</th>
-                  <th>{t('payment_mode')}</th>
-                  <th style={{ textAlign: 'center', width: '150px' }}>{t('actions')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {payments.map((p) => (
-                  <tr key={p.id}>
-                    <td style={{ fontWeight: 800, color: '#059669', fontFamily: 'monospace', fontSize: '0.95rem' }}>
-                      {p.receipt_number}
-                    </td>
-                    <td>{p.payment_date}</td>
-                    <td>
-                      <span className="badge" style={{
-                        fontSize: '0.725rem',
-                        backgroundColor: p.payment_type === 'SETTLEMENT' ? '#ecfdf5' : (p.payment_type === 'PRINCIPAL' ? '#fef3c7' : '#eff6ff'),
-                        color: p.payment_type === 'SETTLEMENT' ? '#065f46' : (p.payment_type === 'PRINCIPAL' ? '#92400e' : '#1e40af'),
-                        border: `1px solid ${p.payment_type === 'SETTLEMENT' ? '#a7f3d0' : (p.payment_type === 'PRINCIPAL' ? '#fde68a' : '#bfdbfe')}`
-                      }}>
-                        {p.payment_type || (p.is_settlement ? 'SETTLEMENT' : (p.principal_component_paise > 0 ? 'PRINCIPAL' : 'INTEREST'))}
-                      </span>
-                    </td>
-                    <td style={{ fontWeight: 700, color: 'var(--primary-color)', fontFamily: 'monospace' }}>
-                      {p.loan_number}
-                    </td>
-                    <td>
-                      <div style={{ fontWeight: 700, color: 'var(--text-dark)' }}>{p.customer_name}</div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{p.customer_phone}</div>
-                    </td>
-                    <td className="num-col" style={{ textAlign: 'right' }}>
-                      {formatRupees(p.principal_component_paise)}
-                    </td>
-                    <td className="num-col" style={{ textAlign: 'right' }}>
-                      {formatRupees(p.interest_component_paise)}
-                    </td>
-                    <td className="num-col" style={{ textAlign: 'right', fontWeight: 800, color: '#059669', fontSize: '0.95rem' }}>
-                      {formatRupees(p.total_amount_paise)}
-                    </td>
-                    <td>
-                      <span className="badge badge-secondary">{p.payment_mode}</span>
-                    </td>
-                    <td style={{ textAlign: 'center' }}>
-                      <button
-                        className="btn btn-secondary btn-sm"
-                        onClick={() => setReceiptData(p)}
-                        title="View & Print Payment Receipt"
-                      >
-                        🧾 {t('receipt_number')}
-                      </button>
-                    </td>
+      {/* Payments / Immediate Receipts Table */}
+      {activeTab === 'LOAN_PAYMENTS' ? (
+        <div className="table-card">
+          {loading ? (
+            <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+              Loading recorded payments...
+            </div>
+          ) : payments.length === 0 ? (
+            <div style={{ padding: '3.5rem 2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+              <h3 style={{ fontSize: '1.2rem', color: 'var(--text-dark)' }}>No Payments Recorded</h3>
+              <p style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>Click "+ Record Payment / Settlement" to collect interest or principal.</p>
+            </div>
+          ) : (
+            <div className="table-responsive">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>{t('receipt_number')}</th>
+                    <th>{t('date')}</th>
+                    <th>{t('payment_type')}</th>
+                    <th>{t('loan_number')}</th>
+                    <th>{t('customer')}</th>
+                    <th style={{ textAlign: 'right' }}>{t('principal_amount')}</th>
+                    <th style={{ textAlign: 'right' }}>{t('interest_rate')}</th>
+                    <th style={{ textAlign: 'right' }}>{t('total_received')}</th>
+                    <th>{t('payment_mode')}</th>
+                    <th style={{ textAlign: 'center', width: '150px' }}>{t('actions')}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+                </thead>
+                <tbody>
+                  {payments.map((p) => (
+                    <tr key={p.id}>
+                      <td style={{ fontWeight: 800, color: '#059669', fontFamily: 'monospace', fontSize: '0.95rem' }}>
+                        {p.receipt_number}
+                      </td>
+                      <td>{p.payment_date}</td>
+                      <td>
+                        <span className="badge" style={{
+                          fontSize: '0.725rem',
+                          backgroundColor: p.payment_type === 'SETTLEMENT' ? '#ecfdf5' : (p.payment_type === 'PRINCIPAL' ? '#fef3c7' : '#eff6ff'),
+                          color: p.payment_type === 'SETTLEMENT' ? '#065f46' : (p.payment_type === 'PRINCIPAL' ? '#92400e' : '#1e40af'),
+                          border: `1px solid ${p.payment_type === 'SETTLEMENT' ? '#a7f3d0' : (p.payment_type === 'PRINCIPAL' ? '#fde68a' : '#bfdbfe')}`
+                        }}>
+                          {p.payment_type || (p.is_settlement ? 'SETTLEMENT' : (p.principal_component_paise > 0 ? 'PRINCIPAL' : 'INTEREST'))}
+                        </span>
+                      </td>
+                      <td style={{ fontWeight: 700, color: 'var(--primary-color)', fontFamily: 'monospace' }}>
+                        {p.loan_number}
+                      </td>
+                      <td>
+                        <div style={{ fontWeight: 700, color: 'var(--text-dark)' }}>{p.customer_name}</div>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{p.customer_phone}</div>
+                      </td>
+                      <td className="num-col" style={{ textAlign: 'right' }}>
+                        {formatRupees(p.principal_component_paise)}
+                      </td>
+                      <td className="num-col" style={{ textAlign: 'right' }}>
+                        {formatRupees(p.interest_component_paise)}
+                      </td>
+                      <td className="num-col" style={{ textAlign: 'right', fontWeight: 800, color: '#059669', fontSize: '0.95rem' }}>
+                        {formatRupees(p.total_amount_paise)}
+                      </td>
+                      <td>
+                        <span className="badge badge-secondary">{p.payment_mode}</span>
+                      </td>
+                      <td style={{ textAlign: 'center' }}>
+                        <button
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => setReceiptData(p)}
+                          title="View & Print Payment Receipt"
+                        >
+                          🧾 {t('receipt_number')}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="table-card">
+          {loading ? (
+            <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+              Loading immediate receipts...
+            </div>
+          ) : quickReceipts.length === 0 ? (
+            <div style={{ padding: '3.5rem 2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+              <h3 style={{ fontSize: '1.2rem', color: 'var(--text-dark)' }}>{t('quick_receipt_empty_title')}</h3>
+              <p style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>{t('quick_receipt_empty_hint')}</p>
+            </div>
+          ) : (
+            <div className="table-responsive">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>{t('receipt_number')}</th>
+                    <th>{t('date')}</th>
+                    <th>{t('payment_type')}</th>
+                    <th>{t('loan_number')}</th>
+                    <th>{t('customer')}</th>
+                    <th style={{ textAlign: 'right' }}>{t('principal_amount')}</th>
+                    <th style={{ textAlign: 'right' }}>{t('interest_rate')}</th>
+                    <th style={{ textAlign: 'right' }}>{t('total_received')}</th>
+                    <th>{t('payment_mode')}</th>
+                    <th style={{ textAlign: 'center', width: '150px' }}>{t('actions')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {quickReceipts.map((q) => (
+                    <tr key={q.id}>
+                      <td style={{ fontWeight: 800, color: '#059669', fontFamily: 'monospace', fontSize: '0.95rem' }}>
+                        {q.receipt_number}
+                      </td>
+                      <td>{q.payment_date}</td>
+                      <td>
+                        <span className="badge" style={{
+                          fontSize: '0.725rem',
+                          backgroundColor: q.payment_type === 'SETTLEMENT' ? '#ecfdf5' : (q.payment_type === 'PRINCIPAL' ? '#fef3c7' : '#eff6ff'),
+                          color: q.payment_type === 'SETTLEMENT' ? '#065f46' : (q.payment_type === 'PRINCIPAL' ? '#92400e' : '#1e40af'),
+                          border: `1px solid ${q.payment_type === 'SETTLEMENT' ? '#a7f3d0' : (q.payment_type === 'PRINCIPAL' ? '#fde68a' : '#bfdbfe')}`
+                        }}>
+                          {q.payment_type}
+                        </span>
+                      </td>
+                      <td style={{ fontWeight: 700, color: 'var(--primary-color)', fontFamily: 'monospace' }}>
+                        <div>{q.loan_ref || t('invoice_manual_ref')}</div>
+                        {q.ornament_description && (
+                          <div style={{ fontSize: '0.72rem', fontWeight: 500, color: 'var(--text-muted)', fontFamily: 'inherit' }}>
+                            {q.metal_type === 'SILVER' ? 'Silver' : q.metal_type === 'GOLD' ? 'Gold' : q.metal_type}: {q.ornament_description}
+                          </div>
+                        )}
+                      </td>
+                      <td>
+                        <div style={{ fontWeight: 700, color: 'var(--text-dark)' }}>{q.customer_name}</div>
+                        {q.customer_phone && (
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{q.customer_phone}</div>
+                        )}
+                      </td>
+                      <td className="num-col" style={{ textAlign: 'right' }}>
+                        {formatRupees(q.principal_component_paise)}
+                      </td>
+                      <td className="num-col" style={{ textAlign: 'right' }}>
+                        {formatRupees(q.interest_component_paise)}
+                      </td>
+                      <td className="num-col" style={{ textAlign: 'right', fontWeight: 800, color: '#059669', fontSize: '0.95rem' }}>
+                        {formatRupees(q.total_amount_paise)}
+                      </td>
+                      <td>
+                        <span className="badge badge-secondary">{q.payment_mode}</span>
+                      </td>
+                      <td style={{ textAlign: 'center' }}>
+                        <button
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => setReceiptData(q)}
+                          title="View & Print Immediate Receipt"
+                        >
+                          🧾 {t('receipt_number')}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Record Payment Modal */}
       {isModalOpen && (
@@ -592,12 +745,20 @@ export function Payments() {
         </div>
       )}
 
+      {/* Immediate Receipt Modal for existing borrowers */}
+      <QuickReceiptModal
+        isOpen={isQuickModalOpen}
+        onClose={() => setIsQuickModalOpen(false)}
+        onCreated={handleQuickReceiptCreated}
+      />
+
       {/* Integrated Bilingual Receipt / Invoice Modal with Print & PDF options */}
       <InvoiceModal
         isOpen={Boolean(receiptData)}
         onClose={() => setReceiptData(null)}
         type="PAYMENT"
         data={receiptData}
+        shopSettings={shopSettings}
       />
     </div>
   );

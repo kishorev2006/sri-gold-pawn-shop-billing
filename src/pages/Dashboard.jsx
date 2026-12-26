@@ -98,7 +98,7 @@ export function Dashboard() {
             {loading ? '...' : formatRupees(metrics?.totalPrincipalOutstandingPaise ?? 0)}
           </div>
           <div className="metric-subtext">
-            {t('total_items')}
+            {t('outstanding_principal_subtext')}
           </div>
         </div>
 
@@ -139,16 +139,19 @@ export function Dashboard() {
         </div>
         <div className="quick-action-btn-row">
           <button className="btn btn-primary" onClick={() => navigate('/loans')}>
-            <span>➕</span> {t('action_new_loan')}
+            {t('action_new_loan')}
           </button>
-          <button className="btn btn-success" onClick={() => navigate('/payments')}>
-            <span>💳</span> {t('action_record_payment')}
+          <button className="btn btn-success" onClick={() => navigate('/payments', { state: { openQuickReceipt: true } })}>
+            {t('action_immediate_receipt')}
+          </button>
+          <button className="btn btn-secondary" onClick={() => navigate('/payments')}>
+            {t('action_record_payment')}
           </button>
           <button className="btn btn-secondary" onClick={() => navigate('/customers')}>
-            <span>👤</span> {t('action_register_customer')}
+            {t('action_register_customer')}
           </button>
           <button className="btn btn-secondary" onClick={() => navigate('/reports')}>
-            <span>📈</span> {t('action_view_reports')}
+            {t('action_view_reports')}
           </button>
           <button className="btn btn-outline" onClick={() => navigate('/tasks')} style={{ borderColor: '#ef4444', color: '#dc2626' }}>
             <span>⚠️</span> {t('tasks')}
@@ -236,12 +239,25 @@ export function Dashboard() {
                 </thead>
                 <tbody>
                   {metrics?.recentPayments?.map((p) => (
-                    <tr key={p.id}>
+                    <tr key={`${p.is_quick_receipt ? 'q' : 'p'}-${p.id}`}>
                       <td style={{ fontWeight: 800, color: '#059669' }}>
                         {p.receipt_number}
+                        {Boolean(p.is_quick_receipt) && (
+                          <span className="badge" style={{
+                            marginLeft: '0.4rem',
+                            fontSize: '0.65rem',
+                            backgroundColor: '#fef3c7',
+                            color: '#92400e',
+                            border: '1px solid #fde68a'
+                          }}>
+                            {t('quick_badge')}
+                          </span>
+                        )}
                       </td>
                       <td>
-                        <div style={{ fontWeight: 600 }}>{p.loan_number}</div>
+                        <div style={{ fontWeight: 600 }}>
+                          {p.loan_number === 'MANUAL' && p.is_quick_receipt ? t('invoice_manual_ref') : p.loan_number}
+                        </div>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{p.customer_name}</div>
                       </td>
                       <td className="num-col" style={{ fontWeight: 700, color: '#059669' }}>

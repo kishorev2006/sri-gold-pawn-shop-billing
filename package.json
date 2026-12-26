@@ -1,7 +1,7 @@
 {
   "name": "sri-gold-pawn-shop-billing",
   "version": "1.0.0",
-  "description": "Sri Gold Pawn Shop Billing Desktop Application",
+  "description": "Jeyam Adagu Viyaparam Desktop Billing Application",
   "main": "electron/main.js",
   "type": "commonjs",
   "scripts": {
@@ -21,8 +21,8 @@
   },
   "build": {
     "appId": "com.srigold.pawnshopbilling",
-    "productName": "Sri Gold Pawn Shop Billing",
-    "copyright": "Copyright © 2026 Sri Gold Pawn Shop",
+    "productName": "Jeyam Adagu Viyaparam",
+    "copyright": "Copyright © 2026 Jeyam Adagu Viyaparam",
     "npmRebuild": false,
     "directories": {
       "output": "release"
@@ -54,7 +54,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Sri Gold Pawn Shop",
+      "shortcutName": "Jeyam Adagu Viyaparam",
       "perMachine": false
     }
   },

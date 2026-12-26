@@ -62,8 +62,8 @@ function createWindow() {
   console.log('[Electron Main] Creating browser window...');
   const isTest = isTestMode();
   const windowTitle = isTest 
-    ? 'Sri Gold Pawn Shop Billing [TEST DATABASE]' 
-    : 'Sri Gold Pawn Shop Billing';
+    ? 'Jeyam Adagu Viyaparam [TEST DATABASE]' 
+    : 'Jeyam Adagu Viyaparam';
 
   mainWindow = new BrowserWindow({
     width: 1280,
@@ -157,7 +157,7 @@ app.whenReady().then(() => {
     logStartup('FATAL', `Database initialization failed in ${envLabel} mode: ${safeErrorMsg}`);
 
     dialog.showErrorBox(
-      'Sri Gold Pawn Shop — Database Initialization Error',
+      'Jeyam Adagu Viyaparam — Database Initialization Error',
       `The application could not initialize the ${envLabel} database.\n\n` +
       `Error: ${safeErrorMsg}\n\n` +
       `Target Path: ${getDatabasePath() || 'Unresolved'}\n\n` +
